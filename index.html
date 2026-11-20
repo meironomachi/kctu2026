@@ -202,6 +202,40 @@ main.compare{padding-top:56px;padding-bottom:24px}
 .sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
 .sec-head h2{margin:0;font-size:26px;font-weight:900;letter-spacing:-.01em}
 .sec-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
+
+/* ---------- 투표율 ---------- */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.turnout{--tbar:#6d28d9}
+:root[data-theme="dark"] .turnout{--tbar:#8b5cf6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .turnout{--tbar:#8b5cf6}}
+.t-hero{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 14px;
+  background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+.t-hero b{font-size:clamp(30px,6vw,46px);font-weight:900;letter-spacing:-.03em;line-height:1;
+  color:var(--tbar);font-variant-numeric:tabular-nums}
+.t-hero .lab{font-size:14px;font-weight:800}
+.t-hero .base{font-size:13px;color:var(--muted);margin-left:auto}
+.t-wrap{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+table.t-tbl{width:100%;border-collapse:collapse;min-width:0}
+table.t-tbl th,table.t-tbl td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.t-tbl thead th{font-size:12.5px;font-weight:800;color:var(--muted);text-align:left;letter-spacing:.04em;background:var(--soft)}
+table.t-tbl tbody tr:last-child td{border-bottom:0}
+table.t-tbl td.nm{font-weight:700;white-space:nowrap}
+table.t-tbl td.ct{text-align:right;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.t-tbl th.ct{text-align:right}
+.t-bar{display:flex;align-items:center;gap:10px}
+.t-bar .track{flex:1;min-width:60px;height:12px;background:var(--soft);border-radius:999px;overflow:hidden}
+.t-bar .track i{display:block;height:100%;background:var(--tbar);border-radius:999px;min-width:3px}
+.t-bar .pct{width:62px;text-align:right;font-weight:800;font-variant-numeric:tabular-nums;font-size:14px}
+tr.t-zero td.nm,tr.t-zero .pct{color:var(--muted)}
+.t-foot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:10px}
+.t-foot .re{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;
+  padding:5px 13px;font-size:13px;font-weight:700;cursor:pointer}
+.t-foot .re[disabled]{opacity:.5;cursor:default}
+@media (max-width:560px){
+  table.t-tbl th.ct,table.t-tbl td.ct{display:none}
+  table.t-tbl th,table.t-tbl td{padding:9px 10px}
+  .t-bar .pct{width:54px}
+}
 .video-link{display:inline-block;margin-left:4px;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--c2)}
 .debate{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
 .speech{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
@@ -299,6 +333,21 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
 <div id="slates"></div>
 
 <main class="wrap compare">
+  <section class="turnout" aria-labelledby="turnout-title" id="turnout">
+    <div class="sec-head">
+      <div><h2 id="turnout-title">투표율</h2><p>민주노총 선거관리위원회가 공개하는 산별연맹·지역본부별 투표율이에요. 페이지를 열 때마다 새로 불러와요. <a class="video-link" href="https://list.kctu.org/ratio" target="_blank" rel="noopener">선관위 투표율 현황 →</a></p></div>
+      <div class="tools" role="tablist" aria-label="투표율 구분" id="t-tabs"></div>
+    </div>
+    <p class="t-hero"><span class="lab">민주노총 전체</span><b id="t-total">—</b><span class="base" id="t-base"></span></p>
+    <div class="t-wrap"><div id="t-body"></div></div>
+    <div class="t-foot">
+      <button type="button" class="re" id="t-sort">가나다순으로 보기</button>
+      <button type="button" class="re" id="t-reload">새로 불러오기</button>
+      <span class="debate-note" id="t-msg" style="margin:0"></span>
+    </div>
+    <p class="debate-note">선관위가 10분마다 갱신하는 집계를 그대로 가져와 보여 주는 것이라, 이 페이지의 숫자는 불러온 시각 기준이에요. 투표율 0%로 집계된 곳이 있을 수 있는데, 조직마다 투표 일정과 집계 방식이 다를 수 있으니 <a href="https://list.kctu.org/ratio" target="_blank" rel="noopener">선관위 원자료</a>로 확인해 주세요.</p>
+  </section>
+
   <section aria-labelledby="issue-title" id="issues">
     <div class="sec-head">
       <div><h2 id="issue-title">쟁점 해설</h2><p>이번 선거에서 많이 이야기되는 민주노총 현안의 배경과 경과를 정리했어요. 11월 10일 기준이에요.</p></div>
@@ -1149,6 +1198,77 @@ document.querySelectorAll("[data-order]").forEach((b) => b.onclick = () => {
   drawAll();
 });
 drawAll();
+
+/* ---------- 투표율 ----------
+   민주노총 선관위 투표율 현황(list.kctu.org/ratio)이 쓰는 공개 JSON을 그대로 불러와 보여 줌.
+   불러오지 못하면 아래 FALLBACK(가져온 시각 기준 스냅샷)을 대신 보여 주고 그 사실을 알림. */
+// 선관위 원서버는 Access-Control-Allow-Origin 헤더를 두 번 보내서 브라우저가 거부함.
+// 그래서 같은 집계를 서버에서 대신 받아 정리해 주는 중계 함수를 거침.
+const T_API = "https://eonixnwmqpiktmcaeznf.supabase.co/functions/v1/kctu-turnout";
+const T_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVvbml4bndtcXBpa3RtY2Flem5mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI3MjU3OTMsImV4cCI6MjEwODMwMTc5M30.2N_5RvUGwQUrBYEwq2EvuAoYTqa8faA9bWf2ZdDmB2U";
+const T_FALLBACK = {
+  baseTime: "11월 21일 03시 36분", totalRatio: "23.73%", stale: true,
+  division: [["건설산업연맹",21101,67099],["공공운수노조",54348,219685],["공무원노조",0,113864],["교수노조",235,1192],
+    ["금속노조",49042,181797],["대학노조",2206,6755],["민주여성노조",469,2070],["민주일반연맹",18812,39141],
+    ["보건의료노조",18527,86044],["비정규교수노조",275,1721],["사무금융노조",14251,58131],["서비스연맹",38868,88371],
+    ["언론노조",1779,14612],["전교조",0,38014],["정보경제연맹",874,3541],["화섬식품노조",9903,49474]],
+  region: [["강원",9852,35740],["경기",38042,161516],["경남",14223,67303],["경북",8609,32945],
+    ["광주",9380,42864],["대구",7030,33868],["대전",9434,29765],["부산",12176,63193],
+    ["서울",36175,187257],["세종충남",16687,59584],["울산",20725,67588],["인천",13788,44579],
+    ["전남",13757,55132],["전북",9917,41988],["제주",2971,13949],["충북",8694,37968]],
+};
+const T_TABS = [["division", "산별연맹"], ["region", "지역본부"]];
+let tKind = "division", tSort = "ratio", tData = null;
+
+const tPct = (voted, voters) => (voters > 0 ? (voted / voters) * 100 : 0);
+
+function drawTurnout() {
+  const d = tData || T_FALLBACK;
+  $("#t-total").textContent = d.totalRatio || "—";
+  $("#t-base").textContent = d.baseTime ? d.baseTime + " 기준" : "";
+  $("#t-tabs").innerHTML = T_TABS.map(([id, name]) =>
+    `<button class="tool" type="button" role="tab" data-tkind="${id}" aria-selected="${id === tKind}" aria-pressed="${id === tKind}">${name}</button>`).join("");
+
+  const rows = (d[tKind] || []).slice();
+  rows.sort(tSort === "ratio"
+    ? (a, b) => tPct(b[1], b[2]) - tPct(a[1], a[2]) || a[0].localeCompare(b[0], "ko")
+    : (a, b) => a[0].localeCompare(b[0], "ko"));
+  const head = tKind === "division" ? "산별연맹" : "지역본부";
+
+  $("#t-body").innerHTML = `<table class="t-tbl"><caption class="sr-only">${head}별 투표율</caption>
+    <thead><tr><th scope="col">${head}</th><th scope="col">투표율</th><th scope="col" class="ct">투표수 / 선거인수</th></tr></thead>
+    <tbody>${rows.map(([name, voted, voters]) => {
+      const p = tPct(voted, voters);
+      return `<tr${p === 0 ? ' class="t-zero"' : ""}><td class="nm">${esc(name)}</td>
+        <td><div class="t-bar"><span class="track"><i style="width:${p.toFixed(2)}%"></i></span><span class="pct">${p.toFixed(2)}%</span></div></td>
+        <td class="ct">${voted.toLocaleString("ko")} / ${voters.toLocaleString("ko")}</td></tr>`;
+    }).join("")}</tbody></table>`;
+
+  $("#t-sort").textContent = tSort === "ratio" ? "가나다순으로 보기" : "투표율순으로 보기";
+  document.querySelectorAll("[data-tkind]").forEach((b) => b.onclick = () => { tKind = b.dataset.tkind; drawTurnout(); });
+}
+
+async function loadTurnout() {
+  const btn = $("#t-reload"), msg = $("#t-msg");
+  btn.disabled = true; msg.textContent = "불러오는 중…";
+  try {
+    const res = await fetch(T_API, { method: "POST", headers: { "Authorization": "Bearer " + T_KEY } });
+    const x = await res.json();
+    if (!res.ok || x.error) throw new Error(x.error || "HTTP " + res.status);
+    if (!Array.isArray(x.division) || !x.division.length) throw new Error("빈 응답");
+    tData = x;
+    msg.textContent = "";
+  } catch (e) {
+    tData = null;
+    msg.textContent = "선관위 집계를 불러오지 못해, 마지막으로 확인한 " + T_FALLBACK.baseTime + " 집계를 보여 주고 있어요.";
+  }
+  drawTurnout(); btn.disabled = false;
+}
+
+$("#t-sort").addEventListener("click", () => { tSort = tSort === "ratio" ? "name" : "ratio"; drawTurnout(); });
+$("#t-reload").addEventListener("click", loadTurnout);
+drawTurnout();
+loadTurnout();
 
 $("#theme").addEventListener("click", () => {
   const root = document.documentElement;
