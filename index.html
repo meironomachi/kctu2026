@@ -199,6 +199,25 @@ img{display:block;max-width:100%}
 /* ---------- 비교 ---------- */
 main.compare{padding-top:56px;padding-bottom:24px}
 .compare section+section{margin-top:56px}
+/* ---------- 섹션 접고 펼치기 ---------- */
+.fold-bar{display:flex;gap:8px;justify-content:flex-end;margin:0 0 14px}
+.fold-bar button{border:1px solid var(--line);background:var(--paper);color:var(--muted);
+  border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.fold-bar button:hover{color:var(--ink);border-color:var(--ink)}
+.sec-toggle{display:flex;width:100%;align-items:center;gap:10px;background:none;border:0;
+  padding:14px 0;cursor:pointer;text-align:left;border-top:2px solid var(--ink)}
+.sec-toggle h2{margin:0;font-size:26px;font-weight:900;letter-spacing:-.01em;flex:1}
+.sec-toggle .chev{flex:none;width:26px;height:26px;display:grid;place-items:center;
+  border:1px solid var(--line);border-radius:999px;color:var(--muted);transition:transform .18s}
+.sec-toggle .chev svg{width:13px;height:13px}
+.sec-toggle[aria-expanded="true"] .chev{transform:rotate(180deg);color:var(--ink);border-color:var(--ink)}
+.sec-toggle:hover .chev{color:var(--ink);border-color:var(--ink)}
+.sec-toggle .peek{flex:none;font-size:12.5px;font-weight:700;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.sec-toggle .chev{transition:none}}
+main.compare > section{margin-top:0}
+main.compare > section + section{margin-top:0}
+.sec-body{padding-bottom:28px}
+.sec-body[hidden]{display:none}
 .sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
 .sec-head h2{margin:0;font-size:26px;font-weight:900;letter-spacing:-.01em}
 .sec-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
@@ -1198,6 +1217,99 @@ document.querySelectorAll("[data-order]").forEach((b) => b.onclick = () => {
   drawAll();
 });
 drawAll();
+
+/* ---------- 섹션 접고 펼치기 ----------
+   페이지가 길어서 제목만 남기고 접음. 연 상태는 이 브라우저에 기억해 두고,
+   주소에 #issues 같은 자리가 붙어 들어오면 그 칸은 열어 줌. */
+const FOLD_KEY = "kctu-fold";
+const FOLD_OPEN_DEFAULT = ["turnout"];   // 투표율만 처음부터 펼쳐 둠
+
+const foldRead = () => { try { return JSON.parse(localStorage.getItem(FOLD_KEY)) || {}; } catch (e) { return {}; } };
+const foldWrite = (s) => { try { localStorage.setItem(FOLD_KEY, JSON.stringify(s)); } catch (e) {} };
+
+function setupFold() {
+  const saved = foldRead();
+  const wanted = location.hash.slice(1);
+  const chev = '<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>';
+
+  const secs = [...document.querySelectorAll("main.compare > section")];
+  secs.forEach((sec, i) => {
+    const head = sec.querySelector(".sec-head");
+    const h2 = sec.querySelector("h2");
+    if (!head || !h2) return;
+    const key = sec.id || h2.id || `sec${i}`;
+    if (!sec.id) sec.id = key;
+
+    // 제목만 남기고 나머지를 한 상자에 몰아넣음
+    const body = document.createElement("div");
+    body.className = "sec-body";
+    body.id = `body-${key}`;
+    while (head.nextSibling) body.append(head.nextSibling);
+    // 맨 앞에 끼우는 방식이라, 탭을 먼저 넣고 설명문단을 넣어야 '설명 → 탭' 차례가 됨
+    const titleBlock = h2.parentElement;              // h2 + 설명문단
+    [...head.children].forEach((el) => { if (el !== titleBlock) body.prepend(el); });
+    [...titleBlock.children].reverse().forEach((el) => { if (el !== h2) body.prepend(el); });
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "sec-toggle";
+    btn.setAttribute("aria-controls", body.id);
+    btn.append(h2, document.createRange().createContextualFragment(chev));
+    head.replaceWith(btn);
+    sec.append(body);
+
+    const open = key in saved ? saved[key] : FOLD_OPEN_DEFAULT.includes(key);
+    setFold(btn, body, open);
+    btn.addEventListener("click", () => {
+      const now = btn.getAttribute("aria-expanded") !== "true";
+      setFold(btn, body, now);
+      const s = foldRead(); s[key] = now; foldWrite(s);
+    });
+  });
+
+  // 모두 펼치기 / 모두 접기
+  const bar = document.createElement("div");
+  bar.className = "fold-bar";
+  bar.innerHTML = '<button type="button" data-fold="open">모두 펼치기</button><button type="button" data-fold="close">모두 접기</button>';
+  document.querySelector("main.compare").prepend(bar);
+  bar.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-fold]");
+    if (!b) return;
+    const open = b.dataset.fold === "open";
+    const s = foldRead();
+    document.querySelectorAll(".sec-toggle").forEach((t) => {
+      const bd = document.getElementById(t.getAttribute("aria-controls"));
+      setFold(t, bd, open);
+      s[bd.id.replace(/^body-/, "")] = open;
+    });
+    foldWrite(s);
+  });
+
+  // #rally 처럼 칸 안쪽 자리를 가리켜 들어와도 그 칸을 열어 줌
+  openByHash(wanted);
+  addEventListener("hashchange", () => openByHash(location.hash.slice(1)));
+}
+
+function openByHash(id) {
+  if (!id) return;
+  const target = document.getElementById(id);
+  const sec = target?.closest("main.compare > section");
+  if (!sec) return;
+  const btn = sec.querySelector(".sec-toggle");
+  const body = document.getElementById(btn?.getAttribute("aria-controls"));
+  if (btn && body) {
+    setFold(btn, body, true);
+    const s = foldRead(); s[body.id.replace(/^body-/, "")] = true; foldWrite(s);
+  }
+  target.scrollIntoView();
+}
+
+function setFold(btn, body, open) {
+  btn.setAttribute("aria-expanded", String(open));
+  body.hidden = !open;
+}
+
+setupFold();
 
 /* ---------- 투표율 ----------
    민주노총 선관위 투표율 현황(list.kctu.org/ratio)이 쓰는 공개 JSON을 그대로 불러와 보여 줌.
