@@ -27,6 +27,19 @@ SEAM = 24                 # 두 칸이 맞닿는 자리는 서로 섞이니 조�
 SKIN_H = (0.02, 0.13)
 SKIN_S = (0.15, 0.62)
 
+# 자동으로 뽑은 색이 그 조의 상징색과 다른 곳은 손으로 집는다.
+# 집은 값도 밝기·채도는 아래 fit() 으로 똑같이 맞춘다.
+# 칸 번호는 기호 순 (0 = 기호 1번)
+MANUAL = {
+    # 기호 2번은 바탕이 희고 큰 '2' 와 제목이 연두색이다
+    "incheon": {1: "#7ebe22"},
+    # 바탕색보다 큰 숫자 색이 그 조의 색. '1' 은 빨강, '2' 는 노랑
+    "ulsan": {0: "#c40d21", 1: "#fff203"},
+    # 아래 띠가 붉은 분홍인데 자동으로는 빨강으로 떨어진다.
+    # 빨강 쓰는 지역(대구·세종충남·강원)과 섞이기도 해서 분홍 쪽으로 집었다
+    "busan": {0: "#e8447a"},
+}
+
 
 def panels(im, n):
     """후보조 수에 맞춰 포스터를 칸으로 나눈다. 둘이면 위가 기호 1번."""
@@ -58,15 +71,24 @@ def dominant(img):
     return fit(h, s, v)
 
 
+def from_hex(c):
+    r, g, b = (int(c[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    return fit(*colorsys.rgb_to_hsv(r, g, b))
+
+
 def fit(h, s, v):
     """막대로 썼을 때 밝은 배경에서도 어두운 배경에서도 보이게 밝기를 맞춘다."""
     s = min(max(s, 0.45), 0.92)
+    # 노랑·연두는 원래 밝은 색이라 다른 색과 같은 천장을 씌우면 국방색이 된다.
+    # 그 띠만 천장을 크게 올리고, 대신 막대에 가는 테두리를 둘러 밝은
+    # 바탕에서도 가장자리가 보이게 한다 (regions.html 의 .rg-bar span)
+    hi = 0.78 if 0.10 <= h <= 0.25 else 0.52
     for _ in range(40):
         r, g, b = colorsys.hsv_to_rgb(h, s, v)
         y = 0.2126 * r + 0.7152 * g + 0.0722 * b   # 눈에 보이는 밝기
         if y < 0.20:
             v = min(1.0, v + 0.02)
-        elif y > 0.52:
+        elif y > hi:
             v = max(0.05, v - 0.02)
         else:
             break
@@ -84,7 +106,9 @@ def main():
             print(f"  포스터 없음: {rid}")
             continue
         im = Image.open(path)
-        out[rid] = [dominant(p) for p in panels(im, n)]
+        hand = MANUAL.get(rid, {})
+        out[rid] = [from_hex(hand[k]) if k in hand else dominant(p)
+                    for k, p in enumerate(panels(im, n))]
         print(f"  {rid:<16} {n}조  {' '.join(out[rid])}")
 
     path = os.path.join(ROOT, "region-colors.js")

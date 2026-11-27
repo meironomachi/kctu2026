@@ -8,7 +8,7 @@ export const SLATE_COLORS = {
  ],
  "incheon": [
   "#d96315",
-  "#0c3893"
+  "#7ebe22"
  ],
  "gyeonggi": [
   "#e36518",
@@ -38,14 +38,14 @@ export const SLATE_COLORS = {
   "#e51257"
  ],
  "ulsan": [
-  "#818c21",
-  "#dc5c12"
+  "#c41023",
+  "#dbd112"
  ],
  "gyeongnam": [
   "#243559"
  ],
  "busan": [
-  "#e82233"
+  "#e8447a"
  ],
  "gwangju": [
   "#a40d6e"

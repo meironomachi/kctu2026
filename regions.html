@@ -41,12 +41,13 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
 .rg-mapwrap{margin:0 0 18px}
 .rg-svg{display:block;width:100%;max-width:400px;height:auto;margin:0 auto 12px}
 .rg-area{fill:var(--paper);stroke:var(--line);stroke-width:2.5;cursor:pointer;
-  transition:fill .12s}
+  transition:fill .12s,stroke-width .12s}
 .rg-area:hover{fill:var(--soft)}
-.rg-area:focus-visible{outline:none;stroke:var(--ink);stroke-width:5}
+.rg-area:focus-visible{outline:none;stroke:var(--ink);stroke-width:6}
 .rg-area[data-state="runoff"]{stroke:#d4000f;stroke-width:4}
-.rg-area.on{fill:var(--ink)}
-.rg-area[data-state="runoff"].on{fill:#d4000f;stroke:#d4000f}
+/* 고른 곳은 속을 칠하지 않고 테두리만 굵게 (글씨가 가려지지 않는다) */
+.rg-area.on{stroke:var(--ink);stroke-width:7}
+.rg-area[data-state="runoff"].on{stroke:#d4000f}
 .rg-lab{font-size:30px;font-weight:700;fill:var(--muted);text-anchor:middle;
   dominant-baseline:middle;pointer-events:none;font-family:inherit}
 .rg-lab.sm{font-size:25px;dominant-baseline:middle}
@@ -92,10 +93,16 @@ text.rg-lab.on{fill:var(--ink)}
 .rg-people span{display:flex;flex-direction:column;line-height:1.2}
 .rg-people small{font-size:11px;color:var(--muted)}
 .rg-people b{font-size:15px}
+/* 현직 본부장이 다시 나온 경우 */
+.rg-inc{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;
+  background:var(--soft);color:var(--muted);font-size:10.5px;font-weight:800;
+  font-style:normal;vertical-align:2px;letter-spacing:.02em}
+.rg-slate.win .rg-inc{background:var(--paper)}
 .rg-bar{height:7px;border-radius:999px;background:var(--soft);overflow:hidden}
 .rg-slate.win .rg-bar{background:var(--bg)}
 /* --sc 는 그 지역 포스터에서 뽑은 후보조 상징색. 없으면 예전 색으로 */
-.rg-bar span{display:block;height:100%;border-radius:999px;background:var(--sc,var(--muted))}
+.rg-bar span{display:block;height:100%;border-radius:999px;background:var(--sc,var(--muted));
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.22)}   /* 노랑처럼 밝은 색도 가장자리가 보이게 */
 .rg-slate.win .rg-bar span{background:var(--sc,var(--ink))}
 .rg-slate.to-runoff .rg-bar span{background:var(--sc,#d4000f)}
 .rg-no::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;
@@ -139,7 +146,7 @@ text.rg-lab.on{fill:var(--ink)}
 </div>
 
 <script type="module">
-import { drawRegions } from "./regions-ui.js?v=4";
+import { drawRegions } from "./regions-ui.js?v=7";
 drawRegions();
 </script>
 <script>

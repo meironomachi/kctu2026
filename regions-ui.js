@@ -1,7 +1,7 @@
 // 지역본부 선거 결과: 타일 지도를 누르면 그 지역 결과가 아래에 펼쳐진다.
-import { REGIONS, ROLE3, turnoutOf, topOf } from "./regions.js?v=1";
+import { REGIONS, ROLE3, turnoutOf, topOf } from "./regions.js?v=2";
 import { VIEWBOX, PATHS, LABELS } from "./map-paths.js?v=2";
-import { SLATE_COLORS } from "./region-colors.js?v=1";
+import { SLATE_COLORS } from "./region-colors.js?v=2";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -31,11 +31,11 @@ function drawMap() {
   return `<div class="rg-mapwrap">
     <svg class="rg-svg" viewBox="${VIEWBOX}" role="group" aria-label="지역 고르기"
          xmlns="http://www.w3.org/2000/svg">
-      ${REGIONS.map((r) => `<path class="rg-area" d="${PATHS[r.id]}" data-rg="${r.id}"
+      <g class="rg-areas">${REGIONS.map((r) => `<path class="rg-area" d="${PATHS[r.id]}" data-rg="${r.id}"
           data-state="${r.state}" tabindex="0" role="button" aria-pressed="false"
           aria-label="${esc(r.name)} ${r.state === "runoff" ? "결선" : pct(topOf(r)[3])}">
-          <title>${esc(r.name)}</title></path>`).join("")}
-      ${REGIONS.map((r) => {
+          <title>${esc(r.name)}</title></path>`).join("")}</g>
+      <g class="rg-labs">${REGIONS.map((r) => {
         const L = LABELS[r.id];
         if (!L) return "";
         if (L.big) return `<text class="rg-lab" x="${L.x}" y="${L.y}" data-rg="${r.id}">${esc(r.name)}</text>`;
@@ -43,7 +43,7 @@ function drawMap() {
         const [dx, dy, anchor] = METRO_LABEL[r.id] ?? [34, 10, "start"];
         return `<g data-rg="${r.id}"><circle class="rg-dot" cx="${L.x}" cy="${L.y}" r="10"/>
           <text class="rg-lab sm" x="${L.x + dx}" y="${L.y + dy}" text-anchor="${anchor}">${esc(r.name)}</text></g>`;
-      }).join("")}
+      }).join("")}</g>
     </svg>
     <div class="rg-chips">${REGIONS.map((r) =>
       `<button type="button" class="rg-chip" data-rg="${r.id}" data-state="${r.state}"
@@ -86,7 +86,8 @@ function panel(r) {
           <div class="rg-no">${no === "단독" ? "단독" : `기호 ${no}`}</div>
           <div class="rg-body">
             <div class="rg-people">${people.map((p, k) =>
-              `<span><small>${ROLE3[k]}</small><b>${esc(p)}</b></span>`).join("")}</div>
+              `<span><small>${ROLE3[k]}</small><b>${esc(p)}${
+                k === 0 && r.incumbent === no ? '<i class="rg-inc">현직</i>' : ""}</b></span>`).join("")}</div>
             <div class="rg-bar"><span style="width:${(rate / Math.max(max, 50)) * 100}%"></span></div>
             <div class="rg-nums"><b>${pct(rate)}</b><span>${num(votes)}표</span>
               ${win ? '<em>당선</em>' : r.state === "runoff" && i === 0 ? '<em class="rf">결선행</em>' : ""}</div>
@@ -113,6 +114,8 @@ function select(id, { focus = false } = {}) {
     const on = b.dataset.rg === id;
     if (b.hasAttribute("aria-pressed")) b.setAttribute("aria-pressed", String(on));
     b.classList.toggle("on", on);
+    // 굵은 테두리가 옆 도형에 가리지 않도록 고른 도형을 맨 뒤로 보낸다
+    if (on && b.classList.contains("rg-area")) b.parentNode.appendChild(b);
   });
   const box = $("#rg-detail");
   box.innerHTML = panel(r);

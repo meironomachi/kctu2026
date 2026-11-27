@@ -56,7 +56,8 @@ function bars(result, { badge, max = 100 }) {
     const tag = badge(r.n, i);
     return `<li data-n="${r.n}" class="${tag ? "picked" : ""}">
       <span class="rn">${r.n}</span>
-      <span class="rw"><b>${esc(s?.people[0][0] ?? "")}</b><small>${esc(s?.slogan ?? "")}</small></span>
+      <span class="rw"><b>${esc(s?.people[0][0] ?? "")}${
+        s?.people[0][3] ? '<i class="r-inc">현직</i>' : ""}</b><small>${esc(s?.slogan ?? "")}</small></span>
       <span class="rbar" aria-hidden="true"><i style="width:${Math.min(100, (r.basePct / scale) * 100)}%"></i>${
         half <= 100 ? `<em title="과반선" style="left:${half.toFixed(2)}%"></em>` : ""}</span>
       <span class="rv" title="유효투표 대비 ${pct(r.pct)}"><b>${pct(r.basePct)}</b><small>${n0(r.votes)}표</small></span>

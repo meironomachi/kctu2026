@@ -176,6 +176,9 @@ img{display:block;max-width:100%}
 .slate[data-n="1"] .person .role{color:#fff;opacity:.85}
 .person .nm{display:flex;align-items:baseline;gap:8px;margin-top:2px}
 .person .nm b{font-size:26px;font-weight:900;letter-spacing:-.02em}
+/* 현직이 다시 나온 경우 */
+.inc{flex:none;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.02em;
+  padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.22);align-self:center}
 .person .nm span{font-size:13px;opacity:.82}
 .person ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:3px}
 .person li{position:relative;padding-left:12px;font-size:13px;line-height:1.5;opacity:.9}
@@ -190,6 +193,16 @@ img{display:block;max-width:100%}
 .slate[data-n="3"] .main::before{color:var(--c3-hi)}
 .main b{display:block;margin-top:2px;font-size:19px;line-height:1.35;font-weight:900;letter-spacing:-.015em}
 .main p{margin:8px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}
+/* 공약 묶음은 길어서 접어 둔다 */
+.bundle-fold{position:relative}
+.bundle-fold>summary{list-style:none;cursor:pointer}
+.bundle-fold>summary::-webkit-details-marker{display:none}
+.bundle-fold>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.bf-hint{flex:none;order:3;font-size:12px;font-weight:700;letter-spacing:0;opacity:.8}
+.bf-hint::after{content:" ▾";font-weight:900}
+.bundle-fold[open]>summary .bf-hint::after{content:" ▴"}
+.bundle-fold[open]>summary .bf-hint{opacity:.6}
+.bundle-fold>summary:hover .bf-hint{opacity:1}
 .bundles{position:relative;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
 .bundle{background:var(--cd);border-radius:14px;padding:16px 18px}
 .bundle h4{margin:0 0 8px;font-size:17px;font-weight:900;color:var(--ch)}
@@ -223,6 +236,9 @@ img{display:block;max-width:100%}
 .res-bars li[data-n="1"] .rn{color:#fff}
 .res-bars .rw{display:grid;line-height:1.3;min-width:0}
 .res-bars .rw b{font-size:16px}
+.r-inc{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;
+  background:var(--soft);color:var(--muted);font-size:10.5px;font-weight:800;
+  font-style:normal;vertical-align:1px}
 .res-bars .rw small{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rbar{position:relative;height:18px;border-radius:6px;background:var(--paper);overflow:hidden}
 .rbar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--c);transition:width .6s ease}
@@ -562,7 +578,8 @@ const SLATES = [
     n: 2, slogan: "돌파! 사회적 교섭", logo: "slogan2.svg?v=2", photo: "img/team2.jpg?v=1",
     mottos: ["길을 여는 민주노총", "당선 즉시 온라인 대의원대회 개최! 투쟁으로 사회적 교섭 돌파!"],
     people: [
-      ["양경수", "금속노조", ["10기, 11기 민주노총 위원장", "전) 기아자동차지부 화성지회 사내하청분회장", "전) 민주노총 경기지역본부장"]],
+      // 네 번째 자리가 참이면 현직. 10·11기 위원장으로 3선에 나왔다
+      ["양경수", "금속노조", ["10기, 11기 민주노총 위원장", "전) 기아자동차지부 화성지회 사내하청분회장", "전) 민주노총 경기지역본부장"], true],
       ["정재범", "보건의료노조", ["9대, 10대 보건의료노조 부위원장", "2019년 부산대학교병원 비정규직 정규직화 30일 단식 농성", "전) 보건의료노조 부산대학교병원 지부장"]],
       ["엄미경", "민주일반연맹", ["11기 민주노총 부위원장(사무총장 직무대행)", "전) 9기 민주노총 부위원장(통일위원장)", "전) 윤석열 퇴진 비상행동 공동상황실장"]],
     ],
@@ -654,14 +671,16 @@ function drawSlates() {
           </div>
           <div class="sl-photo"><img src="${s.photo}" alt="기호 ${n}번 후보조 ${s.people.map((p) => esc(p[0])).join(", ")}" loading="lazy" width="1200" height="600"></div>
         </div>
-        <div class="people">${s.people.map(([name, u, careers], i) => `<div class="person">
+        <div class="people">${s.people.map(([name, u, careers, inc], i) => `<div class="person">
           <div class="role">${ROLES[i]} 후보</div>
-          <div class="nm"><b>${esc(name)}</b><span>${esc(u)}</span></div>
+          <div class="nm"><b>${esc(name)}</b>${inc ? '<i class="inc">현직</i>' : ""}<span>${esc(u)}</span></div>
           <ul>${careers.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>`).join("")}</div>
         <h3 class="block-title">${esc(s.mainsTitle ?? "대표 공약")}</h3>
         <div class="mains">${s.mains.map(([t, d]) => `<div class="main"><b>${esc(t)}</b>${d ? `<p>${esc(d)}</p>` : ""}</div>`).join("")}</div>
-        <h3 class="block-title">공약 묶음</h3>
-        <div class="bundles">${s.bundles.map(([t, items]) => `<div class="bundle"><h4>${esc(t)}</h4><ul>${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>
+        <details class="bundle-fold">
+          <summary class="block-title">공약 묶음<span class="bf-hint">${s.bundles.length}묶음 · 눌러서 펼쳐 보기</span></summary>
+          <div class="bundles">${s.bundles.map(([t, items]) => `<div class="bundle"><h4>${esc(t)}</h4><ul>${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>
+        </details>
         <p class="src">기호 ${n}번 선본 후보 소개 자료 기준</p>
       </div>
     </section>`;
@@ -1499,7 +1518,7 @@ $("#theme").addEventListener("click", () => {
   try { localStorage.setItem("meiro-theme", root.dataset.theme); } catch (e) {}
 });
 </script>
-<script type="module" src="results-ui.js?v=6"></script>
+<script type="module" src="results-ui.js?v=7"></script>
 <script type="module" src="feedback.js?v=2"></script>
 </body>
 </html>

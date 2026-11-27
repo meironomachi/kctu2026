@@ -3,6 +3,7 @@
 //
 // pos 는 지도 타일의 칸 자리 [열, 행]. 실제 지도를 본뜬 자리지 축척 지도는 아니다.
 // slates: [기호, 이름 셋, 득표, 득표율]. 단독 후보조는 기호를 "단독"으로 둔다.
+// incumbent: 그 조의 본부장 후보가 현직 본부장인 기호. 포스터 경력란으로 확인했다.
 // state: "won"(당선) | "runoff"(결선)
 
 export const REGIONS = [
@@ -18,15 +19,17 @@ export const REGIONS = [
   },
   {
     id: "incheon", name: "인천", pos: [1, 2], date: "11월 26일", state: "runoff",
+    incumbent: 1,                        // 김광호 — 현 인천지역본부 본부장
     eligible: 44579, voted: 32556, invalid: 1497, valid: 31059, turnout: 73.03,
     slates: [
       [1, ["김광호", "신창균", "이미영"], 14841, 45.59],
       [2, ["나은주", "이인화", "최명숙"], 16218, 49.82],
     ],
-    note: "1위가 과반에 못 미쳐 기호 2번 후보조의 결선 찬반 투표를 실시합니다. 결선 일정 공고는 11월 26일 시행 예정.",
+    note: "1위가 과반에 못 미쳐 기호 2번 후보조의 결선 찬반 투표를 실시합니다. 결선 투표는 12월 6일부터 10일까지입니다.",
   },
   {
     id: "gyeonggi", name: "경기", pos: [2, 1], date: "11월 26일", state: "won",
+    incumbent: 2,                        // 김진희 — 현 경기도본부 본부장
     eligible: 161516, voted: 99436, invalid: 6645, valid: 92791, turnout: 61.56,
     slates: [
       [1, ["김형삼", "윤강옥", "유정민"], 52282, 53.58],
@@ -71,6 +74,7 @@ export const REGIONS = [
   },
   {
     id: "jeonbuk", name: "전북", pos: [1, 5], date: "11월 25일", state: "won",
+    incumbent: "단독",                    // 이민경 — 현 전북본부장
     eligible: 41988, voted: 28126, invalid: 1427, valid: 26699, turnout: 66.99,
     slates: [["단독", ["이민경", "임영웅", "박인수"], 25069, 89.13]],
   },
