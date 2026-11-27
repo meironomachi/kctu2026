@@ -48,7 +48,12 @@ img{display:block;max-width:100%}
 [data-n="4"]{--c:var(--c4);--cd:var(--c4-deep);--ch:var(--c4-hi);--on:#fff}
 
 /* 최상단 속보 띠. 라벨은 제자리에 두고 글만 왼쪽으로 흐른다 */
-.newsflash{background:#d4000f;color:#fff;position:relative;z-index:5}
+.newsflash{display:block;background:#d4000f;color:#fff;position:relative;z-index:5;text-decoration:none}
+.newsflash:hover{background:#b80009}
+.newsflash:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.nf-more{flex:none;font-size:12px;font-weight:800;opacity:.92;white-space:nowrap;
+  border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:3px 9px}
+@media (max-width:560px){.nf-more{display:none}}
 .nf-wrap{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:12px;
   padding:9px max(16px,env(safe-area-inset-right)) 9px max(16px,env(safe-area-inset-left))}
 .nf-label{flex:none;background:#fff;color:#c3000e;border-radius:4px;padding:3px 9px;
@@ -115,71 +120,20 @@ img{display:block;max-width:100%}
 .out-slates[open]>summary::after{content:"▴"}
 .out-slates .slate{opacity:.92}
 
-/* ---------- 지역본부 결과 ---------- */
-.rg-lead{margin:0 0 14px;color:var(--muted)}
-.rg-lead b{color:var(--ink)}
-.rg-map{display:grid;gap:6px;max-width:460px;margin:0 0 18px;aspect-ratio:4/7}
-.rg-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;
-  padding:6px 4px;cursor:pointer;font-family:inherit;line-height:1.25;min-height:0}
-.rg-tile b{font-size:14px;font-weight:800}
-.rg-tile small{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
-.rg-tile:hover{border-color:var(--ink)}
-.rg-tile[data-state="runoff"]{border-color:#d4000f}
-.rg-tile[data-state="runoff"] small{color:#d4000f;font-weight:800}
-.rg-tile.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.rg-tile.on small{color:var(--bg);opacity:.8}
-
-.rg-panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.rg-head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-start}
-.rg-head h3{margin:0;font-size:20px}
-.rg-sub{margin:2px 0 0;color:var(--muted);font-size:13px}
-.rg-badge{flex:none;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:800;
-  background:var(--soft);color:var(--muted)}
-.rg-badge.runoff{background:#d4000f;color:#fff}
-
-.rg-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;
-  margin:14px 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.rg-stats div{display:flex;flex-direction:column;gap:1px}
-.rg-stats dt{font-size:12px;color:var(--muted)}
-.rg-stats dd{margin:0;font-weight:800;font-variant-numeric:tabular-nums}
-.rg-stats dd small{color:var(--muted);font-weight:400}
-
-.rg-slates{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.rg-slate{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;
-  border:1px solid var(--line);border-radius:12px;padding:11px 13px}
-.rg-slate.win{border-color:var(--ink);background:var(--soft)}
-.rg-slate.to-runoff{border-color:#d4000f}
-.rg-no{flex:none;font-weight:800;font-size:13px;color:var(--muted);white-space:nowrap;padding-top:2px}
-.rg-slate.win .rg-no{color:var(--ink)}
-.rg-people{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:7px}
-.rg-people span{display:flex;flex-direction:column;line-height:1.2}
-.rg-people small{font-size:11px;color:var(--muted)}
-.rg-people b{font-size:15px}
-.rg-bar{height:7px;border-radius:999px;background:var(--soft);overflow:hidden}
-.rg-slate.win .rg-bar{background:var(--bg)}
-.rg-bar span{display:block;height:100%;border-radius:999px;background:var(--muted)}
-.rg-slate.win .rg-bar span{background:var(--ink)}
-.rg-slate.to-runoff .rg-bar span{background:#d4000f}
-.rg-nums{display:flex;align-items:baseline;gap:8px;margin-top:5px;font-variant-numeric:tabular-nums}
-.rg-nums b{font-size:17px}
-.rg-nums span{color:var(--muted);font-size:13px}
-.rg-nums em{font-style:normal;font-weight:800;font-size:12px;border-radius:999px;
-  padding:2px 8px;background:var(--ink);color:var(--bg)}
-.rg-nums em.rf{background:#d4000f;color:#fff}
-
-.rg-note{margin:12px 0 0;font-size:13px;color:#d4000f;font-weight:700}
-.rg-fix{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
-.rg-poster{margin-top:12px}
-.rg-poster summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--muted)}
-.rg-poster summary:hover{color:var(--ink)}
-.rg-poster img{width:100%;max-width:560px;height:auto;margin-top:10px;border-radius:10px;border:1px solid var(--line)}
-@media (max-width:560px){
-  .rg-map{max-width:none;gap:5px}
-  .rg-tile b{font-size:13px}
-  .rg-slate{grid-template-columns:1fr;gap:6px}
-  .rg-no{padding-top:0}
-}
+/* 다른 쪽으로 넘기는 카드 */
+.go-card{display:flex;align-items:center;gap:16px;background:var(--paper);
+  border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:inherit}
+.go-card:hover{border-color:var(--ink)}
+.go-map{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;width:104px}
+.go-map i{display:block;height:21px;border:1px solid var(--line);border-radius:4px;
+  font-style:normal;font-size:8.5px;color:var(--muted);display:grid;place-items:center;overflow:hidden}
+.go-map i.rf{border-color:#d4000f;color:#d4000f;font-weight:800}
+.go-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.go-txt b{font-size:17px}
+.go-txt small{color:var(--muted);font-size:13.5px}
+.go-arrow{flex:none;color:var(--muted);font-size:20px}
+.go-card:hover .go-arrow{color:var(--ink)}
+@media (max-width:560px){.go-map{display:none}}
 
 /* ---------- 후보조 면 ---------- */
 .slate{background:var(--c);color:var(--on);padding:56px 0 64px;position:relative;overflow:hidden;scroll-margin-top:0}
@@ -421,17 +375,19 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
 </style>
 </head>
 <body>
-<div class="newsflash" role="region" aria-label="속보">
+<a class="newsflash" href="statement-3.html" target="_blank" rel="noopener"
+   aria-label="속보: 기호 3번 후보조, 결선에서 기호 1번 후보조 지지 선언 — 입장문 전문 보기 (새 창)">
   <div class="nf-wrap">
     <b class="nf-label">緊急速報</b>
     <div class="nf-view">
-      <div class="nf-track">
+      <div class="nf-track" aria-hidden="true">
         <span>기호 3번 김민영•문화현•안지섭 후보조, 결선에서 기호 1번 후보조 지지 선언</span>
-        <span aria-hidden="true">기호 3번 김민영•문화현•안지섭 후보조, 결선에서 기호 1번 후보조 지지 선언</span>
+        <span>기호 3번 김민영•문화현•안지섭 후보조, 결선에서 기호 1번 후보조 지지 선언</span>
       </div>
     </div>
+    <span class="nf-more" aria-hidden="true">입장문 전문 ↗</span>
   </div>
-</div>
+</a>
 <header class="cover">
   <div class="wrap">
     <div class="bar">
@@ -480,10 +436,18 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
   <section aria-labelledby="regions-title" id="regions">
     <div class="sec-head"><div>
       <h2 id="regions-title">지역본부 선거 결과</h2>
-      <p>16개 지역본부의 본부장·수석부본부장·사무처장 선거 결과예요. 각 지역본부 선거관리위원회 공고 그대로예요.</p>
+      <p>16개 지역본부의 본부장·수석부본부장·사무처장 선거예요. 중앙 임원선거와는 따로 치러졌어요.</p>
     </div></div>
-    <div id="regions-body"><p class="muted">불러오는 중…</p></div>
-    <p class="note">출처: 각 지역본부 선거관리위원회 '당선자 결정 공고'·'투표 결과 공고' (2026년 11월 25~26일). 포스터는 민주노총 중앙선거관리위원회 공보물이에요.</p>
+    <a class="go-card" href="regions.html">
+      <span class="go-map" aria-hidden="true">
+        <i>경기</i><i>강원</i><i class="rf">인천</i><i class="rf">서울</i><i>충남</i><i>충북</i><i>경북</i><i>대구</i>
+      </span>
+      <span class="go-txt">
+        <b>지도를 눌러 지역별로 보기</b>
+        <small>14곳 당선 확정 · 서울·인천 결선 투표 · 후보 포스터까지</small>
+      </span>
+      <span class="go-arrow" aria-hidden="true">→</span>
+    </a>
   </section>
 
   <section aria-labelledby="issue-title" id="issues">
@@ -1441,10 +1405,7 @@ function setFold(btn, body, open) {
   body.hidden = !open;
 }
 
-// 지역본부 결과는 따로 떼어 둔 파일에서 그린다
-import("./regions-ui.js?v=1").then((m) => { m.drawRegions(); setupFold(); })
-  .catch(() => { const b = document.querySelector("#regions-body");
-    if (b) b.innerHTML = '<p class="muted">지역본부 결과를 불러오지 못했어요.</p>'; setupFold(); });
+setupFold();
 
 /* ---------- 투표율 ----------
    민주노총 선관위 투표율 현황(list.kctu.org/ratio)이 쓰는 공개 JSON을 그대로 불러와 보여 줌.
