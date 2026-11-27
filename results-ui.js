@@ -44,15 +44,21 @@ async function checkAdmin(session) {
 }
 
 /* ---------- 그리기 ---------- */
-function bars(result, { badge }) {
-  // 막대와 숫자는 과반 기준(기본: 총 투표수) 대비 비율이라 과반선은 늘 가운데
+function bars(result, { badge, max = 100 }) {
+  // 숫자는 과반 기준(기본: 총 투표수) 대비 비율. 막대만 max 까지로 늘려 그린다.
+  // 후보조가 넷인 1차 투표는 아무도 50%에 못 미쳐 100% 자로 재면 다 짧아 보인다.
+  // 1등이 max 를 넘으면 1등에 맞춘다
+  const top = Math.max(0, ...result.rows.map((r) => r.basePct || 0));
+  const scale = Math.max(max, top);
+  const half = (50 / scale) * 100; // 과반선 자리. 자 밖으로 나가면 안 그린다
   return `<ol class="res-bars">${result.rows.map((r, i) => {
     const s = slate(r.n);
     const tag = badge(r.n, i);
     return `<li data-n="${r.n}" class="${tag ? "picked" : ""}">
       <span class="rn">${r.n}</span>
       <span class="rw"><b>${esc(s?.people[0][0] ?? "")}</b><small>${esc(s?.slogan ?? "")}</small></span>
-      <span class="rbar" aria-hidden="true"><i style="width:${Math.min(100, r.basePct)}%"></i><em title="과반선"></em></span>
+      <span class="rbar" aria-hidden="true"><i style="width:${Math.min(100, (r.basePct / scale) * 100)}%"></i>${
+        half <= 100 ? `<em title="과반선" style="left:${half.toFixed(2)}%"></em>` : ""}</span>
       <span class="rv" title="유효투표 대비 ${pct(r.pct)}"><b>${pct(r.basePct)}</b><small>${n0(r.votes)}표</small></span>
       <span class="rtag">${tag ? `<span class="tag ${tag.cls}">${tag.text}</span>` : ""}</span>
     </li>`;
@@ -94,9 +100,9 @@ function draw() {
       </section>` : ""}
       <section class="res-round"><h3>1차 투표 ${first.final ? "<span>확정</span>" : "<span class=live>개표 중</span>"}</h3>
         ${stats(data.first ?? {}, first.valid)}
-        ${bars(first, { badge: (n) => first.final ? (first.winner === n ? { cls: "won", text: "당선" } : first.runoff?.includes(n) && !first.tie ? { cls: "run", text: "결선 진출" } : null) : null })}
+        ${bars(first, { max: 40, badge: (n) => first.final ? (first.winner === n ? { cls: "won", text: "당선" } : first.runoff?.includes(n) && !first.tie ? { cls: "run", text: "결선 진출" } : null) : null })}
       </section>
-      <p class="res-note">득표율과 막대는 ${basisText} 대비예요. 과반 기준: 그 절반 초과 (막대 가운데 점선). 단독 과반 후보조가 없으면 1·2위 후보조가 결선에 올라가요. ${data.mock ? "지금 보이는 숫자는 화면을 미리 보기 위한 <b>모의 결과</b>예요." : "결과는 공식 발표를 옮겨 적은 것으로, 정확한 결과는 선거관리위원회 공고를 확인해 주세요."}${updatedAt && first.started ? ` · ${stamp(updatedAt)} 기준` : ""}</p>`
+      <p class="res-note">득표율은 ${basisText} 대비예요. 막대는 서로 견주기 좋게 1차 투표는 40%까지, 결선 투표는 100%까지로 그렸어요(결선 막대 가운데 점선이 과반선). 단독 과반 후보조가 없으면 1·2위 후보조가 결선에 올라가요. ${data.mock ? "지금 보이는 숫자는 화면을 미리 보기 위한 <b>모의 결과</b>예요." : "결과는 공식 발표를 옮겨 적은 것으로, 정확한 결과는 선거관리위원회 공고를 확인해 주세요."}${updatedAt && first.started ? ` · ${stamp(updatedAt)} 기준` : ""}</p>`
       : `<dl class="res-stats" style="margin-top:12px"><div><dt>선거인</dt><dd>${n0(ELIGIBLE)}명</dd></div></dl><p class="res-note">개표가 시작되면 후보조별 득표와 당선·결선 여부를 여기에 보여 드려요. 단독 과반 후보조가 없으면 1·2위 후보조가 결선에 올라가요.</p>`}
   </div>`;
   document.getElementById("res-edit")?.addEventListener("click", editDialog);

@@ -119,6 +119,20 @@ img{display:block;max-width:100%}
 .out-slates>summary::after{content:"▾";margin-left:auto;color:var(--muted);font-size:14px}
 .out-slates[open]>summary::after{content:"▴"}
 .out-slates .slate{opacity:.92}
+/* 넓은 화면에서는 두 조를 한 줄에 나란히. 안쪽 칸들은 알아서 한 줄로 접힌다 */
+@media (min-width:1000px){
+  .out-slates>div{display:grid;grid-template-columns:1fr 1fr}
+  .out-slates .slate{padding:40px 0 48px}
+  .out-slates .slate::before{font-size:clamp(160px,17vw,300px);right:-1vw;top:-3vw}
+  .out-slates .sl-head{grid-template-columns:minmax(0,1fr);gap:20px}
+  .out-slates .sl-kicker b{font-size:clamp(56px,5vw,80px)}
+  .out-slates .sl-logo{height:clamp(84px,7vw,120px);margin-top:14px}
+  .out-slates .mottos li{font-size:clamp(15px,1.3vw,18px)}
+  .out-slates .mottos li+li{font-size:clamp(14px,1.1vw,15.5px)}
+  .out-slates .block-title{margin-top:30px}
+  .out-slates .person .nm b{font-size:22px}
+  .out-slates .main b{font-size:17px}
+}
 
 /* 다른 쪽으로 넘기는 카드 */
 .go-card{display:flex;align-items:center;gap:16px;background:var(--paper);
@@ -1485,7 +1499,7 @@ $("#theme").addEventListener("click", () => {
   try { localStorage.setItem("meiro-theme", root.dataset.theme); } catch (e) {}
 });
 </script>
-<script type="module" src="results-ui.js?v=5"></script>
+<script type="module" src="results-ui.js?v=6"></script>
 <script type="module" src="feedback.js?v=2"></script>
 </body>
 </html>
