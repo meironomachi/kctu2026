@@ -47,6 +47,26 @@ img{display:block;max-width:100%}
 [data-n="3"]{--c:var(--c3);--cd:var(--c3-deep);--ch:var(--c3-hi);--on:#fff}
 [data-n="4"]{--c:var(--c4);--cd:var(--c4-deep);--ch:var(--c4-hi);--on:#fff}
 
+/* 최상단 속보 띠. 라벨은 제자리에 두고 글만 왼쪽으로 흐른다 */
+.newsflash{background:#d4000f;color:#fff;position:relative;z-index:5}
+.nf-wrap{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:12px;
+  padding:9px max(16px,env(safe-area-inset-right)) 9px max(16px,env(safe-area-inset-left))}
+.nf-label{flex:none;background:#fff;color:#c3000e;border-radius:4px;padding:3px 9px;
+  font-weight:800;font-size:13px;letter-spacing:.08em;white-space:nowrap}
+.nf-view{flex:1;min-width:0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 28px),transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 28px),transparent)}
+.nf-track{display:flex;width:max-content;animation:nf-roll 26s linear infinite}
+.nf-track span{white-space:nowrap;font-weight:700;font-size:15px;padding-right:72px}
+.nf-view:hover .nf-track,.nf-view:focus-within .nf-track{animation-play-state:paused}
+/* 두 벌을 이어 붙이고 절반만큼 밀면 끊김 없이 이어진다 */
+@keyframes nf-roll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:560px){
+  .nf-label{font-size:12px;padding:2px 7px}
+  .nf-track span{font-size:14px;padding-right:48px}
+}
+/* 움직임을 줄이기로 한 분에게는 흐르지 않고 그대로 보인다 (위의 animation:none 규칙) */
+
 /* ---------- 표지 ---------- */
 .cover{background:radial-gradient(1200px 500px at 80% -10%,#2a2d38,transparent),var(--cover);color:#fff;padding-bottom:40px}
 .bar{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:14px 0}
@@ -323,6 +343,17 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
 </style>
 </head>
 <body>
+<div class="newsflash" role="region" aria-label="속보">
+  <div class="nf-wrap">
+    <b class="nf-label">緊急速報</b>
+    <div class="nf-view">
+      <div class="nf-track">
+        <span>기호 3번 김민영•문화현•안지섭 후보조, 결선에서 기호 1번 후보조 지지 선언</span>
+        <span aria-hidden="true">기호 3번 김민영•문화현•안지섭 후보조, 결선에서 기호 1번 후보조 지지 선언</span>
+      </div>
+    </div>
+  </div>
+</div>
 <header class="cover">
   <div class="wrap">
     <div class="bar">
