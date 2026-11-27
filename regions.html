@@ -94,9 +94,12 @@ text.rg-lab.on{fill:var(--ink)}
 .rg-people b{font-size:15px}
 .rg-bar{height:7px;border-radius:999px;background:var(--soft);overflow:hidden}
 .rg-slate.win .rg-bar{background:var(--bg)}
-.rg-bar span{display:block;height:100%;border-radius:999px;background:var(--muted)}
-.rg-slate.win .rg-bar span{background:var(--ink)}
-.rg-slate.to-runoff .rg-bar span{background:#d4000f}
+/* --sc 는 그 지역 포스터에서 뽑은 후보조 상징색. 없으면 예전 색으로 */
+.rg-bar span{display:block;height:100%;border-radius:999px;background:var(--sc,var(--muted))}
+.rg-slate.win .rg-bar span{background:var(--sc,var(--ink))}
+.rg-slate.to-runoff .rg-bar span{background:var(--sc,#d4000f)}
+.rg-no::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;
+  margin-right:6px;vertical-align:0;background:var(--sc,var(--line))}
 .rg-nums{display:flex;align-items:baseline;gap:8px;margin-top:5px;font-variant-numeric:tabular-nums}
 .rg-nums b{font-size:17px}
 .rg-nums span{color:var(--muted);font-size:13px}
@@ -131,11 +134,12 @@ text.rg-lab.on{fill:var(--ink)}
   <p class="note">출처: 각 지역본부 선거관리위원회 '당선자 결정 공고'·'투표 결과 공고' (2026년 11월 25~26일).
   포스터는 민주노총 중앙선거관리위원회 공보물이에요.
   지도는 통계청(KOSTAT) 2018 행정구역 경계를 썼고, 군위군은 2023년 대구 편입에 맞춰 옮겼어요. 세종은 세종충남지역본부에 들어가므로 충남과 합쳤고, 제주는 자리만 당겨 붙였어요.
+  득표율 막대 색은 각 지역본부 포스터에서 뽑은 후보조 상징색이에요.
   이 페이지는 meiro.kr에서 만든 <b>비공식</b> 특보로, 민주노총이나 선거관리위원회와 관계가 없어요.</p>
 </div>
 
 <script type="module">
-import { drawRegions } from "./regions-ui.js?v=3";
+import { drawRegions } from "./regions-ui.js?v=4";
 drawRegions();
 </script>
 <script>

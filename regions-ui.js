@@ -1,6 +1,7 @@
 // 지역본부 선거 결과: 타일 지도를 누르면 그 지역 결과가 아래에 펼쳐진다.
 import { REGIONS, ROLE3, turnoutOf, topOf } from "./regions.js?v=1";
 import { VIEWBOX, PATHS, LABELS } from "./map-paths.js?v=2";
+import { SLATE_COLORS } from "./region-colors.js?v=1";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -56,6 +57,8 @@ function panel(r) {
   const single = r.slates.length === 1;
   const rows = [...r.slates].sort((a, b) => b[2] - a[2]);
   const max = Math.max(...rows.map((s) => s[3]));
+  // 막대 색은 그 지역 포스터에서 뽑은 후보조 상징색. 기호 순으로 담겨 있다
+  const colorOf = (no) => (SLATE_COLORS[r.id] ?? [])[no === "단독" ? 0 : Number(no) - 1];
 
   return `<div class="rg-panel" id="rg-panel">
     <div class="rg-head">
@@ -78,7 +81,8 @@ function panel(r) {
       ${rows.map((s, i) => {
         const [no, people, votes, rate] = s;
         const win = (r.state === "won" && i === 0);
-        return `<li class="rg-slate${win ? " win" : ""}${r.state === "runoff" && i === 0 ? " to-runoff" : ""}">
+        const c = colorOf(no);
+        return `<li class="rg-slate${win ? " win" : ""}${r.state === "runoff" && i === 0 ? " to-runoff" : ""}"${c ? ` style="--sc:${c}"` : ""}>
           <div class="rg-no">${no === "단독" ? "단독" : `기호 ${no}`}</div>
           <div class="rg-body">
             <div class="rg-people">${people.map((p, k) =>
