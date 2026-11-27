@@ -1,5 +1,6 @@
 // 지역본부 선거 결과: 타일 지도를 누르면 그 지역 결과가 아래에 펼쳐진다.
 import { REGIONS, ROLE3, turnoutOf, topOf } from "./regions.js?v=1";
+import { VIEWBOX, PATHS, LABELS } from "./map-paths.js?v=1";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -16,21 +17,36 @@ const eun = (w) => {
 };
 let current = "seoul";
 
-/* ---------- 타일 지도 ---------- */
+// 광역시 이름을 점 옆 어디에 놓을지 [오른쪽으로, 아래로, 기준]
+const METRO_LABEL = {
+  seoul: [-18, -18, "end"], incheon: [-16, 24, "end"],
+  daejeon: [26, 12, "start"], daegu: [28, -6, "start"],
+  gwangju: [-24, 10, "end"], ulsan: [26, -8, "start"], busan: [24, 20, "start"],
+};
+
+/* ---------- 지도 ---------- */
+// 남한 시도 경계 그대로. 세종은 세종충남지역본부라 충남과 합쳐져 있다.
 function drawMap() {
-  const cols = Math.max(...REGIONS.map((r) => r.pos[0]));
-  const rows = Math.max(...REGIONS.map((r) => r.pos[1]));
-  return `<div class="rg-map" role="group" aria-label="지역 고르기"
-      style="grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr)">
-    ${REGIONS.map((r) => {
-      const t = topOf(r);
-      return `<button type="button" class="rg-tile" data-rg="${r.id}"
-        style="grid-column:${r.pos[0]};grid-row:${r.pos[1]}"
-        aria-pressed="false" data-state="${r.state}">
-        <b>${esc(r.name)}</b>
-        <small>${r.state === "runoff" ? "결선" : pct(t[3])}</small>
-      </button>`;
-    }).join("")}
+  return `<div class="rg-mapwrap">
+    <svg class="rg-svg" viewBox="${VIEWBOX}" role="group" aria-label="지역 고르기"
+         xmlns="http://www.w3.org/2000/svg">
+      ${REGIONS.map((r) => `<path class="rg-area" d="${PATHS[r.id]}" data-rg="${r.id}"
+          data-state="${r.state}" tabindex="0" role="button" aria-pressed="false"
+          aria-label="${esc(r.name)} ${r.state === "runoff" ? "결선" : pct(topOf(r)[3])}">
+          <title>${esc(r.name)}</title></path>`).join("")}
+      ${REGIONS.map((r) => {
+        const L = LABELS[r.id];
+        if (!L) return "";
+        if (L.big) return `<text class="rg-lab" x="${L.x}" y="${L.y}" data-rg="${r.id}">${esc(r.name)}</text>`;
+        // 광역시는 이름이 안 들어가서 점을 찍고 이름을 옆에 붙인다. 서로 겹치지 않게 방향을 정해 둠
+        const [dx, dy, anchor] = METRO_LABEL[r.id] ?? [34, 10, "start"];
+        return `<g data-rg="${r.id}"><circle class="rg-dot" cx="${L.x}" cy="${L.y}" r="10"/>
+          <text class="rg-lab sm" x="${L.x + dx}" y="${L.y + dy}" text-anchor="${anchor}">${esc(r.name)}</text></g>`;
+      }).join("")}
+    </svg>
+    <div class="rg-chips">${REGIONS.map((r) =>
+      `<button type="button" class="rg-chip" data-rg="${r.id}" data-state="${r.state}"
+         aria-pressed="false"><b>${esc(r.name)}</b><small>${r.state === "runoff" ? "결선" : pct(topOf(r)[3])}</small></button>`).join("")}</div>
   </div>`;
 }
 
@@ -89,9 +105,9 @@ function select(id, { focus = false } = {}) {
   const r = byId(id);
   if (!r) return;
   current = id;
-  document.querySelectorAll(".rg-tile").forEach((b) => {
+  document.querySelectorAll("[data-rg]").forEach((b) => {
     const on = b.dataset.rg === id;
-    b.setAttribute("aria-pressed", String(on));
+    if (b.hasAttribute("aria-pressed")) b.setAttribute("aria-pressed", String(on));
     b.classList.toggle("on", on);
   });
   const box = $("#rg-detail");
@@ -112,8 +128,11 @@ export function drawRegions() {
     ${drawMap()}
     <div id="rg-detail"></div>`;
 
-  host.querySelectorAll(".rg-tile").forEach((b) => {
+  host.querySelectorAll("[data-rg]").forEach((b) => {
     b.addEventListener("click", () => select(b.dataset.rg, { focus: true }));
+    if (b.tagName === "path") b.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(b.dataset.rg, { focus: true }); }
+    });
   });
   select(current);
 }
