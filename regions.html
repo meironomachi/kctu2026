@@ -44,7 +44,9 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
   transition:fill .12s,stroke-width .12s}
 .rg-area:hover{fill:var(--soft)}
 .rg-area:focus-visible{outline:none;stroke:var(--ink);stroke-width:6}
-.rg-area[data-state="runoff"]{stroke:#d4000f;stroke-width:4}
+/* 결선 지역은 지도에서 빨간 점과 아래 칩으로 알린다.
+   도형에 빨간 테두리를 두르면 인천의 강화도·옹진 섬들까지 하나하나
+   빨갛게 그어져 낙서처럼 보인다 */
 /* 고른 곳은 속을 칠하지 않고 테두리만 굵게 (글씨가 가려지지 않는다) */
 .rg-area.on{stroke:var(--ink);stroke-width:7}
 .rg-area[data-state="runoff"].on{stroke:#d4000f}
@@ -146,7 +148,7 @@ text.rg-lab.on{fill:var(--ink)}
 </div>
 
 <script type="module">
-import { drawRegions } from "./regions-ui.js?v=7";
+import { drawRegions } from "./regions-ui.js?v=8";
 drawRegions();
 </script>
 <script>

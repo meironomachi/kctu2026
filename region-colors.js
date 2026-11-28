@@ -45,7 +45,7 @@ export const SLATE_COLORS = {
   "#243559"
  ],
  "busan": [
-  "#e8447a"
+  "#223667"
  ],
  "gwangju": [
   "#a40d6e"
