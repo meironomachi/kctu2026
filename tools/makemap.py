@@ -22,7 +22,7 @@ Natural Earth 를 쓰다가 갈아탔다. 거긴 시도 경계가 30년쯤 묵�
 """
 import json, math, os, sys
 
-from shapely.geometry import shape
+from shapely.geometry import Polygon, shape
 from shapely.ops import unary_union
 
 # 우리 지역본부 id ← 통계청 시도 이름
@@ -42,6 +42,11 @@ MOVED = {"군위군": "daegu"}
 SIMPLIFY = 0.008      # 도(degree) 단위. 화면에서 400px 쯤으로 보이므로 이 정도면 충분
 MIN_AREA = 0.02       # 이보다 작은 섬은 뺀다. 울릉도·가거도 같은 먼 섬까지 넣으면
                       # 바다가 그림의 절반을 먹어 본토가 작아진다
+MIN_HOLE = 0.004      # 이보다 작은 구멍은 메운다. 세종을 충남에 합칠 때 두 경계가
+                      # 딱 안 맞아 머리카락 같은 틈이 123개 생기는데, 그대로 두면
+                      # 고른 지역의 굵은 테두리가 그 틈까지 따라 그려져 지저분하다.
+                      # 광주(전남 안·0.049)나 시화호(경기 해안·0.006) 같은 진짜
+                      # 구멍은 이보다 훨씬 커서 남는다
 W = 1000              # 내보내는 그림의 가로 (세로는 비례해서 정함)
 PAD = 14              # 테두리 선이 잘리지 않게 사방에 두는 여백 (px)
 
@@ -87,7 +92,7 @@ def main():
     for rid, g in merged.items():
         parts = [p for p in explode(g) if p.area > 0]
         keep = [p for p in parts if p.area >= MIN_AREA] or [max(parts, key=lambda p: p.area)]
-        cleaned[rid] = unary_union(keep).simplify(SIMPLIFY, preserve_topology=True)
+        cleaned[rid] = fill_slivers(unary_union(keep)).simplify(SIMPLIFY, preserve_topology=True)
 
     from shapely.affinity import translate
     cleaned["jeju"] = translate(cleaned["jeju"], JEJU_DX, JEJU_DY)
@@ -140,6 +145,13 @@ def main():
     for rid, d in sorted(out.items(), key=lambda x: -len(x[1]))[:5]:
         print(f"  {rid:<16} {len(d):>6}자")
     return 0
+
+
+def fill_slivers(g):
+    """머리카락처럼 가는 구멍을 메운다. 진짜 구멍(광주·시화호)은 남긴다."""
+    return unary_union([
+        Polygon(p.exterior, [r for r in p.interiors if Polygon(r).area >= MIN_HOLE])
+        for p in explode(g)])
 
 
 def explode(g):
