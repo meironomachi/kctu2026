@@ -51,6 +51,11 @@ img{display:block;max-width:100%}
 .newsflash{display:block;background:#d4000f;color:#fff;position:relative;z-index:5;text-decoration:none}
 .newsflash:hover{background:#b80009}
 .newsflash:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+/* 둘째 띠는 기호 4번 색으로. 빨간 띠와 붙어 있어도 서로 구분된다 */
+.newsflash.nf-g{background:var(--c4);border-top:1px solid rgba(255,255,255,.22)}
+.newsflash.nf-g:hover{background:var(--c4-deep)}
+.newsflash.nf-g .nf-label{color:var(--c4)}
+.newsflash.nf-g .nf-track{animation-duration:29s}  /* 두 줄이 나란히 흐르지 않게 */
 .nf-more{flex:none;font-size:12px;font-weight:800;opacity:.92;white-space:nowrap;
   border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:3px 9px}
 @media (max-width:560px){.nf-more{display:none}}
@@ -413,6 +418,19 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
       <div class="nf-track" aria-hidden="true">
         <span>기호 3번 김민영•문화현•안지섭 후보조, 결선에서 기호 1번 후보조 지지 선언</span>
         <span>기호 3번 김민영•문화현•안지섭 후보조, 결선에서 기호 1번 후보조 지지 선언</span>
+      </div>
+    </div>
+    <span class="nf-more" aria-hidden="true">입장문 전문 ↗</span>
+  </div>
+</a>
+<a class="newsflash nf-g" href="statement-4.html" target="_blank" rel="noopener"
+   aria-label="속보: 기호 4번 후보조, 결선에서 기호 1번 후보조 지지 선언 — 입장문 전문 보기 (새 창)">
+  <div class="nf-wrap">
+    <b class="nf-label">緊急速報</b>
+    <div class="nf-view">
+      <div class="nf-track" aria-hidden="true">
+        <span>기호 4번 최준식•최희선•황우찬 후보조, 결선에서 기호 1번 후보조 지지 선언</span>
+        <span>기호 4번 최준식•최희선•황우찬 후보조, 결선에서 기호 1번 후보조 지지 선언</span>
       </div>
     </div>
     <span class="nf-more" aria-hidden="true">입장문 전문 ↗</span>
