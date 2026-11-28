@@ -38,6 +38,8 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
 /* ---------- 지역본부 결과 ---------- */
 .rg-lead{margin:0 0 14px;color:var(--muted)}
 .rg-lead b{color:var(--ink)}
+.rg-hint{margin:-6px 0 14px;font-size:13px;color:var(--muted)}
+.rg-hint b{font-weight:700;color:var(--ink)}
 .rg-mapwrap{margin:0 0 18px}
 .rg-svg{display:block;width:100%;max-width:400px;height:auto;margin:0 auto 12px}
 .rg-area{fill:var(--paper);stroke:var(--line);stroke-width:2.5;cursor:pointer;
@@ -148,7 +150,7 @@ text.rg-lab.on{fill:var(--ink)}
 </div>
 
 <script type="module">
-import { drawRegions } from "./regions-ui.js?v=8";
+import { drawRegions } from "./regions-ui.js?v=9";
 drawRegions();
 </script>
 <script>

@@ -10,6 +10,13 @@ const pct = (n) => `${Number(n).toFixed(2)}%`;
 
 const byId = (id) => REGIONS.find((r) => r.id === id);
 
+// 칩과 지도에 적는 한 줄짜리 숫자.
+// 후보조가 둘이면 1위 득표율이 바로 읽히지만, 단독 후보조 지역은
+// 늘 85~91% 라 견줄 거리가 못 된다. 그런 곳은 투표율을 적는다
+const chipPct = (r) => (r.slates.length === 1
+  ? { v: pct(turnoutOf(r)), what: "투표율" }
+  : { v: pct(topOf(r)[3]), what: "1위 득표율" });
+
 // 받침이 있으면 '은', 없으면 '는'. (인천은 / 서울은, 제주는)
 const eun = (w) => {
   const c = w.codePointAt(w.length - 1);
@@ -33,7 +40,8 @@ function drawMap() {
          xmlns="http://www.w3.org/2000/svg">
       <g class="rg-areas">${REGIONS.map((r) => `<path class="rg-area" d="${PATHS[r.id]}" data-rg="${r.id}"
           data-state="${r.state}" tabindex="0" role="button" aria-pressed="false"
-          aria-label="${esc(r.name)} ${r.state === "runoff" ? "결선" : pct(topOf(r)[3])}">
+          aria-label="${esc(r.name)} ${r.state === "runoff" ? "결선 투표"
+            : `${chipPct(r).what} ${chipPct(r).v}`}">
           <title>${esc(r.name)}</title></path>`).join("")}</g>
       <g class="rg-labs">${REGIONS.map((r) => {
         const L = LABELS[r.id];
@@ -47,7 +55,9 @@ function drawMap() {
     </svg>
     <div class="rg-chips">${REGIONS.map((r) =>
       `<button type="button" class="rg-chip" data-rg="${r.id}" data-state="${r.state}"
-         aria-pressed="false"><b>${esc(r.name)}</b><small>${r.state === "runoff" ? "결선" : pct(topOf(r)[3])}</small></button>`).join("")}</div>
+         aria-pressed="false" aria-label="${esc(r.name)} ${r.state === "runoff" ? "결선 투표"
+           : `${chipPct(r).what} ${chipPct(r).v}`}"><b>${esc(r.name)}</b><small>${
+           r.state === "runoff" ? "결선" : chipPct(r).v}</small></button>`).join("")}</div>
   </div>`;
 }
 
@@ -132,6 +142,8 @@ export function drawRegions() {
     <p class="rg-lead">16개 지역본부 가운데 <b>${done}곳</b>이 당선을 확정했고,
       <b>${esc(runoff.map((r) => r.name).join("·"))}</b>${esc(eun(runoff[runoff.length - 1].name).slice(-1))} 1위가 과반에 못 미쳐 결선 투표로 갑니다.
       지도에서 지역을 눌러 보세요.</p>
+    <p class="rg-hint">아래 숫자는 <b>1위 후보조 득표율</b>이에요.
+      단독 후보조만 나온 곳은 득표율이 늘 비슷해서 <b>투표율</b>을 적었어요.</p>
     ${drawMap()}
     <div id="rg-detail"></div>`;
 
