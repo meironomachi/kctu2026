@@ -39,7 +39,7 @@ export const SLATE_COLORS = {
  ],
  "ulsan": [
   "#c41023",
-  "#dbd112"
+  "#dc5c12"
  ],
  "gyeongnam": [
   "#243559"

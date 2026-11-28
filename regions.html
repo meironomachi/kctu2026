@@ -49,15 +49,17 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
 /* 결선 지역은 지도에서 빨간 점과 아래 칩으로 알린다.
    도형에 빨간 테두리를 두르면 인천의 강화도·옹진 섬들까지 하나하나
    빨갛게 그어져 낙서처럼 보인다 */
-/* 고른 곳은 속을 칠하지 않고 테두리만 굵게 (글씨가 가려지지 않는다) */
-.rg-area.on{stroke:var(--ink);stroke-width:7}
-.rg-area[data-state="runoff"].on{stroke:#d4000f}
+/* 고른 곳은 속을 칠하지 않고 테두리만 굵게 (글씨가 가려지지 않는다).
+   --rc 는 그 지역 1등 후보조의 상징색 (regions-ui.js 가 도형마다 얹는다) */
+.rg-area.on{stroke:var(--rc,var(--ink));stroke-width:7}
 .rg-lab{font-size:30px;font-weight:700;fill:var(--muted);text-anchor:middle;
   dominant-baseline:middle;pointer-events:none;font-family:inherit}
 .rg-lab.sm{font-size:25px;dominant-baseline:middle}
 .rg-dot{fill:var(--muted)}
 .rg-svg g[data-rg]{cursor:pointer}
-.rg-svg g[data-rg]:hover .rg-dot,.rg-svg g[data-rg].on .rg-dot{fill:var(--ink)}
+.rg-svg g[data-rg]:hover .rg-dot{fill:var(--ink)}
+/* 광역시는 도형이 작아 테두리가 안 보이므로 점을 1등 후보조 색으로 */
+.rg-svg g[data-rg].on .rg-dot{fill:var(--rc,var(--ink))}
 .rg-svg g[data-rg]:hover .rg-lab,.rg-svg g[data-rg].on .rg-lab{fill:var(--ink)}
 .rg-svg g[data-rg="seoul"] .rg-dot,.rg-svg g[data-rg="incheon"] .rg-dot{fill:#d4000f}
 text.rg-lab.on{fill:var(--ink)}
@@ -150,7 +152,7 @@ text.rg-lab.on{fill:var(--ink)}
 </div>
 
 <script type="module">
-import { drawRegions } from "./regions-ui.js?v=9";
+import { drawRegions } from "./regions-ui.js?v=10";
 drawRegions();
 </script>
 <script>

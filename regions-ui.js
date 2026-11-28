@@ -1,7 +1,7 @@
 // 지역본부 선거 결과: 타일 지도를 누르면 그 지역 결과가 아래에 펼쳐진다.
 import { REGIONS, ROLE3, turnoutOf, topOf } from "./regions.js?v=2";
 import { VIEWBOX, PATHS, LABELS } from "./map-paths.js?v=2";
-import { SLATE_COLORS } from "./region-colors.js?v=3";
+import { SLATE_COLORS } from "./region-colors.js?v=4";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -13,6 +13,10 @@ const byId = (id) => REGIONS.find((r) => r.id === id);
 // 칩과 지도에 적는 한 줄짜리 숫자.
 // 후보조가 둘이면 1위 득표율이 바로 읽히지만, 단독 후보조 지역은
 // 늘 85~91% 라 견줄 거리가 못 된다. 그런 곳은 투표율을 적는다
+// 그 지역에서 1등한 후보조의 상징색. 지도에서 고른 곳의 테두리에 쓴다
+const topColor = (r) => (SLATE_COLORS[r.id] ?? [])[
+  topOf(r)[0] === "단독" ? 0 : Number(topOf(r)[0]) - 1];
+
 const chipPct = (r) => (r.slates.length === 1
   ? { v: pct(turnoutOf(r)), what: "투표율" }
   : { v: pct(topOf(r)[3]), what: "1위 득표율" });
@@ -40,6 +44,7 @@ function drawMap() {
          xmlns="http://www.w3.org/2000/svg">
       <g class="rg-areas">${REGIONS.map((r) => `<path class="rg-area" d="${PATHS[r.id]}" data-rg="${r.id}"
           data-state="${r.state}" tabindex="0" role="button" aria-pressed="false"
+          style="--rc:${topColor(r) ?? "var(--ink)"}"
           aria-label="${esc(r.name)} ${r.state === "runoff" ? "결선 투표"
             : `${chipPct(r).what} ${chipPct(r).v}`}">
           <title>${esc(r.name)}</title></path>`).join("")}</g>
@@ -49,7 +54,8 @@ function drawMap() {
         if (L.big) return `<text class="rg-lab" x="${L.x}" y="${L.y}" data-rg="${r.id}">${esc(r.name)}</text>`;
         // 광역시는 이름이 안 들어가서 점을 찍고 이름을 옆에 붙인다. 서로 겹치지 않게 방향을 정해 둠
         const [dx, dy, anchor] = METRO_LABEL[r.id] ?? [34, 10, "start"];
-        return `<g data-rg="${r.id}"><circle class="rg-dot" cx="${L.x}" cy="${L.y}" r="10"/>
+        return `<g data-rg="${r.id}" style="--rc:${topColor(r) ?? "var(--ink)"}">
+          <circle class="rg-dot" cx="${L.x}" cy="${L.y}" r="10"/>
           <text class="rg-lab sm" x="${L.x + dx}" y="${L.y + dy}" text-anchor="${anchor}">${esc(r.name)}</text></g>`;
       }).join("")}</g>
     </svg>
