@@ -172,6 +172,14 @@ img{display:block;max-width:100%}
 .mottos li:first-child{color:var(--ch)}
 .slate[data-n="1"] .mottos li:first-child,.slate[data-n="2"] .mottos li:first-child{color:#fff;background:rgba(0,0,0,.18);display:inline-block;justify-self:start;padding:2px 10px}
 .mottos li+li{font-weight:700;opacity:.9;font-size:clamp(15px,1.7vw,18px)}
+/* 결선에서 다른 후보조에게 받은 지지 */
+.endorse{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
+.endorse b{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--ch);opacity:.95}
+.slate[data-n="1"] .endorse b{color:#fff;opacity:.9}
+.endorse a{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+  border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:4px 12px;
+  font-size:13.5px;font-weight:800;color:inherit;text-decoration:none;background:rgba(255,255,255,.12)}
+.endorse a:hover{background:#fff;color:var(--c);border-color:#fff}
 .sl-photo{border-radius:18px;overflow:hidden;aspect-ratio:2/1;box-shadow:0 22px 50px -26px rgba(0,0,0,.7);background:var(--cd)}
 .sl-photo img{width:100%;height:100%;object-fit:cover}
 
@@ -250,19 +258,6 @@ img{display:block;max-width:100%}
 .rbar em{position:absolute;left:50%;top:-2px;bottom:-2px;border-left:2px dashed var(--ink);opacity:.45}
 .res-bars .rv{display:grid;text-align:right;line-height:1.25;font-variant-numeric:tabular-nums}
 .res-bars .rv b{font-size:18px}.res-bars .rv small{font-size:12px;color:var(--muted)}
-/* 지지 딱지는 칸을 넓히면 막대 길이가 줄마다 달라지므로 아래 한 줄로 뺀다 */
-.r-ends{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:-2px}
-/* 결선에서 지지를 밝힌 다른 후보조. 누르면 그 입장문이 새 창에서 열린다 */
-.r-end{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;
-  border:1px solid var(--line);border-radius:999px;padding:2px 8px;
-  font-size:12px;font-weight:800;color:var(--muted);text-decoration:none;background:var(--paper)}
-.r-end:hover{border-color:var(--ink);color:var(--ink)}
-.r-end[data-n="3"]{border-color:#ff2e6e;color:#c9145a}
-.r-end[data-n="4"]{border-color:#0b5a31;color:#0b5a31}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .r-end[data-n="3"]{color:#ff6ea0}
-  :root:not([data-theme="light"]) .r-end[data-n="4"]{color:#5fc08a;border-color:#2f7a52}}
-:root[data-theme="dark"] .r-end[data-n="3"]{color:#ff6ea0}
-:root[data-theme="dark"] .r-end[data-n="4"]{color:#5fc08a;border-color:#2f7a52}
 .tag{display:inline-block;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:900;white-space:nowrap}
 .tag.won{background:#ffd400;color:#111}.tag.run{background:var(--c);color:#fff}
 @media (max-width:640px){
@@ -577,6 +572,8 @@ const SLATES = [
   {
     n: 1, slogan: "다시 뛴다! 민주노총", logo: "slogan1.svg?v=2", photo: "img/team1.jpg?v=1",
     mottos: ["양보 말고 쟁취로, 대안과 실력으로!", "다시, 가슴 뛰는 민주노총으로!"],
+    // 결선에서 지지를 밝힌 다른 후보조. 누르면 그 입장문이 새 창에서 열린다
+    endorsed: [3, 4],
     people: [
       ["엄길용", "공공운수노조", ["현) 공공운수노조 위원장", "전) 철도노조 위원장", "고속철도분리민영화저지 파업투쟁·구속"]],
       ["이승현", "사무금융노조", ["전) 사무금융연맹 부위원장", "전) 사무금융노조 일반사무업종본부장", "전) 전세버스공제노동조합 위원장"]],
@@ -699,6 +696,11 @@ function drawSlates() {
             <div class="sl-kicker"><small>기호</small><b>${n}</b></div>
             <img class="sl-logo" src="${s.logo}" alt="${esc(s.slogan)}">
             <ul class="mottos">${s.mottos.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
+            ${(s.endorsed ?? []).length ? `<div class="endorse">
+              <b>결선에서 받은 지지</b>
+              ${s.endorsed.map((e) => `<a href="statement-${e}.html" target="_blank" rel="noopener"
+                 >기호 ${e}번 후보조 <span aria-hidden="true">↗</span></a>`).join("")}
+            </div>` : ""}
           </div>
           <div class="sl-photo"><img src="${s.photo}" alt="기호 ${n}번 후보조 ${s.people.map((p) => esc(p[0])).join(", ")}" loading="lazy" width="1200" height="600"></div>
         </div>
@@ -1549,7 +1551,7 @@ $("#theme").addEventListener("click", () => {
   try { localStorage.setItem("meiro-theme", root.dataset.theme); } catch (e) {}
 });
 </script>
-<script type="module" src="results-ui.js?v=9"></script>
+<script type="module" src="results-ui.js?v=10"></script>
 <script type="module" src="feedback.js?v=2"></script>
 </body>
 </html>

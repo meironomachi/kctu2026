@@ -44,11 +44,6 @@ async function checkAdmin(session) {
 }
 
 /* ---------- 그리기 ---------- */
-// 결선에서 다른 후보조가 지지를 밝힌 경우. 받은 기호 → [준 기호, 입장문 주소]
-const ENDORSE = {
-  1: [[3, "statement-3.html"], [4, "statement-4.html"]],
-};
-
 function bars(result, { badge, max = 100 }) {
   // 숫자는 과반 기준(기본: 총 투표수) 대비 비율. 막대만 max 까지로 늘려 그린다.
   // 후보조가 넷인 1차 투표는 아무도 50%에 못 미쳐 100% 자로 재면 다 짧아 보인다.
@@ -66,10 +61,7 @@ function bars(result, { badge, max = 100 }) {
       <span class="rbar" aria-hidden="true"><i style="width:${Math.min(100, (r.basePct / scale) * 100)}%"></i>${
         half <= 100 ? `<em title="과반선" style="left:${half.toFixed(2)}%"></em>` : ""}</span>
       <span class="rv" title="유효투표 대비 ${pct(r.pct)}"><b>${pct(r.basePct)}</b><small>${n0(r.votes)}표</small></span>
-      <span class="rtag">${tag ? `<span class="tag ${tag.cls}">${tag.text}</span>` : ""}</span>${
-        (ENDORSE[r.n] ?? []).length ? `<span class="r-ends">${(ENDORSE[r.n]).map(([n, href]) =>
-          `<a class="r-end" href="${href}" target="_blank" rel="noopener" data-n="${n}"
-             >기호 ${n}번 후보조 지지 <span aria-hidden="true">↗</span></a>`).join("")}</span>` : ""}
+      <span class="rtag">${tag ? `<span class="tag ${tag.cls}">${tag.text}</span>` : ""}</span>
     </li>`;
   }).join("")}</ol>`;
 }
