@@ -250,6 +250,19 @@ img{display:block;max-width:100%}
 .rbar em{position:absolute;left:50%;top:-2px;bottom:-2px;border-left:2px dashed var(--ink);opacity:.45}
 .res-bars .rv{display:grid;text-align:right;line-height:1.25;font-variant-numeric:tabular-nums}
 .res-bars .rv b{font-size:18px}.res-bars .rv small{font-size:12px;color:var(--muted)}
+/* 지지 딱지는 칸을 넓히면 막대 길이가 줄마다 달라지므로 아래 한 줄로 뺀다 */
+.r-ends{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:-2px}
+/* 결선에서 지지를 밝힌 다른 후보조. 누르면 그 입장문이 새 창에서 열린다 */
+.r-end{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;
+  border:1px solid var(--line);border-radius:999px;padding:2px 8px;
+  font-size:12px;font-weight:800;color:var(--muted);text-decoration:none;background:var(--paper)}
+.r-end:hover{border-color:var(--ink);color:var(--ink)}
+.r-end[data-n="3"]{border-color:#ff2e6e;color:#c9145a}
+.r-end[data-n="4"]{border-color:#0b5a31;color:#0b5a31}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .r-end[data-n="3"]{color:#ff6ea0}
+  :root:not([data-theme="light"]) .r-end[data-n="4"]{color:#5fc08a;border-color:#2f7a52}}
+:root[data-theme="dark"] .r-end[data-n="3"]{color:#ff6ea0}
+:root[data-theme="dark"] .r-end[data-n="4"]{color:#5fc08a;border-color:#2f7a52}
 .tag{display:inline-block;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:900;white-space:nowrap}
 .tag.won{background:#ffd400;color:#111}.tag.run{background:var(--c);color:#fff}
 @media (max-width:640px){
@@ -1536,7 +1549,7 @@ $("#theme").addEventListener("click", () => {
   try { localStorage.setItem("meiro-theme", root.dataset.theme); } catch (e) {}
 });
 </script>
-<script type="module" src="results-ui.js?v=7"></script>
+<script type="module" src="results-ui.js?v=9"></script>
 <script type="module" src="feedback.js?v=2"></script>
 </body>
 </html>
