@@ -99,6 +99,26 @@ img{display:block;max-width:100%}
 .revote p{margin:5px 0 0;font-size:13.5px;line-height:1.65;color:var(--muted);max-width:76ch}
 .revote p b{color:var(--ink);font-weight:700}
 
+/* 선거 중 주요 이슈 */
+.iz-groups{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));align-items:start}
+.iz-group{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px 18px}
+.iz-group h3{margin:0 0 10px;font-size:15px;font-weight:800;letter-spacing:.02em;
+  padding-bottom:9px;border-bottom:1px solid var(--line)}
+.iz-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.iz-list li{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:start}
+.iz-list p{margin:0;font-size:14px;line-height:1.6;color:var(--muted)}
+.iz-list p b{color:var(--ink);font-weight:700}
+.iz-list a{color:inherit;font-weight:700;white-space:nowrap}
+.iz-tag{flex:none;align-self:start;margin-top:2px;border-radius:999px;padding:2px 9px;
+  font-size:11.5px;font-weight:800;white-space:nowrap;background:var(--soft);color:var(--muted)}
+.iz-tag.done{background:#0b5a31;color:#fff}
+.iz-tag.act{background:var(--ink);color:var(--bg)}
+.iz-tag.claim{background:transparent;color:#c3000e;box-shadow:inset 0 0 0 1.5px currentColor}
+@media (max-width:520px){
+  .iz-list li{grid-template-columns:1fr}
+  .iz-tag{justify-self:start;margin-top:0}
+}
+
 /* ---------- 표지 ---------- */
 .cover{background:radial-gradient(1200px 500px at 80% -10%,#2a2d38,transparent),var(--cover);color:#fff;padding-bottom:40px}
 .bar{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:14px 0}
@@ -542,6 +562,61 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
       </span>
       <span class="go-arrow" aria-hidden="true">→</span>
     </a>
+  </section>
+
+  <section aria-labelledby="campaign-title" id="campaign">
+    <div class="sec-head"><div>
+      <h2 id="campaign-title">선거 중 주요 이슈</h2>
+      <p>선거 기간에 불거진 일들을 간추렸어요. 사실관계를 다투는 사안이 섞여 있어서, 어느 쪽 주장인지 드러나게 적었어요.</p>
+    </div></div>
+
+    <div class="iz-groups">
+      <div class="iz-group">
+        <h3>총연맹</h3>
+        <ul class="iz-list">
+          <li><span class="iz-tag done">지지 선언</span>
+            <p><b>기호 3번 후보조가 결선에서 기호 1번 후보조 지지를 밝혔어요.</b>
+              <a href="statement-3.html" target="_blank" rel="noopener">입장문 전문 ↗</a></p></li>
+          <li><span class="iz-tag done">지지 선언</span>
+            <p><b>기호 4번 후보조가 결선에서 기호 1번 후보조 지지를 밝혔어요.</b>
+              <a href="statement-4.html" target="_blank" rel="noopener">입장문 전문 ↗</a></p></li>
+          <li><span class="iz-tag claim">제기된 문제</span>
+            <p><b>커피쿠폰·간식을 내건 지지 독려.</b>
+              사무금융노조·공무원노조의 일부 지부·지회에서 커피쿠폰이나 간식 제공을 약속하며
+              특정 후보 지지를 독려했다는 문제 제기가 있었어요.</p></li>
+          <li><span class="iz-tag claim">제기된 문제</span>
+            <p><b>기호 1번 후보조를 겨냥한 네거티브 공세.</b>
+              기호 2번 후보조와 그 지지자들이 20년 전 투쟁을 들어 기호 1번 후보조를 비방했다는
+              문제 제기가 있었어요.</p></li>
+          <li><span class="iz-tag act">선관위 조치</span>
+            <p><b>전국학교비정규직노동조합 문자에 경고.</b>
+              중앙선거관리위원회가 기호 2번 지지를 호소하려는 의도로 보이는 문자 발송에 대해
+              경고 조치를 했어요.</p></li>
+        </ul>
+      </div>
+
+      <div class="iz-group">
+        <h3>서울본부</h3>
+        <ul class="iz-list">
+          <li><span class="iz-tag claim">자격 논란</span>
+            <p><b>기호 2번 사무처장 후보의 후보 자격.</b>
+              선거인명부 작성이 끝난 뒤 후보 등록 직전에 서울지역으로 소속을 옮긴 것을 두고
+              자격 논란이 일었어요.</p></li>
+          <li><span class="iz-tag act">소송</span>
+            <p><b>기호 1번 후보조가 선거 무효 가처분 소송을 냈어요.</b>
+              사무처장 후보 자격과 커피쿠폰 제공 등에 대해 중앙선거관리위원회가 잘못 판정했다며
+              반발한 거예요.</p></li>
+          <li><span class="iz-tag act">선임 취소</span>
+            <p><b>민주노총 중앙의 변호인 선임이 취소됐어요.</b>
+              위 소송에 대응하며 선임한 변호인이 서울지역 투쟁사업장의 사측을 변호했던 사람이라
+              논란이 일자 선임을 취소했어요.</p></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="debate-note">이 페이지는 meiro.kr에서 만든 <b>비공식</b> 특보로, 민주노총이나 선거관리위원회,
+      어느 후보조와도 관계가 없고 특정 후보를 지지하지 않아요. 진행 중이거나 사실관계가 다투어지는 사안이 있으니
+      <a href="https://election.kctu.org/" target="_blank" rel="noopener">선관위 공고</a>와 각 선본 자료로 확인해 주세요.</p>
   </section>
 
   <section aria-labelledby="issue-title" id="issues">
@@ -1422,7 +1497,7 @@ drawAll();
    페이지가 길어서 제목만 남기고 접음. 연 상태는 이 브라우저에 기억해 두고,
    주소에 #issues 같은 자리가 붙어 들어오면 그 칸은 열어 줌. */
 const FOLD_KEY = "kctu-fold";
-const FOLD_OPEN_DEFAULT = ["turnout", "regions"];   // 투표율과 지역본부 결과는 처음부터 펼쳐 둠
+const FOLD_OPEN_DEFAULT = ["turnout", "regions", "campaign"];   // 투표율·지역본부 결과·주요 이슈는 처음부터 펼쳐 둠
 
 const foldRead = () => { try { return JSON.parse(localStorage.getItem(FOLD_KEY)) || {}; } catch (e) { return {}; } };
 const foldWrite = (s) => { try { localStorage.setItem(FOLD_KEY, JSON.stringify(s)); } catch (e) {} };
