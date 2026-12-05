@@ -77,6 +77,21 @@ img{display:block;max-width:100%}
 }
 /* 움직임을 줄이기로 한 분에게는 흐르지 않고 그대로 보인다 (위의 animation:none 규칙) */
 
+/* 속보 띠 바로 아래, 맨 위에 두는 결선투표 안내 */
+.votebar{background:var(--cover);color:#fff;position:relative;z-index:4}
+.votebar .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;
+  gap:6px 20px;padding-top:14px;padding-bottom:14px;text-align:center}
+.vb-when{margin:0;font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+  font-size:clamp(19px,3.4vw,27px);font-weight:900;color:#ffd400}
+.vb-when small{font-size:.62em;font-weight:700;opacity:.85;margin-left:1px}
+.vb-when .vb-dash{opacity:.7;margin:0 2px;font-weight:700}
+.vb-what{margin:0;font-size:clamp(14px,2.2vw,17px);font-weight:700;opacity:.92}
+.vb-what b{font-weight:900;color:#fff;border-bottom:3px solid #ffd400;padding-bottom:1px}
+@media (max-width:640px){
+  /* 세로로 쌓을 때도 가운데 (stretch 라야 text-align 이 먹는다) */
+  .votebar .wrap{flex-direction:column;align-items:stretch;gap:4px}
+}
+
 /* ---------- 표지 ---------- */
 .cover{background:radial-gradient(1200px 500px at 80% -10%,#2a2d38,transparent),var(--cover);color:#fff;padding-bottom:40px}
 .bar{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:14px 0}
@@ -421,7 +436,7 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
 <a class="newsflash" href="statement-3.html" target="_blank" rel="noopener"
    aria-label="속보: 기호 3번 후보조, 결선에서 기호 1번 후보조 지지 선언 — 입장문 전문 보기 (새 창)">
   <div class="nf-wrap">
-    <b class="nf-label">緊急速報</b>
+    <b class="nf-label">速報</b>
     <div class="nf-view">
       <div class="nf-track" aria-hidden="true">
         <span>기호 3번 김민영•문화현•안지섭 후보조, 결선에서 기호 1번 후보조 지지 선언</span>
@@ -434,7 +449,7 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
 <a class="newsflash nf-g" href="statement-4.html" target="_blank" rel="noopener"
    aria-label="속보: 기호 4번 후보조, 결선에서 기호 1번 후보조 지지 선언 — 입장문 전문 보기 (새 창)">
   <div class="nf-wrap">
-    <b class="nf-label">緊急速報</b>
+    <b class="nf-label">速報</b>
     <div class="nf-view">
       <div class="nf-track" aria-hidden="true">
         <span>기호 4번 최준식•최희선•황우찬 후보조, 결선에서 기호 1번 후보조 지지 선언</span>
@@ -444,6 +459,13 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
     <span class="nf-more" aria-hidden="true">입장문 전문 ↗</span>
   </div>
 </a>
+<section class="votebar" aria-label="결선투표 일정">
+  <div class="wrap">
+    <p class="vb-when"><b>12.6.</b><small>(일)</small> <b>7시</b> <span class="vb-dash" aria-hidden="true">—</span>
+      <b>12.10.</b><small>(목)</small> <b>18시</b></p>
+    <p class="vb-what">총연맹<span aria-hidden="true">•</span><span class="sr-only">, </span>서울본부<span aria-hidden="true">•</span><span class="sr-only">, </span>인천본부 임원 <b>결선투표</b></p>
+  </div>
+</section>
 <header class="cover">
   <div class="wrap">
     <div class="bar">
