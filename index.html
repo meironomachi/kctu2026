@@ -114,6 +114,17 @@ img{display:block;max-width:100%}
 .iz-tag.done{background:#0b5a31;color:#fff}
 .iz-tag.act{background:var(--ink);color:var(--bg)}
 .iz-tag.claim{background:transparent;color:#c3000e;box-shadow:inset 0 0 0 1.5px currentColor}
+/* 내용이 긴 줄: 딱지 아래로 본문·목록·원본 보기가 이어진다 */
+.iz-wide>div{display:grid;gap:8px;min-width:0}
+.iz-sub{margin:0;padding-left:1.3em;display:grid;gap:7px}
+.iz-sub li{display:list-item;font-size:13.5px;line-height:1.6;color:var(--muted)}
+.iz-sub b{color:var(--ink);font-weight:700}
+.iz-ctx{display:block;margin-top:3px;padding-left:9px;border-left:2px solid var(--line);
+  font-size:13px;line-height:1.6}
+.iz-orig summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--muted)}
+.iz-orig summary:hover{color:var(--ink)}
+.iz-shots{display:grid;gap:10px;margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.iz-shots img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
 @media (max-width:520px){
   .iz-list li{grid-template-columns:1fr}
   .iz-tag{justify-self:start;margin-top:0}
@@ -584,10 +595,29 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
             <p><b>커피쿠폰·간식을 내건 지지 독려.</b>
               사무금융노조·공무원노조의 일부 지부·지회에서 커피쿠폰이나 간식 제공을 약속하며
               특정 후보 지지를 독려했다는 문제 제기가 있었어요.</p></li>
-          <li><span class="iz-tag claim">제기된 문제</span>
-            <p><b>기호 1번 후보조를 겨냥한 네거티브 공세.</b>
-              기호 2번 후보조와 그 지지자들이 20년 전 투쟁을 들어 기호 1번 후보조를 비방했다는
-              문제 제기가 있었어요.</p></li>
+          <li class="iz-wide"><span class="iz-tag claim">네거티브 논란</span>
+            <div>
+              <p><b>기호 1번 후보조를 겨냥한 공보물.</b>
+                기호 2번 선본이 기호 1번 엄길용 후보의 과거 행적을 문제 삼는 웹자보를 냈고,
+                지나친 네거티브라는 문제 제기가 나왔어요. 공보물이 든 내용은 두 가지예요.</p>
+              <ol class="iz-sub">
+                <li><b>2007년 철도노조 파업</b> — 당시 철도노조 위원장으로서
+                  11월 16일 파업 돌입 한 시간 전에 직권으로 파업을 철회하고 현장에 복귀한 뒤 위원장을 사퇴했고,
+                  철도·화물 공동파업이 끊겼다며 조합원에게 사죄하라고 적었어요.</li>
+                <li><b>2024년 12월 19일 제16차 중앙집행위원회 발언</b> — '정년연장에 대한 민주노총 입장 정리 건'에서
+                  당시 공공운수노조 위원장으로서 "공공운수노조의 공식적인 입장은 정년연장 반대한다"고 말한 것을
+                  인용하며 책임지고 사과하라고 적었어요.
+                  <span class="iz-ctx">이 '정년연장 반대'는, 정부가 기본적인 사회서비스를 넓히지 않은 채
+                  정년만 늘리는 것은 노동자 착취에 지나지 않는다는 취지였다는 설명이 있어요.</span></li>
+              </ol>
+              <details class="iz-orig">
+                <summary>기호 2번 선본 웹자보 보기</summary>
+                <div class="iz-shots">
+                  <img src="img/neg2-rail.jpg?v=1" alt="기호 2번 선본 웹자보. 2007년 철도노조 파업 철회를 문제 삼는 내용이에요." loading="lazy" width="900" height="1125">
+                  <img src="img/neg2-retire.jpg?v=1" alt="기호 2번 선본 웹자보. 2024년 중앙집행위원회의 정년연장 관련 발언을 문제 삼는 내용이에요." loading="lazy" width="900" height="1125">
+                </div>
+              </details>
+            </div></li>
           <li><span class="iz-tag act">선관위 조치</span>
             <p><b>전국학교비정규직노동조합 문자에 경고.</b>
               중앙선거관리위원회가 기호 2번 지지를 호소하려는 의도로 보이는 문자 발송에 대해
