@@ -92,6 +92,13 @@ img{display:block;max-width:100%}
   .votebar .wrap{flex-direction:column;align-items:stretch;gap:4px}
 }
 
+/* 11월 27일 일부 투표소 무효 결정 안내 */
+.revote{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.revote .wrap{padding-top:16px;padding-bottom:16px}
+.revote b:first-child{display:block;font-size:14px;font-weight:800;letter-spacing:-.01em}
+.revote p{margin:5px 0 0;font-size:13.5px;line-height:1.65;color:var(--muted);max-width:76ch}
+.revote p b{color:var(--ink);font-weight:700}
+
 /* ---------- 표지 ---------- */
 .cover{background:radial-gradient(1200px 500px at 80% -10%,#2a2d38,transparent),var(--cover);color:#fff;padding-bottom:40px}
 .bar{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:14px 0}
@@ -492,6 +499,15 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
 </header>
 
 <section class="results" id="results" data-meiro-sb-wait aria-label="개표 결과"><div class="wrap"><p class="res-kicker">개표 결과</p><p class="res-note">불러오는 중…</p></div></section>
+<aside class="revote" aria-label="일부 투표소 무효 결정 안내">
+  <div class="wrap">
+    <b>11월 27일 일부 투표소 무효 결정</b>
+    <p>11월 27일 19차 중앙선거관리위원회가 선거관리규정 96조(이의신청의 처리)에 따라
+      전국사무금융서비스노동조합 <b>한화생명지부·iM라이프지부</b> 투표소의 투표를 무효로 결정했어요.
+      98조(선거의 일부무효로 인한 재투표)에 따라 그 두 곳의 투표수가 당락에 영향을 주지 않아
+      재투표 없이 무효로 처리하기로 했고, 이에 맞춰 총연맹과 16개 지역본부의 득표수·무효표가 다시 공고됐어요.</p>
+  </div>
+</aside>
 
 <div id="slates"></div>
 
