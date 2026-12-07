@@ -56,11 +56,26 @@ img{display:block;max-width:100%}
 .newsflash.nf-urgent:hover{background:#000}
 .newsflash.nf-urgent .nf-track{animation-duration:23s}
 .newsflash.nf-urgent .nf-label{background:#d4000f;color:#fff}
-/* 둘째 띠는 기호 4번 색으로. 빨간 띠와 붙어 있어도 서로 구분된다 */
-.newsflash.nf-g{background:var(--c4);border-top:1px solid rgba(255,255,255,.22)}
-.newsflash.nf-g:hover{background:var(--c4-deep)}
-.newsflash.nf-g .nf-label{color:var(--c4)}
-.newsflash.nf-g .nf-track{animation-duration:29s}  /* 두 줄이 나란히 흐르지 않게 */
+
+/* 지지 선언 배너. 흐르지 않고 가만히 있어서 위의 긴급속보 띠와 갈린다 */
+.bigbanner{background:var(--paper);border-bottom:1px solid var(--line);position:relative;z-index:4}
+.bigbanner .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:10px 20px;padding-top:13px;padding-bottom:13px}
+.bb-line{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:0;min-width:0}
+.bb-tag{flex:none;background:#d4000f;color:#fff;border-radius:4px;padding:3px 9px;
+  font-size:12px;font-weight:800;letter-spacing:.06em}
+.bb-line b{font-size:clamp(15px,2.4vw,18px);font-weight:800;letter-spacing:-.015em}
+.bb-links{display:flex;flex-wrap:wrap;gap:8px}
+.bb-go{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;text-decoration:none;
+  border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:800;
+  color:#fff;background:var(--bbc);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.bb-go:hover{filter:brightness(1.1)}
+.bb-go.n3{--bbc:#d6006e}   /* 기호 3번 — 마젠타 */
+.bb-go.n4{--bbc:#0b5a31}   /* 기호 4번 — 녹색 */
+@media (max-width:620px){
+  .bigbanner .wrap{flex-direction:column;align-items:stretch}
+  .bb-go{flex:1;justify-content:center}
+}
 .nf-more{flex:none;font-size:12px;font-weight:800;opacity:.92;white-space:nowrap;
   border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:3px 9px}
 @media (max-width:560px){.nf-more{display:none}}
@@ -492,32 +507,16 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
     <span class="nf-more" aria-hidden="true">자세히 ↗</span>
   </div>
 </a>
-<a class="newsflash" href="statement-3.html" target="_blank" rel="noopener"
-   aria-label="속보: 기호 3번 후보조, 결선에서 기호 1번 후보조 지지 선언 — 입장문 전문 보기 (새 창)">
-  <div class="nf-wrap">
-    <b class="nf-label">速報</b>
-    <div class="nf-view">
-      <div class="nf-track" aria-hidden="true">
-        <span>기호 3번 김민영•문화현•안지섭 후보조, 결선에서 기호 1번 후보조 지지 선언</span>
-        <span>기호 3번 김민영•문화현•안지섭 후보조, 결선에서 기호 1번 후보조 지지 선언</span>
-      </div>
+<section class="bigbanner" aria-labelledby="bb-title">
+  <div class="wrap">
+    <p class="bb-line"><span class="bb-tag">중요</span>
+      <b id="bb-title">기호 3<span aria-hidden="true">•</span><span class="sr-only">·</span>4번 후보조, 기호 1번 후보조 지지 선언</b></p>
+    <div class="bb-links">
+      <a class="bb-go n3" href="statement-3.html" target="_blank" rel="noopener">기호 3번 입장문 보기 <span aria-hidden="true">↗</span></a>
+      <a class="bb-go n4" href="statement-4.html" target="_blank" rel="noopener">기호 4번 입장문 보기 <span aria-hidden="true">↗</span></a>
     </div>
-    <span class="nf-more" aria-hidden="true">입장문 전문 ↗</span>
   </div>
-</a>
-<a class="newsflash nf-g" href="statement-4.html" target="_blank" rel="noopener"
-   aria-label="속보: 기호 4번 후보조, 결선에서 기호 1번 후보조 지지 선언 — 입장문 전문 보기 (새 창)">
-  <div class="nf-wrap">
-    <b class="nf-label">速報</b>
-    <div class="nf-view">
-      <div class="nf-track" aria-hidden="true">
-        <span>기호 4번 최준식•최희선•황우찬 후보조, 결선에서 기호 1번 후보조 지지 선언</span>
-        <span>기호 4번 최준식•최희선•황우찬 후보조, 결선에서 기호 1번 후보조 지지 선언</span>
-      </div>
-    </div>
-    <span class="nf-more" aria-hidden="true">입장문 전문 ↗</span>
-  </div>
-</a>
+</section>
 <section class="votebar" aria-label="결선투표 일정">
   <div class="wrap">
     <p class="vb-when"><b>12.6.</b><small>(일)</small> <b>7시</b> <span class="vb-dash" aria-hidden="true">—</span>
