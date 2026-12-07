@@ -51,6 +51,11 @@ img{display:block;max-width:100%}
 .newsflash{display:block;background:#d4000f;color:#fff;position:relative;z-index:5;text-decoration:none}
 .newsflash:hover{background:#b80009}
 .newsflash:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+/* 맨 위 긴급속보는 검정 바탕. 아래 두 속보 띠와 한눈에 갈린다 */
+.newsflash.nf-urgent{background:var(--cover)}
+.newsflash.nf-urgent:hover{background:#000}
+.newsflash.nf-urgent .nf-track{animation-duration:23s}
+.newsflash.nf-urgent .nf-label{background:#d4000f;color:#fff}
 /* 둘째 띠는 기호 4번 색으로. 빨간 띠와 붙어 있어도 서로 구분된다 */
 .newsflash.nf-g{background:var(--c4);border-top:1px solid rgba(255,255,255,.22)}
 .newsflash.nf-g:hover{background:var(--c4-deep)}
@@ -87,6 +92,8 @@ img{display:block;max-width:100%}
 .vb-when .vb-dash{opacity:.7;margin:0 2px;font-weight:700}
 .vb-what{margin:0;font-size:clamp(14px,2.2vw,17px);font-weight:700;opacity:.92}
 .vb-what b{font-weight:900;color:#fff;border-bottom:3px solid #ffd400;padding-bottom:1px}
+.vb-stop{margin:0;font-size:clamp(13px,2vw,15px);font-weight:700;color:#ff8a94}
+.vb-stop b{font-weight:900;color:#ff5566}
 @media (max-width:640px){
   /* 세로로 쌓을 때도 가운데 (stretch 라야 text-align 이 먹는다) */
   .votebar .wrap{flex-direction:column;align-items:stretch;gap:4px}
@@ -117,6 +124,7 @@ img{display:block;max-width:100%}
   font-size:11.5px;font-weight:800;white-space:nowrap;background:var(--soft);color:var(--muted)}
 .iz-tag.done{background:#0b5a31;color:#fff}
 .iz-tag.act{background:var(--ink);color:var(--bg)}
+.iz-tag.court{background:#c3000e;color:#fff}
 .iz-tag.claim{background:transparent;color:#c3000e;box-shadow:inset 0 0 0 1.5px currentColor}
 /* 내용이 긴 줄: 딱지 아래로 본문·목록·원본 보기가 이어진다 */
 .iz-wide>div{display:grid;gap:8px;min-width:0}
@@ -471,6 +479,19 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
 </style>
 </head>
 <body>
+<a class="newsflash nf-urgent" href="seoul-injunction.html" target="_blank" rel="noopener"
+   aria-label="긴급속보: 법원이 민주노총 서울본부 결선투표 중지 가처분을 전부 인용 — 자세히 보기 (새 창)">
+  <div class="nf-wrap">
+    <b class="nf-label">緊急速報</b>
+    <div class="nf-view">
+      <div class="nf-track" aria-hidden="true">
+        <span>12월 7일 법원, 민주노총 서울본부 결선투표 중지 가처분 전부 인용 — 서울중앙지법 제50민사부</span>
+        <span>12월 7일 법원, 민주노총 서울본부 결선투표 중지 가처분 전부 인용 — 서울중앙지법 제50민사부</span>
+      </div>
+    </div>
+    <span class="nf-more" aria-hidden="true">자세히 ↗</span>
+  </div>
+</a>
 <a class="newsflash" href="statement-3.html" target="_blank" rel="noopener"
    aria-label="속보: 기호 3번 후보조, 결선에서 기호 1번 후보조 지지 선언 — 입장문 전문 보기 (새 창)">
   <div class="nf-wrap">
@@ -501,7 +522,8 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
   <div class="wrap">
     <p class="vb-when"><b>12.6.</b><small>(일)</small> <b>7시</b> <span class="vb-dash" aria-hidden="true">—</span>
       <b>12.10.</b><small>(목)</small> <b>18시</b></p>
-    <p class="vb-what">총연맹<span aria-hidden="true">•</span><span class="sr-only">, </span>서울본부<span aria-hidden="true">•</span><span class="sr-only">, </span>인천본부 임원 <b>결선투표</b></p>
+    <p class="vb-what">총연맹<span aria-hidden="true">•</span><span class="sr-only">, </span>인천본부 임원 <b>결선투표</b></p>
+    <p class="vb-stop">서울본부는 12월 7일 법원 결정으로 <b>중지</b></p>
   </div>
 </section>
 <header class="cover">
@@ -638,14 +660,22 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
       <div class="iz-group">
         <h3>서울본부</h3>
         <ul class="iz-list">
-          <li><span class="iz-tag claim">자격 논란</span>
-            <p><b>기호 2번 사무처장 후보의 후보 자격.</b>
-              선거인명부 작성이 끝난 뒤 후보 등록 직전에 서울지역으로 소속을 옮긴 것을 두고
-              자격 논란이 일었어요.</p></li>
-          <li><span class="iz-tag act">소송</span>
-            <p><b>기호 1번 후보조가 선거 무효 가처분 소송을 냈어요.</b>
-              사무처장 후보 자격과 커피쿠폰 제공 등에 대해 중앙선거관리위원회가 잘못 판정했다며
-              반발한 거예요.</p></li>
+          <li class="iz-wide"><span class="iz-tag court">법원 결정</span>
+            <div>
+              <p><b>12월 7일, 법원이 결선투표 중지 가처분을 전부 인용했어요.</b>
+                서울중앙지방법원 제50민사부(2026카합22188)는 본안판결이 확정될 때까지
+                한정아·강우철·이영춘 후보조에 대한 "결선 찬반투표를 실시하여서는 아니 된다"고 명령했어요.
+                신청은 기호 1번 서광순·김혜정·연승훈 후보조(해냄 선본)가 냈어요.
+                <a href="seoul-injunction.html" target="_blank" rel="noopener">법원 결정과 선본 입장문 ↗</a></p>
+            </div></li>
+          <li class="iz-wide"><span class="iz-tag claim">자격 논란</span>
+            <div>
+              <p><b>기호 2번 사무처장 후보의 출마 자격.</b>
+                가처분의 쟁점이 된 대목이에요. 신청인 쪽은 이영춘 사무처장 후보가
+                <b>선거공고일 당시 경기본부 소속</b>이었다는 점을 들어 출마 자격을 문제 삼았어요.
+                <span class="iz-ctx">중앙선거관리위원회는 "선거인명부 확정일에는 서울본부 소속이어서
+                출마할 수 있다"고 봤어요.</span></p>
+            </div></li>
           <li class="iz-wide"><span class="iz-tag act">선임 취소·사과</span>
             <div>
               <p><b>중앙선관위가 사측 대리인을 법률 대리인으로 선임했다가 사과했어요.</b>

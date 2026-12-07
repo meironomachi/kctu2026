@@ -1,5 +1,5 @@
 // 지역본부 선거 결과: 타일 지도를 누르면 그 지역 결과가 아래에 펼쳐진다.
-import { REGIONS, ROLE3, turnoutOf, topOf } from "./regions.js?v=3";
+import { REGIONS, ROLE3, turnoutOf, topOf } from "./regions.js?v=4";
 import { VIEWBOX, PATHS, LABELS } from "./map-paths.js?v=3";
 import { SLATE_COLORS } from "./region-colors.js?v=4";
 

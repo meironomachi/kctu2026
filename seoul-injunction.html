@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울본부 결선투표 중지 가처분 인용 — 2026 민주노총 임원선거</title>
+<meta name="description" content="2026년 12월 7일 서울중앙지법이 민주노총 서울본부 결선투표 중지 가처분을 전부 인용했어요. 법원 결정 내용과 기호 1번 해냄 선본의 입장문 전문.">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<script>
+  try { const t = localStorage.getItem("meiro-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+:root{
+  --red:#d4121f; --green:#1f9b4e; --accent:#c3000e;
+  --ink:#17181c; --muted:#5f626b; --bg:#f4f3ef; --paper:#fff; --line:#e0ded7; --soft:#ebe9e3;
+  --font:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121317; --paper:#1b1d22; --ink:#ecebe7; --muted:#a3a5ad; --line:#2d3038; --soft:#23252b;
+    --red:#ff5566; --green:#4fcb80; --accent:#ff6677; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121317; --paper:#1b1d22; --ink:#ecebe7; --muted:#a3a5ad; --line:#2d3038; --soft:#23252b;
+  --red:#ff5566; --green:#4fcb80; --accent:#ff6677; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
+  line-height:1.65;word-break:keep-all;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
+
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 0}
+.back{font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--ink)}
+.theme{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+  background:var(--paper);color:var(--muted);cursor:pointer;font-size:14px}
+
+/* 법원 결정 요약 — 선본 입장문과 섞이지 않게 먼저, 따로 */
+.court{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--accent);
+  border-radius:12px;padding:clamp(18px,4vw,26px) clamp(18px,4vw,28px)}
+.court h1{margin:0 0 4px;font-size:clamp(21px,4.4vw,29px);line-height:1.3;letter-spacing:-.025em;font-weight:800}
+.court .when{margin:0 0 14px;font-size:13px;color:var(--muted)}
+.court dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:0 0 14px;
+  padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14.5px}
+.court dt{color:var(--muted);white-space:nowrap}
+.court dd{margin:0}
+.court p{margin:0 0 .85em;font-size:15px;line-height:1.7}
+.court p:last-child{margin-bottom:0}
+.court q{quotes:'"' '"'}
+.src{display:inline-flex;gap:5px;align-items:baseline;font-size:13px;font-weight:700;color:var(--muted)}
+.src:hover{color:var(--ink)}
+
+.kicker{margin:30px 0 14px;font-size:13.5px;color:var(--muted)}
+.kicker b{color:var(--ink)}
+
+/* 선본 입장문 — 원본 자보의 짜임새 (붉은 → 초록 테두리) */
+.sheet{position:relative;background:var(--paper);border-radius:6px;
+  padding:clamp(26px,5.5vw,46px) clamp(22px,5vw,44px)}
+.sheet::before{content:"";position:absolute;inset:0;border-radius:6px;padding:7px;
+  background:linear-gradient(135deg,var(--red),var(--red) 35%,var(--green));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.sheet>*{position:relative}
+.sheet h2{margin:0 0 clamp(22px,4.5vw,34px);color:var(--accent);
+  font-size:clamp(19px,4.2vw,28px);line-height:1.35;letter-spacing:-.025em;font-weight:800}
+.sheet h2 .br{display:block}
+.sheet p{margin:0 0 1.2em;font-size:clamp(15px,3.2vw,17px);line-height:1.8;text-indent:.6em}
+.sheet p:last-of-type{margin-bottom:0}
+.sheet b{font-weight:700}
+.sign{margin:clamp(24px,5vw,38px) 0 0;padding-top:clamp(18px,3.5vw,26px);
+  border-top:1px solid var(--line);text-indent:0}
+.sign time{display:block;font-size:14px;color:var(--muted)}
+.sign b{display:block;margin-top:5px;font-size:clamp(15px,3.2vw,19px);font-weight:800;letter-spacing:-.02em}
+.sign small{display:block;margin-top:3px;font-size:13.5px;color:var(--muted);font-weight:400}
+
+.orig{margin:26px 0 0}
+.orig summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--muted);padding:10px 0}
+.orig summary:hover{color:var(--ink)}
+.orig img{width:100%;height:auto;margin-top:10px;border:1px solid var(--line);border-radius:6px}
+
+.more{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.more a{border:1px solid var(--line);border-radius:999px;padding:6px 13px;
+  font-size:13px;font-weight:700;color:var(--muted);text-decoration:none;background:var(--paper)}
+.more a:hover{border-color:var(--ink);color:var(--ink)}
+
+.note{margin:16px 0 0;padding:14px 16px;background:var(--paper);border:1px solid var(--line);
+  border-radius:10px;font-size:13px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note a{color:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./">← 2026 민주노총 직선 5기 선거 특보</a>
+    <button class="theme" id="theme" type="button" aria-label="밝기 바꾸기">◐</button>
+  </div>
+
+  <section class="court" aria-labelledby="court-title">
+    <h1 id="court-title">법원, 서울본부 결선투표 중지 가처분 전부 인용</h1>
+    <p class="when">2026년 12월 7일</p>
+    <dl>
+      <dt>법원</dt><dd>서울중앙지방법원 제50민사부</dd>
+      <dt>사건</dt><dd>2026카합22188</dd>
+      <dt>신청</dt><dd>기호 1번 서광순·김혜정·연승훈 후보조 (해냄 선본)</dd>
+      <dt>결정</dt><dd>전부 인용</dd>
+    </dl>
+    <p>법원은 본안판결이 확정될 때까지 한정아·강우철·이영춘 후보조에 대한
+      <q>결선 찬반투표를 실시하여서는 아니 된다</q>고 명령했어요.</p>
+    <p>신청인 쪽은 이영춘 사무처장 후보가 <b>선거공고일 당시 경기본부 소속</b>이었다는 점을 들어
+      출마 자격을 문제 삼았어요. 민주노총 중앙선거관리위원회는
+      <q>선거인명부 확정일에는 서울본부 소속이어서 출마할 수 있다</q>고 봤고요.</p>
+    <p><a class="src" href="https://www.newscham.net/130270/" target="_blank" rel="noopener">출처: 민중언론 참세상, 2026년 12월 7일 <span aria-hidden="true">↗</span></a></p>
+  </section>
+
+  <p class="kicker">아래는 같은 날 <b>기호 1번 해냄 선본(서광순·김혜정·연승훈)</b>이 낸 입장문 전문이에요.
+  자보 이미지의 내용을 그대로 옮긴 것이고, <b>선본의 주장</b>이에요.</p>
+
+  <article class="sheet" aria-label="기호 1번 해냄 선본 입장문">
+    <h2>기호 2번 후보 등록 원인 무효 가처분 인용!<span class="br"></span>선관위원회는 서울본부 결선투표 중단하고<span class="br"></span>기호 1번에 대한 찬반 투표 진행하십시오!</h2>
+
+    <p>오늘 법원이 가처분을 인용함으로써, <b>서울본부 기호 2번 사무처장 후보의 피선거권이 무효임을
+      확인했습니다.</b> 사법적 절차로나마 민주노총의 민주주의가 붕괴되지 않도록 막을 수 있어 다행입니다.</p>
+
+    <p>그러나 가처분 인용은 민주노총 선거 질서 정상화를 위한 시작일 뿐입니다. 사태를 이렇게까지 만든
+      근본적 원인은 선거 규정을 무시한 선거 운동과, 선거 규정에 대한 자의적 해석을 고집하며 이를 방치한
+      중선관위의 직무 유기입니다. 따라서 조직 민주주의 회복을 위해, 선관위는 지금부터라도 공정하고
+      엄격한 선거 관리에 만전을 기해야 합니다.</p>
+
+    <p>이번 민주노총 및 지역본부 임원 선거에서는 <b>기호 2번 사무처장 후보의 피선거권 문제뿐만 아니라
+      초유의 금권·관권 선거 운동까지 벌어지며 민주주의 질서가 심각한 타격을 입었습니다.</b>
+      해냄 선본에서는 선관위원회에 금권·관권 선거 운동에 대한 진상 조사, 적절한 제재를 통해
+      민주노총의 민주주의를 바로잡을 것을 촉구했습니다. 그러나 선관위원회는 형식적인 사실 관계 확인과
+      위반 행위자에 대한 소극적 제재에 그쳤습니다.</p>
+
+    <p>민주노총 내 민주주의가 훼손되어 사법적 판단에 의존하게 되는 일은 이번이 마지막이어야 합니다.
+      선관위원회가 민주주의 회복을 위한 마지막 기회라는 사명감을 가지고 합당한 후속 조치를 취해주실 것을
+      호소합니다.</p>
+
+    <p>선관위는 그간 편향적으로 선거를 관리해 왔다는 사실을 인정하고 사과하십시오. 그리고
+      <b>서울본부 결선 투표를 즉각 중단하고, 선거 규정상 피선거권이 유효한 유일한 후보조인 기호 1번에 대한
+      찬반 투표를 진행하십시오.</b> 또한 금권·관권 선거 운동에 대한 제대로 된 진상 조사와 합당한 제재
+      조치를 실행하고, 재발 방지 대책을 마련하십시오.</p>
+
+    <p><b>해냄 선본은 서울본부 조합원들과 함께 공정한 선거 관리를 촉구하고, 민주노총의
+      민주주의 회복을 반드시 해내겠습니다.</b></p>
+
+    <p class="sign"><time datetime="2026-12-07">2026. 12. 07. (월)</time>
+      <b>민주노총 서울본부 직선5기 임원선거 기호 1번 해냄 선본</b>
+      <small>서광순 · 김혜정 · 연승훈</small></p>
+  </article>
+
+  <details class="orig">
+    <summary>원본 자보 이미지 보기</summary>
+    <img src="img/seoul-injunction.jpg?v=1" alt="기호 1번 해냄 선본 입장문 자보. 위 글과 같은 내용이에요." loading="lazy" width="1000" height="1250">
+  </details>
+
+  <div class="more">
+    <a href="regions.html">지역본부 선거 결과 →</a>
+    <a href="ec-apology.html">중앙선관위 사과문 (12월 3일) →</a>
+    <a href="ec-statement.html">중앙선관위 입장문 (11월 24일) →</a>
+  </div>
+
+  <p class="note">위쪽 '법원 결정' 칸은 <b>기사로 확인한 사실</b>이고, 아래 입장문은
+  <b>기호 1번 선본의 주장</b>이에요. 다른 후보조나 선관위의 입장이 나오면 같은 방식으로 올려 둘게요.
+  이 페이지는 meiro.kr에서 만든 <b>비공식</b> 특보로, 민주노총이나 선거관리위원회, 어느 후보조와도
+  관계가 없고 특정 후보를 지지하지 않아요.
+  공식 자료는 <a href="https://election.kctu.org/" target="_blank" rel="noopener">민주노총 선거관리위원회</a>에서 확인해 주세요.</p>
+</div>
+
+<script>
+document.getElementById("theme").addEventListener("click", function () {
+  var root = document.documentElement;
+  var dark = root.dataset.theme ? root.dataset.theme === "dark"
+    : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("meiro-theme", root.dataset.theme); } catch (e) {}
+});
+</script>
+</body>
+</html>
