@@ -59,8 +59,10 @@ img{display:block;max-width:100%}
 
 /* 지지 선언 배너. 흐르지 않고 가만히 있어서 위의 긴급속보 띠와 갈린다 */
 .bigbanner{background:var(--paper);border-bottom:1px solid var(--line);position:relative;z-index:4}
-.bigbanner .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
-  gap:10px 20px;padding-top:13px;padding-bottom:13px}
+.bigbanner .wrap{padding-top:11px;padding-bottom:11px}
+.bb-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:9px 20px;padding:7px 0}
+.bb-row + .bb-row{border-top:1px solid var(--line)}
 .bb-line{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:0;min-width:0}
 .bb-tag{flex:none;background:#d4000f;color:#fff;border-radius:4px;padding:3px 9px;
   font-size:12px;font-weight:800;letter-spacing:.06em}
@@ -70,10 +72,13 @@ img{display:block;max-width:100%}
   border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:800;
   color:#fff;background:var(--bbc);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 .bb-go:hover{filter:brightness(1.1)}
-.bb-go.n3{--bbc:#d6006e}   /* 기호 3번 — 마젠타 */
-.bb-go.n4{--bbc:#0b5a31}   /* 기호 4번 — 녹색 */
+.bb-tag.rf{background:var(--ink)}
+.bb-go.n1{--bbc:var(--c1)}   /* 기호 1번 — 빨강 */
+.bb-go.n2{--bbc:var(--c2)}   /* 기호 2번 — 주황 */
+.bb-go.n3{--bbc:#d6006e}     /* 기호 3번 — 마젠타 */
+.bb-go.n4{--bbc:#0b5a31}     /* 기호 4번 — 녹색 */
 @media (max-width:620px){
-  .bigbanner .wrap{flex-direction:column;align-items:stretch}
+  .bb-row{flex-direction:column;align-items:stretch}
   .bb-go{flex:1;justify-content:center}
 }
 .nf-more{flex:none;font-size:12px;font-weight:800;opacity:.92;white-space:nowrap;
@@ -99,8 +104,16 @@ img{display:block;max-width:100%}
 
 /* 속보 띠 바로 아래, 맨 위에 두는 결선투표 안내 */
 .votebar{background:var(--cover);color:#fff;position:relative;z-index:4}
-.votebar .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;
-  gap:6px 20px;padding-top:14px;padding-bottom:14px;text-align:center}
+.votebar .wrap{padding-top:12px;padding-bottom:12px;text-align:center}
+.votebar .vb-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;
+  gap:6px 20px;padding:3px 0}
+.votebar .vb-row + .vb-row{margin-top:8px;padding-top:10px;border-top:1px solid rgba(255,255,255,.16)}
+/* 둘째 줄(부위원장)은 한 단계 작게 — 지금 진행 중인 결선이 먼저 보이게 */
+.vb-row.sub .vb-when{font-size:clamp(15px,2.4vw,19px);opacity:.95}
+.vb-row.sub .vb-what{font-size:clamp(13px,1.9vw,15px);opacity:.88}
+.vb-row.sub .vb-what b{border-bottom:0}   /* 노란 줄은 지금 진행 중인 결선에만 */
+.vb-row.sub a{color:#ffd400;font-weight:800;text-decoration:none;white-space:nowrap;margin-left:10px}
+.vb-row.sub a:hover{text-decoration:underline}
 .vb-when{margin:0;font-variant-numeric:tabular-nums;letter-spacing:-.01em;
   font-size:clamp(19px,3.4vw,27px);font-weight:900;color:#ffd400}
 .vb-when small{font-size:.62em;font-weight:700;opacity:.85;margin-left:1px}
@@ -111,7 +124,7 @@ img{display:block;max-width:100%}
 .vb-stop b{font-weight:900;color:#ff5566}
 @media (max-width:640px){
   /* 세로로 쌓을 때도 가운데 (stretch 라야 text-align 이 먹는다) */
-  .votebar .wrap{flex-direction:column;align-items:stretch;gap:4px}
+  .votebar .vb-row{flex-direction:column;align-items:stretch;gap:4px}
 }
 
 /* 11월 27일 일부 투표소 무효 결정 안내 */
@@ -514,22 +527,39 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
     <span class="nf-more" aria-hidden="true">자세히 ↗</span>
   </div>
 </a>
-<section class="bigbanner" aria-labelledby="bb-title">
+<section class="bigbanner" aria-label="결선 후보조와 지지 선언">
   <div class="wrap">
-    <p class="bb-line"><span class="bb-tag">중요</span>
-      <b id="bb-title">기호 3<span aria-hidden="true">•</span><span class="sr-only">·</span>4번 후보조, 기호 1번 후보조 지지 선언</b></p>
-    <div class="bb-links">
-      <a class="bb-go n3" href="statement-3.html" target="_blank" rel="noopener">기호 3번 입장문 보기 <span aria-hidden="true">↗</span></a>
-      <a class="bb-go n4" href="statement-4.html" target="_blank" rel="noopener">기호 4번 입장문 보기 <span aria-hidden="true">↗</span></a>
+    <div class="bb-row">
+      <p class="bb-line"><span class="bb-tag rf">결선</span>
+        <b>결선에 오른 두 후보조</b></p>
+      <div class="bb-links">
+        <a class="bb-go n1" href="#slate-1">기호 1 다시 뛴다! 민주노총</a>
+        <a class="bb-go n2" href="#slate-2">기호 2 돌파! 사회적 교섭</a>
+      </div>
+    </div>
+    <div class="bb-row">
+      <p class="bb-line"><span class="bb-tag">중요</span>
+        <b>기호 3<span aria-hidden="true">•</span><span class="sr-only">·</span>4번 후보조, 기호 1번 후보조 지지 선언</b></p>
+      <div class="bb-links">
+        <a class="bb-go n3" href="statement-3.html" target="_blank" rel="noopener">기호 3번 입장문 보기 <span aria-hidden="true">↗</span></a>
+        <a class="bb-go n4" href="statement-4.html" target="_blank" rel="noopener">기호 4번 입장문 보기 <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </div>
 </section>
 <section class="votebar" aria-label="결선투표 일정">
   <div class="wrap">
-    <p class="vb-when"><b>12.6.</b><small>(일)</small> <b>7시</b> <span class="vb-dash" aria-hidden="true">—</span>
-      <b>12.10.</b><small>(목)</small> <b>18시</b></p>
-    <p class="vb-what">총연맹<span aria-hidden="true">•</span><span class="sr-only">, </span>인천본부 임원 <b>결선투표</b></p>
-    <p class="vb-stop">서울본부는 법원 결정에 따라 12월 7일 24시부로 <b>중지</b></p>
+    <div class="vb-row">
+      <p class="vb-when"><b>12.6.</b><small>(일)</small> <b>7시</b> <span class="vb-dash" aria-hidden="true">—</span>
+        <b>12.10.</b><small>(목)</small> <b>18시</b></p>
+      <p class="vb-what">총연맹<span aria-hidden="true">•</span><span class="sr-only">, </span>인천본부 임원 <b>결선투표</b></p>
+      <p class="vb-stop">서울본부는 법원 결정에 따라 12월 7일 24시부로 <b>중지</b></p>
+    </div>
+    <div class="vb-row sub">
+      <p class="vb-when"><b>12.9.</b><small>(수)</small> <b>0시</b> <span class="vb-dash" aria-hidden="true">—</span>
+        <b>12.22.</b><small>(화)</small> <b>24시</b></p>
+      <p class="vb-what">12기 <b>부위원장 선거운동</b> 기간 <a href="vice.html">후보 11명 보기 →</a></p>
+    </div>
   </div>
 </section>
 <header class="cover">
