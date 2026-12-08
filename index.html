@@ -228,6 +228,13 @@ img{display:block;max-width:100%}
 .go-txt small{color:var(--muted);font-size:13.5px}
 .go-arrow{flex:none;color:var(--muted);font-size:20px}
 .go-card:hover .go-arrow{color:var(--ink)}
+/* 부위원장 카드의 날짜 칸 */
+.go-map.go-when{display:grid;grid-template-columns:1fr;gap:0;width:64px;
+  border:1px solid var(--line);border-radius:10px;overflow:hidden;text-align:center}
+.go-map.go-when i{height:auto;border:0;border-radius:0;background:var(--ink);color:var(--bg);
+  font-size:11px;font-weight:800;padding:2px 0;display:block}
+.go-map.go-when b{display:block;padding:5px 0 7px;font-size:24px;font-weight:900;
+  letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 @media (max-width:560px){.go-map{display:none}}
 
 /* ---------- 후보조 면 ---------- */
@@ -591,6 +598,21 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
       <span class="go-txt">
         <b>지도를 눌러 지역별로 보기</b>
         <small>14곳 당선 확정 · 서울·인천 결선 투표 · 후보 포스터까지</small>
+      </span>
+      <span class="go-arrow" aria-hidden="true">→</span>
+    </a>
+  </section>
+
+  <section aria-labelledby="vice-title" id="vice">
+    <div class="sec-head"><div>
+      <h2 id="vice-title">부위원장 선거</h2>
+      <p>부위원장은 직선이 아니라 대의원대회에서 뽑아요. 12월 23일에 8명을 뽑는데 후보는 11명이에요.</p>
+    </div></div>
+    <a class="go-card" href="vice.html">
+      <span class="go-map go-when" aria-hidden="true"><i>12</i><b>23</b></span>
+      <span class="go-txt">
+        <b>후보 11명과 투표 방식 보기</b>
+        <small>여성할당명부 5명 중 3명 · 일반명부 6명 중 5명 · 대의원 모바일 투표</small>
       </span>
       <span class="go-arrow" aria-hidden="true">→</span>
     </a>
@@ -1577,7 +1599,7 @@ drawAll();
    페이지가 길어서 제목만 남기고 접음. 연 상태는 이 브라우저에 기억해 두고,
    주소에 #issues 같은 자리가 붙어 들어오면 그 칸은 열어 줌. */
 const FOLD_KEY = "kctu-fold";
-const FOLD_OPEN_DEFAULT = ["turnout", "regions", "campaign"];   // 투표율·지역본부 결과·주요 이슈는 처음부터 펼쳐 둠
+const FOLD_OPEN_DEFAULT = ["turnout", "regions", "vice", "campaign"];   // 투표율·지역본부·부위원장·주요 이슈는 처음부터 펼쳐 둠
 
 const foldRead = () => { try { return JSON.parse(localStorage.getItem(FOLD_KEY)) || {}; } catch (e) { return {}; } };
 const foldWrite = (s) => { try { localStorage.setItem(FOLD_KEY, JSON.stringify(s)); } catch (e) {} };

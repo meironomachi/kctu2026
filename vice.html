@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12기 부위원장 선거 — 2026 민주노총 임원선거</title>
+<meta name="description" content="2026년 민주노총 12기 부위원장 선거. 12월 23일 대의원 모바일 투표로 8명(일반명부 5·여성할당명부 3)을 뽑아요. 후보 11명과 투표 방식 정리.">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<script>
+  try { const t = localStorage.getItem("meiro-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+:root{
+  --bg:#f4f3ef; --paper:#ffffff; --ink:#17181c; --muted:#5f626b; --line:#e0ded7; --soft:#ebe9e3;
+  --red:#d4121f; --cover:#111216;
+  --font:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){ --bg:#121317; --paper:#1b1d22; --ink:#ecebe7; --muted:#a3a5ad;
+    --line:#2d3038; --soft:#23252b; --red:#ff5566; color-scheme:dark; }
+}
+:root[data-theme="dark"]{ --bg:#121317; --paper:#1b1d22; --ink:#ecebe7; --muted:#a3a5ad;
+  --line:#2d3038; --soft:#23252b; --red:#ff5566; color-scheme:dark; }
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
+  line-height:1.65;word-break:keep-all;-webkit-text-size-adjust:100%}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 64px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 0}
+.back{font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--ink)}
+.theme{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+  background:var(--paper);color:var(--muted);cursor:pointer;font-size:14px}
+h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
+.sub{margin:0 0 20px;color:var(--muted);font-size:15px}
+
+/* 일정 */
+.when{background:var(--cover);color:#fff;border-radius:14px;padding:18px 20px;margin:0 0 16px}
+.when h2{margin:0 0 12px;font-size:13px;font-weight:800;letter-spacing:.1em;color:#ffd400}
+.when ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.when li{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline}
+.when b{font-variant-numeric:tabular-nums;font-size:clamp(16px,2.6vw,20px);font-weight:900;letter-spacing:-.01em}
+/* 설명 줄은 날짜와 같은 칸(2열)에. 안 그러면 1열이 넓어져 딱지가 늘어난다 */
+.when li small{grid-column:2;font-size:13px;opacity:.82}
+.when .lab{justify-self:start;font-size:12px;font-weight:800;background:rgba(255,255,255,.16);
+  border-radius:999px;padding:2px 9px;white-space:nowrap;align-self:center}
+.when .lab.n2{background:rgba(255,212,0,.22);color:#ffd400}
+.when .meta{margin:12px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.18);
+  display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13.5px;opacity:.9}
+.when .meta b{font-size:inherit;font-weight:800}
+
+/* 어떻게 뽑나 */
+.how{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 20px}
+.how h2{margin:0 0 10px;font-size:16px}
+.how ol{margin:0;padding-left:1.35em;display:grid;gap:9px}
+.how li{font-size:14.5px;line-height:1.7;color:var(--muted)}
+.how b{color:var(--ink);font-weight:700}
+.how .src{margin:12px 0 0;font-size:12.5px;color:var(--muted)}
+
+/* 후보 */
+.slate{margin:0 0 18px}
+.sl-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 10px}
+.sl-head h2{margin:0;font-size:18px}
+.sl-head span{font-size:13.5px;color:var(--muted)}
+.sl-head em{font-style:normal;font-weight:800;color:var(--red)}
+.cands{list-style:none;margin:0;padding:0;display:grid;gap:8px;
+  grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));align-items:start}
+.cands li{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;align-items:center;
+  background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.no{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;
+  background:var(--soft);color:var(--muted);font-weight:900;font-size:16px;font-variant-numeric:tabular-nums}
+.nm{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.org{grid-column:2;font-size:13px;color:var(--muted)}
+
+.orig{margin:22px 0 0}
+.orig summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--muted);padding:10px 0}
+.orig summary:hover{color:var(--ink)}
+.shots{display:grid;gap:12px;margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.shots img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+
+.note{margin:20px 0 0;padding:14px 16px;background:var(--paper);border:1px solid var(--line);
+  border-radius:10px;font-size:13px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note a{color:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./">← 2026 민주노총 직선 5기 선거 특보</a>
+    <button class="theme" id="theme" type="button" aria-label="밝기 바꾸기">◐</button>
+  </div>
+
+  <h1>12기 부위원장 선거</h1>
+  <p class="sub">위원장·수석부위원장·사무총장 직선과 달리, 부위원장은 <b>대의원대회에서</b> 뽑아요.
+    모두 <b>8명</b>을 뽑는데 후보는 <b>11명</b>이에요.</p>
+
+  <section class="when" aria-labelledby="when-title">
+    <h2 id="when-title">선거 일정</h2>
+    <ul>
+      <li><span class="lab">1차</span>
+        <b>12월 23일 (수) 09시 — 18시</b></li>
+      <li><span class="lab n2">2차</span>
+        <b>12월 24일 (목) 09시 — 15시</b>
+        <small>1차 투표에서 뽑힌 사람이 정수에 모자랄 때만 해요</small></li>
+    </ul>
+    <p class="meta"><span>투표 방법 <b>비집합 모바일 투표</b></span>
+      <span>뽑는 수 <b>부위원장 8명</b> (일반명부 5 · 여성할당명부 3)</span>
+      <span>후보 등록 <b>12월 4일 ~ 8일</b></span></p>
+  </section>
+
+  <section class="how" aria-labelledby="how-title">
+    <h2 id="how-title">어떻게 뽑나요</h2>
+    <ol>
+      <li>투표하는 사람은 <b>대의원</b>이에요. 부위원장 선거는 임기 시작 전 임시대의원대회에서 해요.</li>
+      <li><b>1차 투표</b>는 일반명부와 여성할당명부를 <b>따로 기표</b>해요. 규정상 한 사람이 일반명부에서 최대 4명,
+        여성할당명부에서 최대 3명까지 고를 수 있고, 이 상한은 중앙선거관리위원회 공고로 바뀔 수 있어요.</li>
+      <li>당선되려면 <b>재적 선거인 과반수가 투표</b>하고 그중 <b>과반수의 찬성</b>을 얻어야 해요.
+        과반수 득표자가 뽑을 수보다 많으면 득표가 많은 순서로 정해요.</li>
+      <li><b>2차 투표</b>는 1차에서 뽑힌 사람이 정수에 모자랄 때 해요. 득표가 많은 순서로
+        남은 자리 수만큼의 후보를 놓고 <b>후보마다 찬성·반대를 묻고</b>, 역시 재적 과반수 투표와
+        투표자 과반수 찬성으로 정해요.</li>
+      <li>그래도 과반수 찬성을 받은 사람이 없거나 투표자가 재적 과반에 못 미치면 <b>당선자 없음</b>으로 결정해요.</li>
+    </ol>
+    <p class="src">근거: 민주노총 규약 44조(임원의 선거), 선거관리규정 104조·109조·128조·139조</p>
+  </section>
+
+  <section class="slate" aria-labelledby="f-title">
+    <div class="sl-head"><h2 id="f-title">여성할당명부</h2>
+      <span>후보 5명 중 <em>3명</em> 선출</span></div>
+    <ul class="cands">
+      <li><span class="no">1</span><span class="nm">김은형</span><span class="org">금속노조 경남지부</span></li>
+      <li><span class="no">2</span><span class="nm">이미선</span><span class="org">서비스연맹 전국학교비정규직노동조합</span></li>
+      <li><span class="no">3</span><span class="nm">엄미야</span><span class="org">금속노조 경기지부</span></li>
+      <li><span class="no">4</span><span class="nm">안명자</span><span class="org">공공운수노조 전국교육공무직본부</span></li>
+      <li><span class="no">5</span><span class="nm">전경현</span><span class="org">사무금융노조 KB손보CNS지부</span></li>
+    </ul>
+  </section>
+
+  <section class="slate" aria-labelledby="g-title">
+    <div class="sl-head"><h2 id="g-title">일반명부</h2>
+      <span>후보 6명 중 <em>5명</em> 선출</span></div>
+    <ul class="cands">
+      <li><span class="no">1</span><span class="nm">전호일</span><span class="org">공무원노조 법원본부 수원지부</span></li>
+      <li><span class="no">2</span><span class="nm">박정훈</span><span class="org">공공운수노조 라이더유니온지부</span></li>
+      <li><span class="no">3</span><span class="nm">김호정</span><span class="org">사무금융노조</span></li>
+      <li><span class="no">4</span><span class="nm">이양수</span><span class="org">금속노조 기아자동차지부 화성지회</span></li>
+      <li><span class="no">5</span><span class="nm">진기영</span><span class="org">공공운수노조 전국건설엔지니어링지부</span></li>
+      <li><span class="no">6</span><span class="nm">김태훈</span><span class="org">공공운수노조 국민연금지부</span></li>
+    </ul>
+  </section>
+
+  <details class="orig">
+    <summary>원본 공고 보기 (후보자 확정 공고 · 선거일정 공고)</summary>
+    <div class="shots">
+      <img src="img/vice-candidates.jpg?v=1" alt="민주노총 12기 부위원장 선거 후보자 확정 공고. 위 표와 같은 내용이에요." loading="lazy" width="1000" height="1403">
+      <img src="img/vice-schedule.jpg?v=1" alt="민주노총 12기 부위원장 선거일정 공고. 위 일정 칸과 같은 내용이에요." loading="lazy" width="1000" height="1403">
+    </div>
+  </details>
+
+  <p class="note">출처: 민주노총 중앙선거관리위원회 '민주노총 12기 부위원장 선거일정 공고'(2026년 12월 3일)와
+  '후보자 확정 공고'(2026년 12월 8일). 투표 방식 설명은 민주노총 선거관리규정을 옮긴 것이에요.
+  이 페이지는 meiro.kr에서 만든 <b>비공식</b> 특보로, 민주노총이나 선거관리위원회와 관계가 없고
+  특정 후보를 지지하지 않아요.
+  공식 자료는 <a href="https://election.kctu.org/" target="_blank" rel="noopener">민주노총 선거관리위원회</a>에서 확인해 주세요.</p>
+</div>
+
+<script>
+document.getElementById("theme").addEventListener("click", function () {
+  var root = document.documentElement;
+  var dark = root.dataset.theme ? root.dataset.theme === "dark"
+    : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("meiro-theme", root.dataset.theme); } catch (e) {}
+});
+</script>
+</body>
+</html>
