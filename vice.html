@@ -78,7 +78,14 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
 .gotonly{margin:0 0 16px;padding:12px 15px;background:var(--soft);border-radius:12px;
   font-size:13.5px;line-height:1.65;color:var(--muted)}
 .gotonly b{color:var(--ink);font-weight:700}
-.cands li.has-ban{align-content:start}
+/* 홍보물이 있는 칸은 그 홍보물 색을 윗줄과 기호 네모에 입힌다 */
+.cands li.has-ban{align-content:start;position:relative;overflow:hidden;
+  border-color:color-mix(in srgb,var(--ca) 35%,var(--line))}
+.cands li.has-ban::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;
+  background:linear-gradient(90deg,var(--ca),var(--cb))}
+.cands li.has-ban{padding-top:16px}
+.cands li.has-ban .no{background:var(--ca);color:#fff}
+.cands li.has-ban .nm{color:var(--ca)}
 .ban{grid-column:1/-1;display:block;margin-top:10px;text-decoration:none;color:var(--muted)}
 .ban img{width:100%;height:auto;border:1px solid var(--line);border-radius:9px;display:block}
 .ban>span{display:block;margin-top:6px;font-size:12.5px;font-weight:700}
@@ -159,7 +166,7 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
       <li><span class="no">2</span><span class="nm">박정훈</span><span class="org">공공운수노조 라이더유니온지부</span></li>
       <li><span class="no">3</span><span class="nm">김호정</span><span class="org">사무금융노조</span></li>
       <li><span class="no">4</span><span class="nm">이양수</span><span class="org">금속노조 기아자동차지부 화성지회</span></li>
-      <li class="has-ban"><span class="no">5</span><span class="nm">진기영</span><span class="org">공공운수노조 전국건설엔지니어링지부</span>
+      <li class="has-ban" style="--ca:#e0219b;--cb:#74e81b"><span class="no">5</span><span class="nm">진기영</span><span class="org">공공운수노조 전국건설엔지니어링지부</span>
         <a class="ban" href="img/vice/g5-jingiyeong.jpg" target="_blank" rel="noopener">
           <img src="img/vice/g5-jingiyeong.jpg?v=1" alt="기호 5번 진기영 후보 홍보물. '다시 뛴다! 민주노총 / 민주노총 다 바꿔! / 산별노조와 함께 뛰는 당당한 민주노총' 이라고 적혀 있어요." loading="lazy" width="680" height="340">
           <span>홍보물 크게 보기 <span aria-hidden="true">↗</span></span></a></li>
