@@ -72,7 +72,6 @@ img{display:block;max-width:100%}
   border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:800;
   color:#fff;background:var(--bbc);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 .bb-go:hover{filter:brightness(1.1)}
-.bb-tag.rf{background:var(--ink)}
 .bb-go.n1{--bbc:var(--c1)}   /* 기호 1번 — 빨강 */
 .bb-go.n2{--bbc:var(--c2)}   /* 기호 2번 — 주황 */
 .bb-go.n3{--bbc:#d6006e}     /* 기호 3번 — 마젠타 */
@@ -202,31 +201,38 @@ img{display:block;max-width:100%}
 .tile .who{grid-column:1/-1;font-size:13px;font-weight:700;opacity:.88}
 .tile .go{grid-column:1/-1;justify-self:end;font-size:12px;font-weight:800;opacity:.8}
 
-/* 결선에 못 간 후보조는 접어 둠 */
+/* 후보조 면은 하나씩 접어 둔다. 띠는 그 후보조 색 그대로 */
 .front-note{margin:6px 0 0;font-size:14px;color:var(--muted)}
-.out-slates{border-top:1px solid var(--line)}
-.out-slates>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;
-  gap:4px 10px;padding:18px max(16px,env(safe-area-inset-left));max-width:1200px;margin:0 auto}
-.out-slates>summary::-webkit-details-marker{display:none}
-.out-slates>summary b{font-size:17px}
-.out-slates>summary span{color:var(--muted);font-size:14px}
-.out-slates>summary::after{content:"▾";margin-left:auto;color:var(--muted);font-size:14px}
-.out-slates[open]>summary::after{content:"▴"}
-.out-slates .slate{opacity:.92}
-/* 넓은 화면에서는 두 조를 한 줄에 나란히. 안쪽 칸들은 알아서 한 줄로 접힌다 */
-@media (min-width:1000px){
-  .out-slates>div{display:grid;grid-template-columns:1fr 1fr}
-  .out-slates .slate{padding:40px 0 48px}
-  .out-slates .slate::before{font-size:clamp(160px,17vw,300px);right:-1vw;top:-3vw}
-  .out-slates .sl-head{grid-template-columns:minmax(0,1fr);gap:20px}
-  .out-slates .sl-kicker b{font-size:clamp(56px,5vw,80px)}
-  .out-slates .sl-logo{height:clamp(84px,7vw,120px);margin-top:14px}
-  .out-slates .mottos li{font-size:clamp(15px,1.3vw,18px)}
-  .out-slates .mottos li+li{font-size:clamp(14px,1.1vw,15.5px)}
-  .out-slates .block-title{margin-top:30px}
-  .out-slates .person .nm b{font-size:22px}
-  .out-slates .main b{font-size:17px}
+.slate-fold{border-bottom:1px solid rgba(0,0,0,.18)}
+.slate-fold>summary{list-style:none;cursor:pointer;background:var(--c);color:var(--on);
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;
+  padding:14px max(16px,env(safe-area-inset-left));max-width:none}
+.slate-fold>summary::-webkit-details-marker{display:none}
+.slate-fold>summary:hover{background:var(--cd)}
+.slate-fold>summary:focus-visible{outline:3px solid #ffd400;outline-offset:-5px}
+.slate-fold[data-n="1"]>summary,.slate-fold[data-n="2"]>summary{color:#fff}
+.sf-no{display:flex;align-items:baseline;gap:5px;flex:none}
+.sf-no small{font-size:11px;font-weight:800;letter-spacing:.14em;opacity:.8}
+.sf-no b{font-size:30px;font-weight:900;line-height:1;letter-spacing:-.04em;color:var(--ch)}
+.slate-fold[data-n="1"] .sf-no b{color:#fff}
+/* 슬로건은 글자 대신 선본 로고 그대로. 높이만 맞추고 가로는 비율대로 */
+.sf-logo{height:clamp(30px,4.4vw,44px);width:auto;max-width:min(54vw,420px);
+  object-fit:contain;object-position:left center;flex:none}
+.slate-fold[data-n="3"] .sf-logo{filter:drop-shadow(3px 2px 0 var(--c3-hi))}
+.sf-who{font-size:13.5px;font-weight:700;opacity:.85}
+.sf-tag{margin-left:auto;flex:none;font-size:11.5px;font-weight:800;letter-spacing:.02em;
+  border-radius:999px;padding:3px 10px;background:rgba(255,255,255,.22)}
+.slate-fold.dropped>summary{opacity:.9}
+.slate-fold.dropped .sf-tag{background:rgba(0,0,0,.25)}
+.sf-chev{flex:none;font-size:14px;opacity:.85}
+.slate-fold[open] .sf-chev{transform:rotate(180deg)}
+.slate-fold[open]>summary{border-bottom:1px solid rgba(255,255,255,.22)}
+.slate-fold .slate{padding-top:34px}
+@media (max-width:620px){
+  .sf-who{display:none}
+  .sf-tag{margin-left:auto}
 }
+
 
 /* 다른 쪽으로 넘기는 카드 */
 .go-card{display:flex;align-items:center;gap:16px;background:var(--paper);
@@ -527,19 +533,11 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
     <span class="nf-more" aria-hidden="true">자세히 ↗</span>
   </div>
 </a>
-<section class="bigbanner" aria-label="결선 후보조와 지지 선언">
+<section class="bigbanner" aria-labelledby="bb-title">
   <div class="wrap">
     <div class="bb-row">
-      <p class="bb-line"><span class="bb-tag rf">결선</span>
-        <b>결선에 오른 두 후보조</b></p>
-      <div class="bb-links">
-        <a class="bb-go n1" href="#slate-1">기호 1 다시 뛴다! 민주노총</a>
-        <a class="bb-go n2" href="#slate-2">기호 2 돌파! 사회적 교섭</a>
-      </div>
-    </div>
-    <div class="bb-row">
       <p class="bb-line"><span class="bb-tag">중요</span>
-        <b>기호 3<span aria-hidden="true">•</span><span class="sr-only">·</span>4번 후보조, 기호 1번 후보조 지지 선언</b></p>
+        <b id="bb-title">기호 3<span aria-hidden="true">•</span><span class="sr-only">·</span>4번 후보조, 기호 1번 후보조 지지 선언</b></p>
       <div class="bb-links">
         <a class="bb-go n3" href="statement-3.html" target="_blank" rel="noopener">기호 3번 입장문 보기 <span aria-hidden="true">↗</span></a>
         <a class="bb-go n4" href="statement-4.html" target="_blank" rel="noopener">기호 4번 입장문 보기 <span aria-hidden="true">↗</span></a>
@@ -577,7 +575,7 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
     </div>
     <div class="front-head">
       <h2>후보조 4팀 · 눌러서 펼쳐 보기</h2>
-      <p class="front-note">기호 1번과 2번이 결선에 올랐어요. 3·4번 후보조는 아래에 접어 두었어요.</p>
+      <p class="front-note">기호 1번과 2번이 결선에 올랐어요. 네 후보조 모두 아래에 접어 두었으니, 띠를 눌러 펼쳐 보세요.</p>
       <div class="tools" role="group" aria-label="보는 순서">
         <button class="tool" type="button" data-order="num" aria-pressed="true">기호 순</button>
         <button class="tool" type="button" data-order="shuffle" aria-pressed="false">무작위 순서</button>
@@ -964,15 +962,22 @@ function drawSlates() {
     </section>`;
   };
 
-  const inRun = order.filter((n) => RUNOFF.includes(n));
-  const out = order.filter((n) => !RUNOFF.includes(n));
-  const names = out.map((n) => `기호 ${n}번`).join(" · ");
-  $("#slates").innerHTML = inRun.map(card).join("")
-    + (out.length ? `<details class="out-slates" id="out-slates">
-        <summary><b>결선에 가지 못한 후보조 ${out.length}팀</b>
-          <span>${names} — 눌러서 펼쳐 보기</span></summary>
-        <div>${out.map(card).join("")}</div>
-      </details>` : "");
+  // 후보조 면은 길어서 하나씩 접어 둔다. 띠(summary)는 그 후보조 색 그대로
+  const fold = (n) => {
+    const s = by(n);
+    const run = RUNOFF.includes(n);
+    return `<details class="slate-fold${run ? "" : " dropped"}" data-n="${n}" id="fold-${n}">
+      <summary>
+        <span class="sf-no"><small>기호</small><b>${n}</b></span>
+        <img class="sf-logo" src="${s.logo}" alt="${esc(s.slogan)}">
+        <span class="sf-who">${s.people.map((p) => esc(p[0])).join(" · ")}</span>
+        <span class="sf-tag">${run ? "결선 진출" : "본선 탈락"}</span>
+        <span class="sf-chev" aria-hidden="true">▾</span>
+      </summary>
+      ${card(n)}
+    </details>`;
+  };
+  $("#slates").innerHTML = order.map(fold).join("");
 }
 
 const DEBATE = {
@@ -1695,6 +1700,17 @@ function setupFold() {
   // #rally 처럼 칸 안쪽 자리를 가리켜 들어와도 그 칸을 열어 줌
   openByHash(wanted);
   addEventListener("hashchange", () => openByHash(location.hash.slice(1)));
+
+  // 접이칸(details) 안을 가리키는 링크면 그 칸을 펼쳐 준다.
+  // 크로미움은 알아서 펼치지만 그렇지 않은 브라우저도 있다
+  const openFold = (id) => {
+    const t = id && document.getElementById(id);
+    if (!t) return;
+    for (let d = t.closest("details"); d; d = d.parentElement?.closest("details")) d.open = true;
+    t.scrollIntoView();
+  };
+  addEventListener("hashchange", () => openFold(location.hash.slice(1)));
+  if (location.hash) setTimeout(() => openFold(location.hash.slice(1)), 0);
 }
 
 function openByHash(id) {
