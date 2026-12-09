@@ -448,8 +448,18 @@ tr.t-zero td.nm,tr.t-zero .pct{color:var(--muted)}
   padding:5px 13px;font-size:13px;font-weight:700;cursor:pointer}
 .t-foot .re[disabled]{opacity:.5;cursor:default}
 @media (max-width:560px){
-  table.t-tbl th.ct,table.t-tbl td.ct{display:none}
-  table.t-tbl th,table.t-tbl td{padding:9px 10px}
+  /* 좁은 화면에서도 투표수를 보여 준다. 세 칸을 가로로 욱여넣으면 막대가 눌리므로
+     한 줄에 '이름 · 투표수/선거인수' 를 놓고 막대를 그 아래로 내린다 */
+  table.t-tbl,table.t-tbl tbody,table.t-tbl tr{display:block}
+  table.t-tbl thead{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.t-tbl tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;
+    align-items:baseline;padding:10px;border-bottom:1px solid var(--line)}
+  table.t-tbl tbody tr:last-child{border-bottom:0}
+  table.t-tbl td{display:block;border:0;padding:0}
+  /* 자리를 못 박는다. 안 그러면 DOM 차례대로 쌓여 투표수가 막대 아래로 내려간다 */
+  table.t-tbl td.nm{grid-area:1/1;white-space:normal}
+  table.t-tbl td.ct{display:block;grid-area:1/2;font-size:12.5px}
+  table.t-tbl td:nth-child(2){grid-area:2/1/auto/-1;margin-top:2px}
   .t-bar .pct{width:54px}
 }
 .video-link{display:inline-block;margin-left:4px;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--c2)}
