@@ -68,7 +68,12 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 .tip .t{color:var(--muted);display:block;font-size:11.5px}
 
 /* 산별 잔차트 */
-.mult{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px;margin-top:4px}
+.mult{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:4px}
+@media (min-width:700px){ .mult{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px} }
+.m.all{grid-column:1/-1;background:var(--soft)}
+.m.all .nm{font-size:15px}
+.m.all .nm span{font-size:19px}
+.m.all svg{max-height:66px}
 .m{border:1px solid var(--line);border-radius:11px;padding:10px 11px 7px;background:var(--paper);
   width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;display:block;
   transition:border-color .12s, box-shadow .12s, transform .12s}
@@ -76,6 +81,16 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 .m:active{transform:translateY(1px)}
 .m:focus-visible{outline:2px solid var(--series);outline-offset:2px}
 .m[aria-pressed="true"]{border-color:var(--series);box-shadow:inset 0 0 0 1px var(--series)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0 12px}
+.stats>div{background:var(--paper);padding:10px 12px;min-width:0}
+@media (min-width:700px){ .stats{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.stats .s{overflow-wrap:anywhere}
+.stats .l{font-size:11.5px;color:var(--muted);font-weight:700}
+.stats .v{font-size:17px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-top:1px}
+.stats .v small{font-size:.72em;font-weight:700;color:var(--muted)}
+.stats .s{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stats .v.neg{color:var(--warn)}
 .pick{margin:2px 0 6px}
 .pick button{font:inherit;font-size:13px;font-weight:700;color:var(--muted);background:none;
   border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
@@ -98,7 +113,7 @@ details.tbl summary:hover{color:var(--ink)}
 .foot{font-size:12.5px;color:var(--muted);margin:0;padding-top:10px;border-top:1px solid var(--line)}
 .foot p{margin:.5em 0}
 .err{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--muted)}
-@media (max-width:560px){ .mult{grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:11px} }
+
 </style>
 </head>
 <body>
@@ -115,13 +130,14 @@ details.tbl summary:hover{color:var(--ink)}
     <h2 id="mainTitle">전체 투표율</h2>
     <p class="cap" id="mainCap">선거관리위원회가 1시간 간격으로 갱신하는 값을 받아 적은 것. 점선은 1차 투표 최종 64.58%.</p>
     <figure class="tipwrap" id="mainwrap"></figure>
+    <div class="stats" id="stats"></div>
     <p class="pick"><button type="button" id="all" hidden>← 전체 투표율로</button>
       <button type="button" id="zoom" aria-pressed="true">1차 기준선 함께 보기</button></p>
   </section>
 
   <section class="card">
     <h2>산별연맹별</h2>
-    <p class="cap">눌러 보면 위 큰 그림이 그 조직으로 바뀌어요. 칸마다 세로 눈금이 다르므로 높낮이가 아니라 <b>기울기</b>를 보는 것. 점선은 그 조직의 1차 투표율.</p>
+    <p class="cap">눌러 보면 위 큰 그림과 속살이 그 조직으로 바뀌어요. 칸마다 세로 눈금이 다르므로 높낮이가 아니라 <b>기울기</b>를 보는 것. 가로 점선은 그 조직의 1차 투표율이고, 이름 아래는 <b>지금 투표자</b>와 <b>18시 예상</b>이에요.</p>
     <div class="mult" id="mult"></div>
   </section>
 
@@ -328,19 +344,42 @@ const drawMain = () => {
 
   document.getElementById("mainTitle").textContent = picked ?? "전체 투표율";
   const tail = pj && pj.left > 0.05
-    ? ` 점선은 18시 예상 — 지금 속도(시간당 ${pj.rate.toFixed(2)}%p)면 ${pc(pj.flat, 1)}, 막판에 ${SURGE}배로 몰리면 ${pc(pj.surge, 1)}.`
+    ? ` 뻗은 점선은 18시 예상 — 지금 속도(시간당 ${pj.rate.toFixed(2)}%p)면 ${pc(pj.flat, 1)}, 막판에 ${SURGE}배로 몰리면 ${pc(pj.surge, 1)}.`
     : "";
   document.getElementById("mainCap").innerHTML = (picked
     ? `선거인 ${fmt(series.at(-1).m.get(picked)[1])}명 · 지금 ${fmt(series.at(-1).m.get(picked)[0])}명이 투표했어요.`
-      + (base == null || !withBase ? "" : ` 점선은 이 조직의 1차 투표율 ${base.toFixed(1)}%.`)
-    : "선거관리위원회가 값을 갈아치울 때마다 받아 적은 것." + (withBase ? " 1차 투표 최종은 64.58%." : "")) + tail;
+      + (base == null || !withBase ? "" : ` 가로 점선은 이 조직의 1차 투표율 ${base.toFixed(1)}%.`)
+    : "선거관리위원회가 값을 갈아치울 때마다 받아 적은 것." + (withBase ? " 가로 점선은 1차 투표 최종 64.58%." : "")) + tail;
+  /* 고른 조직(또는 총연맹)의 속살 */
+  const F1 = picked ? first[picked]
+    : Object.values(first).reduce((a, x) => ({
+        elig: a.elig + x.elig, voted: a.voted + x.voted,
+        c: a.c.map((v, i) => v + x.c[i]) }), { elig: 0, voted: 0, c: [0, 0, 0, 0] });
+  const [nv, ne] = picked ? series.at(-1).m.get(picked) : [last.v, last.e];
+  const tile = (l, v, sub = "", cls = "") =>
+    `<div><div class="l">${l}</div><div class="v ${cls}">${v}</div>${sub ? `<div class="s">${sub}</div>` : ""}</div>`;
+  const C = F1 && F1.c.reduce((a, b) => a + b, 0);
+  document.getElementById("stats").innerHTML = [
+    tile("지금 투표자", fmt(nv), `선거인 ${fmt(ne)}명`),
+    tile("투표율", pc(nv / ne * 100, 2), `아직 ${fmt(ne - nv)}명 남음`),
+    F1 ? tile("1차 투표자", fmt(F1.voted), `1차 투표율 ${pc(F1.voted / F1.elig * 100, 1)}`) : "",
+    F1 ? tile("1차 대비", `${(nv / F1.voted * 100).toFixed(1)}%`, `${fmt(nv - F1.voted)}명`,
+              nv < F1.voted ? "neg" : "") : "",
+    pj ? tile("시간당", `${pj.rate.toFixed(2)}<small>%p</small>`, `최근 두 시간`) : "",
+    pj && pj.left > 0.05 ? tile("18시 예상", pc(pj.flat, 1), `몰리면 ${pc(pj.surge, 1)}`) : "",
+    C ? tile("1차 득표", `${(F1.c[0] / C * 100).toFixed(1)} : ${(F1.c[1] / C * 100).toFixed(1)}`,
+             `1번 ${fmt(F1.c[0])} · 2번 ${fmt(F1.c[1])}`) : "",
+    C ? tile("1차 3·4번", pc((F1.c[2] + F1.c[3]) / C * 100, 1),
+             `3번 ${fmt(F1.c[2])} · 4번 ${fmt(F1.c[3])}`) : "",
+  ].join("");
+
   document.getElementById("all").hidden = !picked;
   for (const b of document.querySelectorAll(".m"))
-    b.setAttribute("aria-pressed", String(b.dataset.n === picked));
+    b.setAttribute("aria-pressed", String((b.dataset.n || null) === picked));
 };
 
 const pickOrg = (n) => {
-  picked = picked === n ? null : n;
+  picked = !n || picked === n ? null : n;
   drawMain();
   document.getElementById("mainTitle").scrollIntoView({ behavior: "smooth", block: "start" });
 };
@@ -357,15 +396,28 @@ let rz;
 addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(drawMain, 180); });
 
 /* ── 산별 잔차트 ── */
-document.getElementById("mult").innerHTML = names.map((n) => {
-  const pts = series.filter((s) => s.m.has(n)).map((s) => ({ at: s.at, v: (s.m.get(n)[0] / s.m.get(n)[1]) * 100 }));
-  const f = first[n];
-  const fr = f ? (f.voted / f.elig) * 100 : null;
+const miniOf = (pts, fr) => {
   const w = 168, h = 52, pad = { l: 2, r: 2, t: 6, b: 4 };
   const vs = pts.map((p) => p.v).concat(fr == null ? [] : [fr]);
   const lo = Math.min(...vs) - 1.5, hi = Math.max(...vs) + 1.5;
   const t0 = series[0].at, t1 = Math.max(END, series.at(-1).at);
-  const { svg } = line(pts, { w, h, pad, lo, hi, t0, t1, base: fr, area: true });
+  return { w, h, svg: line(pts, { w, h, pad, lo, hi, t0, t1, base: fr, area: true }).svg };
+};
+
+document.getElementById("mult").innerHTML = (() => {
+  const pts = totals.map((t) => ({ at: t.at, v: (t.v / t.e) * 100 }));
+  const { w, h, svg } = miniOf(pts, FIRST_TOTAL);
+  return `<button type="button" class="m all" data-n="" aria-pressed="true"
+      title="총연맹 전체 추이를 위 큰 그림으로 보기">
+    <span class="nm">총연맹 보기<span>${pc((last.v / last.e) * 100, 2)}</span></span>
+    <span class="d">${fmt(last.v)}명 · 1차 ${FIRST_TOTAL}%</span>
+    <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="총연맹 전체 투표율 ${pc((last.v / last.e) * 100, 2)}">${svg}</svg>
+  </button>`;
+})() + names.map((n) => {
+  const pts = series.filter((s) => s.m.has(n)).map((s) => ({ at: s.at, v: (s.m.get(n)[0] / s.m.get(n)[1]) * 100 }));
+  const f = first[n];
+  const fr = f ? (f.voted / f.elig) * 100 : null;
+  const { w, h, svg } = miniOf(pts, fr);
   const [v, e] = series.at(-1).m.get(n);
   const pj2 = pace(n);
   return `<button type="button" class="m" data-n="${esc(n)}" aria-pressed="false"
@@ -377,7 +429,7 @@ document.getElementById("mult").innerHTML = names.map((n) => {
 }).join("");
 
 for (const b of document.querySelectorAll(".m"))
-  b.addEventListener("click", () => pickOrg(b.dataset.n));
+  b.addEventListener("click", () => pickOrg(b.dataset.n || null));
 drawMain();   // 단추가 생긴 뒤 눌린 상태를 한 번 맞춘다
 
 /* ── 표 ── */
