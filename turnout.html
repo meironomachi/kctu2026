@@ -67,10 +67,22 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 
 /* 산별 잔차트 */
 .mult{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px;margin-top:4px}
-.m{border:1px solid var(--line);border-radius:11px;padding:10px 11px 7px;background:var(--paper)}
-.m .nm{font-size:13px;font-weight:800;letter-spacing:-.02em;display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.m{border:1px solid var(--line);border-radius:11px;padding:10px 11px 7px;background:var(--paper);
+  width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;display:block;
+  transition:border-color .12s, box-shadow .12s, transform .12s}
+.m:hover{border-color:var(--series);box-shadow:0 3px 12px #0000001a}
+.m:active{transform:translateY(1px)}
+.m:focus-visible{outline:2px solid var(--series);outline-offset:2px}
+.m[aria-pressed="true"]{border-color:var(--series);box-shadow:inset 0 0 0 1px var(--series)}
+.pick{margin:2px 0 6px}
+.pick button{font:inherit;font-size:13px;font-weight:700;color:var(--muted);background:none;
+  border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.pick button:hover{color:var(--ink);border-color:var(--series)}
+.pick{display:flex;gap:7px;flex-wrap:wrap}
+.pick button[aria-pressed="true"]{color:var(--series);border-color:var(--series)}
+.m .nm{display:flex;font-size:13px;font-weight:800;letter-spacing:-.02em;display:flex;justify-content:space-between;gap:6px;align-items:baseline}
 .m .nm span{font-variant-numeric:tabular-nums;color:var(--series);font-size:14px}
-.m .d{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:-1px}
+.m .d{display:block;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:-1px}
 
 table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
 th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
@@ -98,14 +110,16 @@ details.tbl summary:hover{color:var(--ink)}
   <div class="hero" id="hero"></div>
 
   <section class="card">
-    <h2>전체 투표율</h2>
-    <p class="cap">선거관리위원회가 1시간 간격으로 갱신하는 값을 받아 적은 것. 점선은 1차 투표 최종 64.58%.</p>
+    <h2 id="mainTitle">전체 투표율</h2>
+    <p class="cap" id="mainCap">선거관리위원회가 1시간 간격으로 갱신하는 값을 받아 적은 것. 점선은 1차 투표 최종 64.58%.</p>
     <figure class="tipwrap" id="mainwrap"></figure>
+    <p class="pick"><button type="button" id="all" hidden>← 전체 투표율로</button>
+      <button type="button" id="zoom" aria-pressed="true">1차 기준선 함께 보기</button></p>
   </section>
 
   <section class="card">
     <h2>산별연맹별</h2>
-    <p class="cap">칸마다 세로 눈금이 다르므로 높낮이가 아니라 <b>기울기</b>를 보는 것. 점선은 그 조직의 1차 투표율.</p>
+    <p class="cap">눌러 보면 위 큰 그림이 그 조직으로 바뀌어요. 칸마다 세로 눈금이 다르므로 높낮이가 아니라 <b>기울기</b>를 보는 것. 점선은 그 조직의 1차 투표율.</p>
     <div class="mult" id="mult"></div>
   </section>
 
@@ -210,29 +224,40 @@ const line = (pts, { w, h, pad, lo, hi, t0, t1, base = null, area = false }) => 
 };
 
 /* ── 전체 투표율 ── */
+let picked = null;        // null 이면 전체
+let withBase = true;      // 1차 기준선을 눈금 범위에 넣을지
 const drawMain = () => {
   /* 좁은 화면에서는 viewBox 를 좁게 잡아야 글자가 같이 줄어들지 않는다 */
   const narrow = innerWidth < 620;
   const w = narrow ? 420 : 920, h = narrow ? 300 : 300;
   const pad = narrow ? { l: 34, r: 46, t: 12, b: 28 } : { l: 44, r: 54, t: 14, b: 30 };
   const every = narrow ? 12 : 6;
-  const pts = totals.map((t) => ({ at: t.at, v: (t.v / t.e) * 100, bt: t.bt, n: t.v }));
-  const vs = pts.map((p) => p.v);
-  const lo = Math.floor(Math.min(...vs, FIRST_TOTAL) - 2), hi = Math.ceil(Math.max(...vs, FIRST_TOTAL) + 2);
+  const f = picked ? first[picked] : null;
+  const base = picked ? (f ? (f.voted / f.elig) * 100 : null) : FIRST_TOTAL;
+  const pts = picked
+    ? series.filter((s2) => s2.m.has(picked))
+        .map((s2) => ({ at: s2.at, v: (s2.m.get(picked)[0] / s2.m.get(picked)[1]) * 100, bt: s2.bt, n: s2.m.get(picked)[0] }))
+    : totals.map((t) => ({ at: t.at, v: (t.v / t.e) * 100, bt: t.bt, n: t.v }));
+  const vs = pts.map((p) => p.v).concat(base == null || !withBase ? [] : [base]);
+  const span = Math.max(...vs) - Math.min(...vs);
+  const padv = Math.max(1, span * 0.12);
+  const step = span > 25 ? 5 : span > 10 ? 2 : 1;
+  const lo = Math.floor((Math.min(...vs) - padv) / step) * step;
+  const hi = Math.ceil((Math.max(...vs) + padv) / step) * step;
   const t0 = pts[0].at, t1 = Math.max(END, pts.at(-1).at);
-  const { x, y, svg } = line(pts, { w, h, pad, lo, hi, t0, t1, base: FIRST_TOTAL });
+  const { x, y, svg } = line(pts, { w, h, pad, lo, hi, t0, t1, base });
   const ticks = [];
-  for (let v = Math.ceil(lo / 5) * 5; v <= hi; v += 5) ticks.push(v);
+  for (let v = lo; v <= hi + 1e-9; v += step) ticks.push(+v.toFixed(2));
   const hours = [];
   for (const t = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate(), t0.getHours()); t <= t1; t.setHours(t.getHours() + 1))
     if (t.getHours() % every === 0 && t >= t0) hours.push(new Date(t));
   const e = pts.at(-1);
   document.getElementById("mainwrap").innerHTML = `
-    <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="결선 전체 투표율이 시간에 따라 오르는 꺾은선. ${esc(pts[0].bt)} ${pc(pts[0].v)} 에서 ${esc(e.bt)} ${pc(e.v)} 까지.">
+    <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(picked ?? "결선 전체")} 투표율이 시간에 따라 오르는 꺾은선. ${esc(pts[0].bt)} ${pc(pts[0].v)} 에서 ${esc(e.bt)} ${pc(e.v)} 까지.">
       ${ticks.map((v) => `<line class="grid" x1="${pad.l}" x2="${w - pad.r}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/>
-         <text class="ax" x="${pad.l - 7}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${v}%</text>`).join("")}
+         <text class="ax" x="${pad.l - 7}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${step < 1 ? v.toFixed(1) : v}%</text>`).join("")}
       ${hours.map((t) => `<text class="ax" x="${x(t).toFixed(1)}" y="${h - 9}" text-anchor="middle">${t.getDate()}일 ${t.getHours()}시</text>`).join("")}
-      <text class="ax" x="${w - pad.r + 4}" y="${(y(FIRST_TOTAL) + 4).toFixed(1)}">1차 ${FIRST_TOTAL}%</text>
+      ${base == null ? "" : `<text class="ax" x="${w - pad.r + 4}" y="${(y(base) + 4).toFixed(1)}">1차 ${base.toFixed(base >= 10 ? 1 : 2)}%</text>`}
       ${svg}
       <g id="xhair" style="display:none"><line class="cross" y1="${pad.t}" y2="${h - pad.b}"/><circle class="dot" r="5"/></g>
       <circle class="dot" cx="${x(e.at).toFixed(1)}" cy="${y(e.v).toFixed(1)}" r="4.5"/>
@@ -260,7 +285,30 @@ const drawMain = () => {
   };
   wrap.addEventListener("pointermove", move);
   wrap.addEventListener("pointerleave", () => { tip.style.opacity = 0; xh.style.display = "none"; });
+
+  document.getElementById("mainTitle").textContent = picked ?? "전체 투표율";
+  document.getElementById("mainCap").innerHTML = picked
+    ? `선거인 ${fmt(series.at(-1).m.get(picked)[1])}명 · 지금 ${fmt(series.at(-1).m.get(picked)[0])}명이 투표했어요.`
+      + (base == null || !withBase ? "" : ` 점선은 이 조직의 1차 투표율 ${base.toFixed(1)}%.`)
+    : "선거관리위원회가 1시간 간격으로 갱신하는 값을 받아 적은 것." + (withBase ? " 점선은 1차 투표 최종 64.58%." : "");
+  document.getElementById("all").hidden = !picked;
+  for (const b of document.querySelectorAll(".m"))
+    b.setAttribute("aria-pressed", String(b.dataset.n === picked));
 };
+
+const pickOrg = (n) => {
+  picked = picked === n ? null : n;
+  drawMain();
+  document.getElementById("mainTitle").scrollIntoView({ behavior: "smooth", block: "start" });
+};
+document.getElementById("all").addEventListener("click", () => { picked = null; drawMain(); });
+document.getElementById("zoom").addEventListener("click", (ev) => {
+  withBase = !withBase;
+  ev.currentTarget.setAttribute("aria-pressed", String(withBase));
+  ev.currentTarget.textContent = withBase ? "1차 기준선 함께 보기" : "추이만 크게 보기";
+  drawMain();
+});
+
 drawMain();
 let rz;
 addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(drawMain, 180); });
@@ -276,12 +324,17 @@ document.getElementById("mult").innerHTML = names.map((n) => {
   const t0 = series[0].at, t1 = Math.max(END, series.at(-1).at);
   const { svg } = line(pts, { w, h, pad, lo, hi, t0, t1, base: fr, area: true });
   const [v, e] = series.at(-1).m.get(n);
-  return `<div class="m">
-    <div class="nm">${esc(n)}<span>${pc((v / e) * 100, 1)}</span></div>
-    <div class="d">${fmt(v)}명${fr == null ? "" : ` · 1차 ${fr.toFixed(1)}%`}</div>
+  return `<button type="button" class="m" data-n="${esc(n)}" aria-pressed="false"
+      title="${esc(n)} 추이를 위 큰 그림으로 보기">
+    <span class="nm">${esc(n)}<span>${pc((v / e) * 100, 1)}</span></span>
+    <span class="d">${fmt(v)}명${fr == null ? "" : ` · 1차 ${fr.toFixed(1)}%`}</span>
     <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(n)} 투표율 ${pc((v / e) * 100, 1)}${fr == null ? "" : `, 1차 ${fr.toFixed(1)}%`}">${svg}</svg>
-  </div>`;
+  </button>`;
 }).join("");
+
+for (const b of document.querySelectorAll(".m"))
+  b.addEventListener("click", () => pickOrg(b.dataset.n));
+drawMain();   // 단추가 생긴 뒤 눌린 상태를 한 번 맞춘다
 
 /* ── 표 ── */
 document.getElementById("tbl").innerHTML = `<table>
