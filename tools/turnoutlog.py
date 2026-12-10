@@ -5,6 +5,9 @@
 그래서 받는 족족 적어 두지 않으면 추이가 영영 사라진다. baseTime 이 같으면
 같은 집계이므로 건너뛰고, 바뀐 것만 붙인다.
 
+값이 바뀔 때마다 적되, 올리기는 몇 분에 한 번으로 묶는다. 몇 분마다
+커밋을 쌓아 두면 기록이 커밋으로 뒤덮이기 때문이다.
+
 src 칸은 어디서 온 값인지 적는다. "api" 는 여기서 받은 것, "shot" 은
 화면 갈무리에 적힌 투표율에 선거인수를 곱해 되살린 것, "shot-part" 는
 그렇게 되살렸으되 일부 조직만 있는 것이다.
@@ -67,15 +70,15 @@ def once(at=None):
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def publish(base_time):
-    """새 집계만 저장소에 올린다. 올려야 쪽에 추이가 쌓인다."""
+def publish(msg):
+    """모아 둔 집계를 저장소에 올린다. 올려야 쪽에 추이가 쌓인다."""
     def git(*a):
         return subprocess.run(["git", "-C", REPO, *a], capture_output=True, text=True)
-    who = git("log", "-1", "--format=%an <%ae>").stdout.strip()
     if git("diff", "--quiet", "--", "data/turnout-log.csv").returncode == 0:
         return "바뀐 것 없음"
+    who = git("log", "-1", "--format=%an <%ae>").stdout.strip()
     git("add", "--", "data/turnout-log.csv")
-    r = git("commit", f"--author={who}", "-m", f"투표율 {base_time}")
+    r = git("commit", f"--author={who}", "-m", msg)
     if r.returncode:
         return f"커밋 실패: {r.stderr.strip()[:80]}"
     git("pull", "--rebase", "--quiet")              # 내가 따로 커밋했을 수 있다
@@ -83,32 +86,26 @@ def publish(base_time):
     return "올림" if r.returncode == 0 else f"푸시 실패: {r.stderr.strip()[:80]}"
 
 
-def next_hour(offset=0):
-    """다음 정각(+offset 초)까지 기다릴 시간."""
-    now = time.time()
-    return (3600 - (now + offset) % 3600) + offset
-
-
 if __name__ == "__main__":
-    # 첫 번째 값이 '0' 이면 정각마다, 그 밖에는 그 초마다.
-    every = int(sys.argv[1]) if len(sys.argv) > 1 else 0
+    # 선관위가 몇 분 간격으로 값을 갈아치우므로 자주 들여다보되,
+    # 바뀐 것이 있을 때만 적는다. 올리기는 몇 분에 한 번으로 묶는다.
+    every = int(sys.argv[1]) if len(sys.argv) > 1 else 120
     until = float(sys.argv[2]) if len(sys.argv) > 2 else time.time() + 3600
-    while True:
-        wait = next_hour() if every == 0 else every
-        if time.time() + wait > until:
-            break
-        time.sleep(wait)
-        got = None
-        # 정각에 아직 안 올라왔을 수 있으니 1분 간격으로 세 번까지 더 본다
-        for i in range(3 if every == 0 else 1):
-            try:
-                got = once()
-            except Exception as e:                  # 한 번 실패해도 멈추지 않는다
-                print(f"{time.strftime('%H:%M')} 건너뜀: {e}", flush=True)
-            if got or i == 2:
-                break
-            time.sleep(60)
-        if got:
-            print(f"{time.strftime('%H:%M')}  {got[0]}  {got[1]}  ({got[2]}줄)  {publish(got[0])}", flush=True)
-        else:
-            print(f"{time.strftime('%H:%M')}  새 집계 없음", flush=True)
+    push_every = int(sys.argv[3]) if len(sys.argv) > 3 else 600
+    pending, last_push = [], time.time()
+    while time.time() < until:
+        try:
+            got = once()
+            if got:
+                pending.append(got[0])
+                print(f"{time.strftime('%H:%M')}  {got[0]}  {got[1]}  ({got[2]}줄)", flush=True)
+        except Exception as e:                      # 한 번 실패해도 멈추지 않는다
+            print(f"{time.strftime('%H:%M')} 건너뜀: {e}", flush=True)
+        if pending and time.time() - last_push >= push_every:
+            msg = f"투표율 {pending[0]}" if len(pending) == 1 else f"투표율 {pending[0]} ~ {pending[-1]} ({len(pending)}차례)"
+            print(f"{time.strftime('%H:%M')}  {publish(msg)} — {len(pending)}차례", flush=True)
+            pending, last_push = [], time.time()
+        time.sleep(every)
+    if pending:                                      # 끝내기 전에 남은 것을 올린다
+        msg = f"투표율 {pending[0]}" if len(pending) == 1 else f"투표율 {pending[0]} ~ {pending[-1]} ({len(pending)}차례)"
+        print(f"{time.strftime('%H:%M')}  {publish(msg)} — 마지막 {len(pending)}차례", flush=True)
