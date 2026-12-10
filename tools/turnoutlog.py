@@ -4,12 +4,16 @@
 선관위 API(list.kctu.org)는 '지금 이 순간' 값만 주고 지나간 값은 돌려주지 않는다.
 그래서 받는 족족 적어 두지 않으면 추이가 영영 사라진다. baseTime 이 같으면
 같은 집계이므로 건너뛰고, 바뀐 것만 붙인다.
+
+src 칸은 어디서 온 값인지 적는다. "api" 는 여기서 받은 것, "shot" 은
+화면 갈무리에 적힌 투표율에 선거인수를 곱해 되살린 것, "shot-part" 는
+그렇게 되살렸으되 일부 조직만 있는 것이다.
 """
 import csv, json, os, subprocess, sys, time, urllib.request
 
 URL = "https://list.kctu.org/api/home/polls-ratio-result"
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "turnout-log.csv")
-HEAD = ["base_time", "fetched_at", "scope", "name", "voted", "voters", "total_ratio"]
+HEAD = ["base_time", "fetched_at", "scope", "name", "voted", "voters", "total_ratio", "src"]
 
 
 def fetch():
@@ -30,7 +34,7 @@ def flatten(d, at):
                     continue
                 out.append([d.get("baseTime"), at, scope, n,
                             int(r.get("votedCnt") or 0), int(r.get("voterCnt") or 0),
-                            d.get("totalRatio")])
+                            d.get("totalRatio"), "api"])
     return out
 
 
