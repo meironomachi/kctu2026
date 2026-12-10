@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>결선 투표율 추이</title>
+<meta name="description" content="민주노총 12기 임원 결선투표의 산별연맹별·전체 투표율이 시간에 따라 어떻게 움직였는지 그린 쪽.">
+<link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<style>
+:root{
+  --bg:#f4f3ef; --paper:#ffffff; --ink:#17181c; --muted:#5f626b; --line:#e0ded7; --soft:#ebe9e3;
+  --series:#257de0; --series-soft:#257de022; --base:#9a9ea8; --warn:#c2410c;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121317; --paper:#1b1d22; --ink:#ecebe7; --muted:#a3a5ad; --line:#2d3038; --soft:#23252b;
+    --series:#338ced; --series-soft:#338ced2b; --base:#787c86; --warn:#fb923c; color-scheme:dark; }
+}
+:root[data-theme="dark"]{
+  --bg:#121317; --paper:#1b1d22; --ink:#ecebe7; --muted:#a3a5ad; --line:#2d3038; --soft:#23252b;
+  --series:#338ced; --series-soft:#338ced2b; --base:#787c86; --warn:#fb923c; color-scheme:dark; }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px 64px}
+header{padding:26px 0 10px}
+.back{display:inline-block;font-size:14px;color:var(--muted);text-decoration:none;margin-bottom:12px}
+.back:hover{color:var(--ink)}
+h1{margin:0;font-size:clamp(23px,5vw,33px);letter-spacing:-.03em;font-weight:800}
+.sub{margin:6px 0 0;color:var(--muted);font-size:14.5px}
+
+/* 머리 숫자 */
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:20px 0 26px}
+.hero div{background:var(--paper);padding:15px 16px}
+.hero .lab{font-size:12.5px;color:var(--muted);font-weight:700;letter-spacing:.02em}
+.hero .val{font-size:clamp(25px,6vw,34px);font-weight:800;letter-spacing:-.035em;
+  font-variant-numeric:tabular-nums;line-height:1.15;margin-top:2px}
+.hero .val small{font-size:.5em;font-weight:700;color:var(--muted);letter-spacing:-.01em}
+.hero .note{font-size:12.5px;color:var(--muted);margin-top:1px}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 18px 12px;margin:0 0 22px}
+.card h2{margin:0 0 2px;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.card .cap{margin:0 0 14px;font-size:13px;color:var(--muted)}
+figure{margin:0}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.ax{font-size:11px;fill:var(--muted);font-variant-numeric:tabular-nums}
+.grid{stroke:var(--line);stroke-width:1}
+.baseline{stroke:var(--base);stroke-width:1.5;stroke-dasharray:4 4}
+.lineseg{fill:none;stroke:var(--series);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.area{fill:var(--series-soft)}
+.dot{fill:var(--series);stroke:var(--paper);stroke-width:2}
+.endlab{font-size:12.5px;font-weight:800;fill:var(--ink);font-variant-numeric:tabular-nums}
+.cross{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3;opacity:.45}
+
+/* 짚어 보기 */
+.tipwrap{position:relative}
+.tip{position:absolute;pointer-events:none;background:var(--paper);border:1px solid var(--line);
+  border-radius:9px;padding:7px 10px;font-size:12.5px;box-shadow:0 6px 20px #0000001f;
+  white-space:nowrap;opacity:0;transition:opacity .1s;z-index:3}
+.tip b{font-variant-numeric:tabular-nums;font-size:14px}
+.tip .t{color:var(--muted);display:block;font-size:11.5px}
+
+/* 산별 잔차트 */
+.mult{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px;margin-top:4px}
+.m{border:1px solid var(--line);border-radius:11px;padding:10px 11px 7px;background:var(--paper)}
+.m .nm{font-size:13px;font-weight:800;letter-spacing:-.02em;display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.m .nm span{font-variant-numeric:tabular-nums;color:var(--series);font-size:14px}
+.m .d{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:-1px}
+
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:12px;color:var(--muted);font-weight:700;text-align:right;position:sticky;top:0;background:var(--paper)}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+td.neg{color:var(--warn)}
+details.tbl{margin-top:2px}
+details.tbl summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--muted);padding:6px 0}
+details.tbl summary:hover{color:var(--ink)}
+.scroll{overflow:auto;max-height:460px;margin-top:6px}
+.foot{font-size:12.5px;color:var(--muted);margin:0;padding-top:10px;border-top:1px solid var(--line)}
+.foot p{margin:.5em 0}
+.err{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--muted)}
+@media (max-width:560px){ .mult{grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:11px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="./">← 선거 특보로</a>
+    <h1>결선 투표율 추이</h1>
+    <p class="sub">민주노총 12기 임원 결선투표 · 12월 6일 07시 ~ <b>12월 10일 18시</b></p>
+  </header>
+
+  <div class="hero" id="hero"></div>
+
+  <section class="card">
+    <h2>전체 투표율</h2>
+    <p class="cap">선거관리위원회가 1시간 간격으로 갱신하는 값을 받아 적은 것. 점선은 1차 투표 최종 64.58%.</p>
+    <figure class="tipwrap" id="mainwrap"></figure>
+  </section>
+
+  <section class="card">
+    <h2>산별연맹별</h2>
+    <p class="cap">칸마다 세로 눈금이 다르므로 높낮이가 아니라 <b>기울기</b>를 보는 것. 점선은 그 조직의 1차 투표율.</p>
+    <div class="mult" id="mult"></div>
+  </section>
+
+  <section class="card">
+    <h2>표로 보기</h2>
+    <p class="cap">시간당 증가 속도는 <b id="win">최근</b> 두 집계 사이로 잰 값.</p>
+    <details class="tbl" open><summary>산별연맹 표 펼치기 / 접기</summary>
+      <div class="scroll" id="tbl"></div>
+    </details>
+    <div class="foot">
+      <p><b>선거인수가 1차와 다릅니다.</b> 11월 27일 일부 조직의 투표가 무효로 처리되면서 결선 선거인은
+        1차보다 적어요. 그래서 여기 '현재 투표율'은 결선 선거인 기준이고, 1차 투표율과 곧바로 견주면
+        조금 어긋납니다.</p>
+      <p><b>지나간 값은 되살릴 수 없어요.</b> 선관위는 '지금 이 순간' 값만 주고 과거치를 돌려주지 않아서,
+        12월 9일 오후부터 받아 적은 것만 그려져 있습니다. 그 이전은 비어 있어요.</p>
+    </div>
+  </section>
+</div>
+
+<script type="module">
+const T_API = "https://eonixnwmqpiktmcaeznf.supabase.co/functions/v1/kctu-turnout";
+const T_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVvbml4bndtcXBpa3RtY2Flem5mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI3MjU3OTMsImV4cCI6MjEwODMwMTc5M30.2N_5RvUGwQUrBYEwq2EvuAoYTqa8faA9bWf2ZdDmB2U";   // 공개용 키 — 중계 함수를 부르는 데만 쓴다
+const END = new Date("2026-12-10T18:00:00+09:00");
+const FIRST_TOTAL = 64.58;
+const fmt = (n) => n.toLocaleString("ko-KR");
+const pc = (n, d = 2) => n.toFixed(d) + "%";
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* 「12월 9일 15시 44분」 → Date. 해를 넘기는 경우는 이 선거엔 없다. */
+const parseBase = (s) => {
+  const m = /(\d+)월\s*(\d+)일\s*(\d+)시\s*(\d+)분/.exec(s ?? "");
+  return m ? new Date(2026, +m[1] - 1, +m[2], +m[3], +m[4]) : null;
+};
+
+const csv = (text) => {
+  const [head, ...rest] = text.trim().split(/\r?\n/);
+  const keys = head.split(",");
+  return rest.filter(Boolean).map((l) => Object.fromEntries(l.split(",").map((v, i) => [keys[i], v])));
+};
+
+const [logText, first, live] = await Promise.all([
+  fetch("data/turnout-log.csv?v=" + Date.now()).then((r) => (r.ok ? r.text() : "")).catch(() => ""),
+  fetch("data/first-round.json?v=3").then((r) => r.json()).catch(() => ({})),
+  fetch(T_API, { method: "POST", headers: { Authorization: "Bearer " + T_KEY } })
+    .then((r) => (r.ok ? r.json() : null)).catch(() => null),
+]);
+
+/* 집계 시각 → { 조직: [투표, 선거인] } */
+const snaps = new Map();
+for (const r of csv(logText)) {
+  if (r.scope !== "division") continue;
+  if (!snaps.has(r.base_time)) snaps.set(r.base_time, new Map());
+  snaps.get(r.base_time).set(r.name, [+r.voted, +r.voters]);
+}
+if (live?.baseTime && !snaps.has(live.baseTime)) {
+  snaps.set(live.baseTime, new Map(live.division.map(([n, v, e]) => [n, [v, e]])));
+}
+const series = [...snaps]
+  .map(([bt, m]) => ({ bt, at: parseBase(bt), m }))
+  .filter((s) => s.at)
+  .sort((a, b) => a.at - b.at);
+
+const root = document.querySelector(".wrap");
+if (series.length < 2) {
+  root.insertAdjacentHTML("beforeend", `<div class="err">아직 그릴 만큼 모이지 않았어요. 잠시 뒤에 다시 와 주세요.</div>`);
+  throw new Error("not enough points");
+}
+
+const sum = (m, i) => [...m.values()].reduce((a, v) => a + v[i], 0);
+const totals = series.map((s) => ({ at: s.at, bt: s.bt, v: sum(s.m, 0), e: sum(s.m, 1) }));
+const last = totals.at(-1);
+/* 갱신이 몇 분 만에 잇따르면 시간당 속도가 널뛴다. 45분 이상 벌어진 집계를 짝으로 삼는다. */
+const prev = [...totals].reverse().find((t) => last.at - t.at >= 45 * 6e4) ?? totals.at(-2);
+const prevIdx = totals.indexOf(prev);
+const names = [...series.at(-1).m.keys()].sort(
+  (a, b) => series.at(-1).m.get(b)[0] / series.at(-1).m.get(b)[1] - series.at(-1).m.get(a)[0] / series.at(-1).m.get(a)[1],
+);
+
+/* ── 머리 숫자 ── */
+const hrsLeft = Math.max(0, (END - new Date()) / 36e5);
+const rate = ((last.v / last.e - prev.v / prev.e) * 100) / ((last.at - prev.at) / 36e5);
+const proj = Math.min(100, (last.v / last.e) * 100 + rate * hrsLeft);
+document.getElementById("hero").innerHTML = `
+  <div><div class="lab">현재 투표율</div><div class="val">${pc((last.v / last.e) * 100)}</div>
+    <div class="note">${esc(last.bt)} 기준</div></div>
+  <div><div class="lab">투표자</div><div class="val">${fmt(last.v)}</div>
+    <div class="note">선거인 ${fmt(last.e)}명</div></div>
+  <div><div class="lab">1차 대비</div><div class="val">${((last.v / last.e) * 100 - FIRST_TOTAL).toFixed(2)}%p</div>
+    <div class="note">1차 최종 ${FIRST_TOTAL}%</div></div>
+  <div><div class="lab">마감까지</div><div class="val">${hrsLeft >= 1 ? hrsLeft.toFixed(1) + "시간" : hrsLeft > 0 ? Math.round(hrsLeft * 60) + "분" : "마감"}</div>
+    <div class="note">${hrsLeft > 0 ? `이 속도면 ${pc(proj, 1)}` : "12월 10일 18시"}</div></div>`;
+
+/* ── 꺾은선 하나를 그리는 틀 ── */
+const line = (pts, { w, h, pad, lo, hi, t0, t1, base = null, area = false }) => {
+  const x = (t) => pad.l + ((t - t0) / (t1 - t0)) * (w - pad.l - pad.r);
+  const y = (v) => pad.t + (1 - (v - lo) / (hi - lo)) * (h - pad.t - pad.b);
+  const d = pts.map((p, i) => `${i ? "L" : "M"}${x(p.at).toFixed(1)} ${y(p.v).toFixed(1)}`).join("");
+  const ar = area ? `<path class="area" d="${d}L${x(pts.at(-1).at).toFixed(1)} ${y(lo).toFixed(1)}L${x(pts[0].at).toFixed(1)} ${y(lo).toFixed(1)}Z"/>` : "";
+  const bl = base != null && base >= lo && base <= hi
+    ? `<line class="baseline" x1="${pad.l}" x2="${w - pad.r}" y1="${y(base).toFixed(1)}" y2="${y(base).toFixed(1)}"/>` : "";
+  return { x, y, svg: bl + ar + `<path class="lineseg" d="${d}"/>` };
+};
+
+/* ── 전체 투표율 ── */
+const drawMain = () => {
+  /* 좁은 화면에서는 viewBox 를 좁게 잡아야 글자가 같이 줄어들지 않는다 */
+  const narrow = innerWidth < 620;
+  const w = narrow ? 420 : 920, h = narrow ? 300 : 300;
+  const pad = narrow ? { l: 34, r: 46, t: 12, b: 28 } : { l: 44, r: 54, t: 14, b: 30 };
+  const every = narrow ? 12 : 6;
+  const pts = totals.map((t) => ({ at: t.at, v: (t.v / t.e) * 100, bt: t.bt, n: t.v }));
+  const vs = pts.map((p) => p.v);
+  const lo = Math.floor(Math.min(...vs, FIRST_TOTAL) - 2), hi = Math.ceil(Math.max(...vs, FIRST_TOTAL) + 2);
+  const t0 = pts[0].at, t1 = Math.max(END, pts.at(-1).at);
+  const { x, y, svg } = line(pts, { w, h, pad, lo, hi, t0, t1, base: FIRST_TOTAL });
+  const ticks = [];
+  for (let v = Math.ceil(lo / 5) * 5; v <= hi; v += 5) ticks.push(v);
+  const hours = [];
+  for (const t = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate(), t0.getHours()); t <= t1; t.setHours(t.getHours() + 1))
+    if (t.getHours() % every === 0 && t >= t0) hours.push(new Date(t));
+  const e = pts.at(-1);
+  document.getElementById("mainwrap").innerHTML = `
+    <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="결선 전체 투표율이 시간에 따라 오르는 꺾은선. ${esc(pts[0].bt)} ${pc(pts[0].v)} 에서 ${esc(e.bt)} ${pc(e.v)} 까지.">
+      ${ticks.map((v) => `<line class="grid" x1="${pad.l}" x2="${w - pad.r}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/>
+         <text class="ax" x="${pad.l - 7}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${v}%</text>`).join("")}
+      ${hours.map((t) => `<text class="ax" x="${x(t).toFixed(1)}" y="${h - 9}" text-anchor="middle">${t.getDate()}일 ${t.getHours()}시</text>`).join("")}
+      <text class="ax" x="${w - pad.r + 4}" y="${(y(FIRST_TOTAL) + 4).toFixed(1)}">1차 ${FIRST_TOTAL}%</text>
+      ${svg}
+      <g id="xhair" style="display:none"><line class="cross" y1="${pad.t}" y2="${h - pad.b}"/><circle class="dot" r="5"/></g>
+      <circle class="dot" cx="${x(e.at).toFixed(1)}" cy="${y(e.v).toFixed(1)}" r="4.5"/>
+      <text class="endlab" x="${(x(e.at) + 9).toFixed(1)}" y="${(y(e.v) + 4).toFixed(1)}">${pc(e.v)}</text>
+    </svg>
+    <div class="tip" id="tip"></div>`;
+  const wrap = document.getElementById("mainwrap"), tip = document.getElementById("tip"), xh = document.getElementById("xhair");
+  const svgEl = wrap.querySelector("svg");
+  const move = (ev) => {
+    const r = svgEl.getBoundingClientRect();
+    const cx = ((ev.touches?.[0]?.clientX ?? ev.clientX) - r.left) * (w / r.width);
+    let best = pts[0];
+    for (const p of pts) if (Math.abs(x(p.at) - cx) < Math.abs(x(best.at) - cx)) best = p;
+    xh.style.display = "";
+    xh.querySelector("line").setAttribute("x1", x(best.at).toFixed(1));
+    xh.querySelector("line").setAttribute("x2", x(best.at).toFixed(1));
+    xh.querySelector("circle").setAttribute("cx", x(best.at).toFixed(1));
+    xh.querySelector("circle").setAttribute("cy", y(best.v).toFixed(1));
+    tip.innerHTML = `<b>${pc(best.v)}</b> <span class="t">${esc(best.bt)} · ${fmt(best.n)}명</span>`;
+    tip.style.opacity = 1;
+    const px = (x(best.at) / w) * r.width;
+    const tw = tip.offsetWidth || 150;
+    tip.style.left = Math.min(Math.max(px - tw / 2, 0), Math.max(0, r.width - tw)) + "px";
+    tip.style.top = ((y(best.v) / h) * r.height - 54) + "px";
+  };
+  wrap.addEventListener("pointermove", move);
+  wrap.addEventListener("pointerleave", () => { tip.style.opacity = 0; xh.style.display = "none"; });
+};
+drawMain();
+let rz;
+addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(drawMain, 180); });
+
+/* ── 산별 잔차트 ── */
+document.getElementById("mult").innerHTML = names.map((n) => {
+  const pts = series.filter((s) => s.m.has(n)).map((s) => ({ at: s.at, v: (s.m.get(n)[0] / s.m.get(n)[1]) * 100 }));
+  const f = first[n];
+  const fr = f ? (f.voted / f.elig) * 100 : null;
+  const w = 168, h = 52, pad = { l: 2, r: 2, t: 6, b: 4 };
+  const vs = pts.map((p) => p.v).concat(fr == null ? [] : [fr]);
+  const lo = Math.min(...vs) - 1.5, hi = Math.max(...vs) + 1.5;
+  const t0 = series[0].at, t1 = Math.max(END, series.at(-1).at);
+  const { svg } = line(pts, { w, h, pad, lo, hi, t0, t1, base: fr, area: true });
+  const [v, e] = series.at(-1).m.get(n);
+  return `<div class="m">
+    <div class="nm">${esc(n)}<span>${pc((v / e) * 100, 1)}</span></div>
+    <div class="d">${fmt(v)}명${fr == null ? "" : ` · 1차 ${fr.toFixed(1)}%`}</div>
+    <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(n)} 투표율 ${pc((v / e) * 100, 1)}${fr == null ? "" : `, 1차 ${fr.toFixed(1)}%`}">${svg}</svg>
+  </div>`;
+}).join("");
+
+/* ── 표 ── */
+document.getElementById("tbl").innerHTML = `<table>
+  <thead><tr><th>산별연맹</th><th>선거인</th><th>투표</th><th>현재</th><th>1차</th><th>차이</th><th>%p/h</th></tr></thead>
+  <tbody>${names.map((n) => {
+    const [v, e] = series.at(-1).m.get(n);
+    const f = first[n], fr = f ? (f.voted / f.elig) * 100 : null, now = (v / e) * 100;
+    const p = series[prevIdx]?.m.get(n);
+    const r = p ? ((now - (p[0] / p[1]) * 100) / ((last.at - prev.at) / 36e5)) : null;
+    return `<tr><td>${esc(n)}</td><td>${fmt(e)}</td><td>${fmt(v)}</td><td><b>${pc(now, 1)}</b></td>
+      <td>${fr == null ? "—" : pc(fr, 1)}</td>
+      <td class="${fr != null && now < fr ? "neg" : ""}">${fr == null ? "—" : (now - fr).toFixed(1) + "%p"}</td>
+      <td>${r == null ? "—" : r.toFixed(2)}</td></tr>`;
+  }).join("")}
+  <tr><td><b>합계</b></td><td><b>${fmt(last.e)}</b></td><td><b>${fmt(last.v)}</b></td>
+    <td><b>${pc((last.v / last.e) * 100, 1)}</b></td><td><b>${FIRST_TOTAL}%</b></td>
+    <td class="neg"><b>${((last.v / last.e) * 100 - FIRST_TOTAL).toFixed(1)}%p</b></td>
+    <td><b>${rate.toFixed(2)}</b></td></tr>
+  </tbody></table>`;
+document.getElementById("win").textContent =
+  `${((last.at - prev.at) / 36e5).toFixed(1)}시간 사이,`;
+</script>
+</body>
+</html>
