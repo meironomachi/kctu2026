@@ -1,0 +1,52 @@
+/* 2026 민주노총 임원선거 특보 — 여러 쪽이 함께 쓰는 바탕.
+   쪽 고유 색(--edge, --accent, --red …)과 그 쪽만의 짜임새는 각 쪽 <style> 에 둔다. */
+
+:root{
+  --ink:#17181c; --muted:#5f626b; --bg:#f4f3ef; --paper:#ffffff;
+  --line:#e0ded7; --soft:#ebe9e3;
+  --font:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --wrapw:760px;          /* 쪽마다 이 값만 바꿔 본문 넓이를 정한다 */
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121317; --paper:#1b1d22; --ink:#ecebe7; --muted:#a3a5ad;
+    --line:#2d3038; --soft:#23252b; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121317; --paper:#1b1d22; --ink:#ecebe7; --muted:#a3a5ad;
+  --line:#2d3038; --soft:#23252b; color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
+  line-height:1.65;word-break:keep-all;-webkit-text-size-adjust:100%}
+.wrap{max-width:var(--wrapw);margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 64px}
+
+/* 머리줄 — 돌아가기와 밝기 단추 */
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 0}
+.back{font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--ink)}
+.theme{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+  background:var(--paper);color:var(--muted);cursor:pointer;font-size:14px}
+
+/* 글머리 한 줄 */
+.kicker{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+.kicker b{color:var(--ink)}
+
+/* 원본 이미지를 접어 두는 칸 */
+.orig{margin:26px 0 0}
+.orig summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--muted);padding:10px 0}
+.orig summary:hover{color:var(--ink)}
+.orig > img{width:100%;height:auto;margin-top:10px;border:1px solid var(--line);border-radius:6px}
+
+/* 다른 쪽으로 가는 알약 단추 */
+.more{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.more a{border:1px solid var(--line);border-radius:999px;padding:6px 13px;
+  font-size:13px;font-weight:700;color:var(--muted);text-decoration:none;background:var(--paper)}
+.more a:hover{border-color:var(--ink);color:var(--ink)}
+
+/* 화면에는 없고 소리로만 읽히는 글 */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}

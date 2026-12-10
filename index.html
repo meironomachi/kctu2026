@@ -15,23 +15,20 @@
   try { const t = localStorage.getItem("meiro-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="base.css?v=1">
 <style>
+.note{margin:48px 0 0;padding:16px 18px;border-radius:12px;background:var(--soft);color:var(--muted);font-size:13px;line-height:1.7}
+.note a{color:inherit}
 /* 2026 민주노총 직선 5기 선거 특보 (비공식). 후보조 색은 각 선본 홍보물에서 */
 :root{
-  --bg:#f4f3ef; --paper:#ffffff; --ink:#17181c; --muted:#5f626b; --line:#e0ded7; --soft:#ebe9e3;
+  --wrapw:1200px;
   --cover:#111216; --cover-2:#1d1f26;
   /* 1: 빨강 / 2: 주황 / 3: 남색 + 분홍빨강 / 4: 진초록 + 노랑 */
   --c1:#e3001b; --c1-deep:#a50013; --c1-hi:#ffffff;
   --c2:#f0661a; --c2-deep:#b9460b; --c2-hi:#1f1f1f;
   --c3:#1b1f4b; --c3-deep:#10132f; --c3-hi:#ff2e6e;
   --c4:#0b5a31; --c4-deep:#06401f; --c4-hi:#ffd400;
-  color-scheme:light;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){ --bg:#121317; --paper:#1b1d22; --ink:#ecebe7; --muted:#a3a5ad; --line:#2d3038; --soft:#23252b; color-scheme:dark; }
-}
-:root[data-theme="dark"]{ --bg:#121317; --paper:#1b1d22; --ink:#ecebe7; --muted:#a3a5ad; --line:#2d3038; --soft:#23252b; color-scheme:dark; }
-*{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;

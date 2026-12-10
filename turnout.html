@@ -7,32 +7,20 @@
 <meta name="description" content="민주노총 12기 임원 결선투표의 산별연맹별·전체 투표율이 시간에 따라 어떻게 움직였는지 그린 쪽.">
 <link rel="icon" href="favicon.ico?v=2" sizes="48x48">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="base.css?v=1">
 <style>
-:root{
-  --bg:#f4f3ef; --paper:#ffffff; --ink:#17181c; --muted:#5f626b; --line:#e0ded7; --soft:#ebe9e3;
-  --series:#257de0; --series-soft:#257de022; --base:#9a9ea8; --warn:#c2410c;
-  color-scheme:light;
-}
+:root{--wrapw:1000px}
+body{line-height:1.6;-webkit-font-smoothing:antialiased}
+.back{display:inline-block;margin-bottom:12px}
+:root{--series:#257de0; --series-soft:#257de022; --base:#9a9ea8; --warn:#c2410c}
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#121317; --paper:#1b1d22; --ink:#ecebe7; --muted:#a3a5ad; --line:#2d3038; --soft:#23252b;
-    --series:#338ced; --series-soft:#338ced2b; --base:#787c86; --warn:#fb923c; color-scheme:dark; }
+  :root:not([data-theme="light"]){--series:#338ced; --series-soft:#338ced2b; --base:#787c86; --warn:#fb923c}
 }
-:root[data-theme="dark"]{
-  --bg:#121317; --paper:#1b1d22; --ink:#ecebe7; --muted:#a3a5ad; --line:#2d3038; --soft:#23252b;
-  --series:#338ced; --series-soft:#338ced2b; --base:#787c86; --warn:#fb923c; color-scheme:dark; }
-*{box-sizing:border-box}
+:root[data-theme="dark"]{--series:#338ced; --series-soft:#338ced2b; --base:#787c86; --warn:#fb923c}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  line-height:1.6;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1000px;margin:0 auto;padding:0 16px 64px}
 header{padding:26px 0 10px}
-.back{display:inline-block;font-size:14px;color:var(--muted);text-decoration:none;margin-bottom:12px}
-.back:hover{color:var(--ink)}
 h1{margin:0;font-size:clamp(23px,5vw,33px);letter-spacing:-.03em;font-weight:800}
 .sub{margin:6px 0 0;color:var(--muted);font-size:14.5px}
-
 /* 머리 숫자 */
 .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;
   background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:20px 0 26px}
@@ -42,7 +30,6 @@ h1{margin:0;font-size:clamp(23px,5vw,33px);letter-spacing:-.03em;font-weight:800
   font-variant-numeric:tabular-nums;line-height:1.15;margin-top:2px}
 .hero .val small{font-size:.5em;font-weight:700;color:var(--muted);letter-spacing:-.01em}
 .hero .note{font-size:12.5px;color:var(--muted);margin-top:1px}
-
 .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 18px 12px;margin:0 0 22px}
 .card h2{margin:0 0 2px;font-size:17px;font-weight:800;letter-spacing:-.02em}
 .card .cap{margin:0 0 14px;font-size:13px;color:var(--muted)}
@@ -58,7 +45,6 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 .dot{fill:var(--series);stroke:var(--paper);stroke-width:2}
 .endlab{font-size:12.5px;font-weight:800;fill:var(--ink);font-variant-numeric:tabular-nums}
 .cross{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3;opacity:.45}
-
 /* 짚어 보기 */
 .tipwrap{position:relative}
 .tip{position:absolute;pointer-events:none;background:var(--paper);border:1px solid var(--line);
@@ -66,7 +52,6 @@ svg{display:block;width:100%;height:auto;overflow:visible}
   white-space:nowrap;opacity:0;transition:opacity .1s;z-index:3}
 .tip b{font-variant-numeric:tabular-nums;font-size:14px}
 .tip .t{color:var(--muted);display:block;font-size:11.5px}
-
 /* 산별 잔차트 */
 .mult{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:4px}
 @media (min-width:700px){ .mult{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px} }
@@ -100,7 +85,6 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 .m .nm{display:flex;font-size:13px;font-weight:800;letter-spacing:-.02em;display:flex;justify-content:space-between;gap:6px;align-items:baseline}
 .m .nm span{font-variant-numeric:tabular-nums;color:var(--series);font-size:14px}
 .m .d{display:block;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:-1px}
-
 table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
 th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th{font-size:12px;color:var(--muted);font-weight:700;text-align:right;position:sticky;top:0;background:var(--paper)}
@@ -113,7 +97,6 @@ details.tbl summary:hover{color:var(--ink)}
 .foot{font-size:12.5px;color:var(--muted);margin:0;padding-top:10px;border-top:1px solid var(--line)}
 .foot p{margin:.5em 0}
 .err{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--muted)}
-
 </style>
 </head>
 <body>

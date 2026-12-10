@@ -11,32 +11,21 @@
 <script>
   try { const t = localStorage.getItem("meiro-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
+<link rel="stylesheet" href="base.css?v=1">
 <style>
-:root{
-  --bg:#f4f3ef; --paper:#ffffff; --ink:#17181c; --muted:#5f626b; --line:#e0ded7; --soft:#ebe9e3;
-  --red:#d4121f; --cover:#111216;
-  --font:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  color-scheme:light;
-}
+.note{margin:20px 0 0;padding:14px 16px;background:var(--paper);border:1px solid var(--line);   border-radius:10px;font-size:13px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note a{color:inherit}
+:root{--wrapw:900px}
+.orig{margin:22px 0 0}
+:root{--red:#d4121f; --cover:#111216}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){ --bg:#121317; --paper:#1b1d22; --ink:#ecebe7; --muted:#a3a5ad;
-    --line:#2d3038; --soft:#23252b; --red:#ff5566; color-scheme:dark; }
+  :root:not([data-theme="light"]){--red:#ff5566}
 }
-:root[data-theme="dark"]{ --bg:#121317; --paper:#1b1d22; --ink:#ecebe7; --muted:#a3a5ad;
-  --line:#2d3038; --soft:#23252b; --red:#ff5566; color-scheme:dark; }
+:root[data-theme="dark"]{--red:#ff5566}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
-  line-height:1.65;word-break:keep-all;-webkit-text-size-adjust:100%}
-.wrap{max-width:900px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 64px}
-.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 0}
-.back{font-size:14px;color:var(--muted);text-decoration:none}
-.back:hover{color:var(--ink)}
-.theme{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
-  background:var(--paper);color:var(--muted);cursor:pointer;font-size:14px}
 h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
 .sub{margin:0 0 20px;color:var(--muted);font-size:15px}
-
 /* 일정 */
 .when{background:var(--cover);color:#fff;border-radius:14px;padding:18px 20px;margin:0 0 16px}
 .when h2{margin:0 0 12px;font-size:13px;font-weight:800;letter-spacing:.1em;color:#ffd400}
@@ -51,7 +40,6 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
 .when .meta{margin:12px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.18);
   display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13.5px;opacity:.9}
 .when .meta b{font-size:inherit;font-weight:800}
-
 /* 어떻게 뽑나 */
 .how{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 20px}
 .how h2{margin:0 0 10px;font-size:16px}
@@ -59,7 +47,6 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
 .how li{font-size:14.5px;line-height:1.7;color:var(--muted)}
 .how b{color:var(--ink);font-weight:700}
 .how .src{margin:12px 0 0;font-size:12.5px;color:var(--muted)}
-
 /* 후보 */
 .slate{margin:0 0 18px}
 .sl-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 10px}
@@ -74,7 +61,6 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
   background:var(--soft);color:var(--muted);font-weight:900;font-size:16px;font-variant-numeric:tabular-nums}
 .nm{font-size:17px;font-weight:800;letter-spacing:-.01em}
 .org{grid-column:2;font-size:13px;color:var(--muted)}
-
 .gotonly{margin:0 0 16px;padding:12px 15px;background:var(--soft);border-radius:12px;
   font-size:13.5px;line-height:1.65;color:var(--muted)}
 .gotonly b{color:var(--ink);font-weight:700}
@@ -103,16 +89,8 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
 .fold-all button{font:inherit;font-size:13px;font-weight:700;color:var(--muted);background:var(--paper);
   border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
 .fold-all button:hover{color:var(--ink);border-color:var(--ink)}
-.orig{margin:22px 0 0}
-.orig summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--muted);padding:10px 0}
-.orig summary:hover{color:var(--ink)}
 .shots{display:grid;gap:12px;margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
 .shots img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
-
-.note{margin:20px 0 0;padding:14px 16px;background:var(--paper);border:1px solid var(--line);
-  border-radius:10px;font-size:13px;color:var(--muted)}
-.note b{color:var(--ink)}
-.note a{color:inherit}
 </style>
 </head>
 <body>

@@ -11,34 +11,17 @@
 <script>
   try { const t = localStorage.getItem("meiro-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
+<link rel="stylesheet" href="base.css?v=1">
 <style>
-:root{
-  --red:#d4121f; --green:#1f9b4e; --accent:#c3000e;
-  --ink:#17181c; --muted:#5f626b; --bg:#f4f3ef; --paper:#fff; --line:#e0ded7; --soft:#ebe9e3;
-  --font:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  color-scheme:light;
-}
+.note{margin:16px 0 0;padding:14px 16px;background:var(--paper);border:1px solid var(--line);   border-radius:10px;font-size:13px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note a{color:inherit}
+.kicker{margin:30px 0 14px}
+:root{--red:#d4121f; --green:#1f9b4e; --accent:#c3000e}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#121317; --paper:#1b1d22; --ink:#ecebe7; --muted:#a3a5ad; --line:#2d3038; --soft:#23252b;
-    --red:#ff5566; --green:#4fcb80; --accent:#ff6677; color-scheme:dark;
-  }
+  :root:not([data-theme="light"]){--red:#ff5566; --green:#4fcb80; --accent:#ff6677}
 }
-:root[data-theme="dark"]{
-  --bg:#121317; --paper:#1b1d22; --ink:#ecebe7; --muted:#a3a5ad; --line:#2d3038; --soft:#23252b;
-  --red:#ff5566; --green:#4fcb80; --accent:#ff6677; color-scheme:dark;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
-  line-height:1.65;word-break:keep-all;-webkit-text-size-adjust:100%}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
-
-.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 0}
-.back{font-size:14px;color:var(--muted);text-decoration:none}
-.back:hover{color:var(--ink)}
-.theme{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
-  background:var(--paper);color:var(--muted);cursor:pointer;font-size:14px}
-
+:root[data-theme="dark"]{--red:#ff5566; --green:#4fcb80; --accent:#ff6677}
 /* 법원 결정 요약 — 선본 입장문과 섞이지 않게 먼저, 따로 */
 .court{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--accent);
   border-radius:12px;padding:clamp(18px,4vw,26px) clamp(18px,4vw,28px)}
@@ -63,10 +46,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
 .court .orig summary{font-size:13px}
 .src{display:inline-flex;gap:5px;align-items:baseline;font-size:13px;font-weight:700;color:var(--muted)}
 .src:hover{color:var(--ink)}
-
-.kicker{margin:30px 0 14px;font-size:13.5px;color:var(--muted)}
-.kicker b{color:var(--ink)}
-
 /* 선본 입장문 — 원본 자보의 짜임새 (붉은 → 초록 테두리) */
 .sheet{position:relative;background:var(--paper);border-radius:6px;
   padding:clamp(26px,5.5vw,46px) clamp(22px,5vw,44px)}
@@ -86,7 +65,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
 .sign time{display:block;font-size:14px;color:var(--muted)}
 .sign b{display:block;margin-top:5px;font-size:clamp(15px,3.2vw,19px);font-weight:800;letter-spacing:-.02em}
 .sign small{display:block;margin-top:3px;font-size:13.5px;color:var(--muted);font-weight:400}
-
 .both{margin:38px 0 10px;font-size:clamp(19px,3.6vw,24px);letter-spacing:-.02em}
 .kicker.side{margin:26px 0 10px;padding-left:11px;border-left:4px solid var(--sc);
   font-size:14.5px;color:var(--muted)}
@@ -104,20 +82,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
 /* 기호 2번 자보는 주황 테두리 */
 .sheet.s2::before{background:linear-gradient(135deg,#f58220,#ff9f1a)}
 .sheet.s2 h2{color:var(--ink);font-size:clamp(18px,3.9vw,26px)}
-.orig{margin:26px 0 0}
-.orig summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--muted);padding:10px 0}
-.orig summary:hover{color:var(--ink)}
-.orig img{width:100%;height:auto;margin-top:10px;border:1px solid var(--line);border-radius:6px}
-
-.more{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
-.more a{border:1px solid var(--line);border-radius:999px;padding:6px 13px;
-  font-size:13px;font-weight:700;color:var(--muted);text-decoration:none;background:var(--paper)}
-.more a:hover{border-color:var(--ink);color:var(--ink)}
-
-.note{margin:16px 0 0;padding:14px 16px;background:var(--paper);border:1px solid var(--line);
-  border-radius:10px;font-size:13px;color:var(--muted)}
-.note b{color:var(--ink)}
-.note a{color:inherit}
 </style>
 </head>
 <body>

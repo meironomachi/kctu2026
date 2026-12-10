@@ -11,30 +11,14 @@
 <script>
   try { const t = localStorage.getItem("meiro-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
+<link rel="stylesheet" href="base.css?v=1">
 <style>
-:root{
-  --bg:#f4f3ef; --paper:#ffffff; --ink:#17181c; --muted:#5f626b; --line:#e0ded7; --soft:#ebe9e3;
-  --font:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){ --bg:#121317; --paper:#1b1d22; --ink:#ecebe7; --muted:#a3a5ad; --line:#2d3038; --soft:#23252b; color-scheme:dark; }
-}
-:root[data-theme="dark"]{ --bg:#121317; --paper:#1b1d22; --ink:#ecebe7; --muted:#a3a5ad; --line:#2d3038; --soft:#23252b; color-scheme:dark; }
+.note{margin:26px 0 0;font-size:13px;color:var(--muted)}
+:root{--wrapw:900px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
-  line-height:1.65;word-break:keep-all;-webkit-text-size-adjust:100%}
-.wrap{max-width:900px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 64px}
-.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 0}
-.back{font-size:14px;color:var(--muted);text-decoration:none}
-.back:hover{color:var(--ink)}
-.theme{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--muted);cursor:pointer;font-size:14px}
 h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
 .sub{margin:0 0 20px;color:var(--muted);font-size:15px}
-.note{margin:26px 0 0;font-size:13px;color:var(--muted)}
 .muted{color:var(--muted)}
-
 /* ---------- 지역본부 결과 ---------- */
 .rg-lead{margin:0 0 14px;color:var(--muted)}
 .rg-lead b{color:var(--ink)}
@@ -69,7 +53,6 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
 .rg-svg g[data-rg]:hover .rg-lab,.rg-svg g[data-rg].on .rg-lab{fill:var(--ink)}
 .rg-svg g[data-rg="seoul"] .rg-dot,.rg-svg g[data-rg="incheon"] .rg-dot{fill:#d4000f}
 text.rg-lab.on{fill:var(--ink)}
-
 .rg-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .rg-chip{display:inline-flex;align-items:baseline;gap:5px;border:1px solid var(--line);
   background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 11px;
@@ -81,7 +64,6 @@ text.rg-lab.on{fill:var(--ink)}
 .rg-chip[data-state="runoff"] small{color:#d4000f;font-weight:800}
 .rg-chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .rg-chip.on small{color:var(--bg);opacity:.85}
-
 .rg-panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .rg-head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-start}
 .rg-head h3{margin:0;font-size:20px}
@@ -114,7 +96,8 @@ text.rg-lab.on{fill:var(--ink)}
 .rg-slate.win .rg-bar{background:var(--bg)}
 /* --sc 는 그 지역 포스터에서 뽑은 후보조 상징색. 없으면 예전 색으로 */
 .rg-bar span{display:block;height:100%;border-radius:999px;background:var(--sc,var(--muted));
-  box-shadow:inset 0 0 0 1px rgba(0,0,0,.22)}   /* 노랑처럼 밝은 색도 가장자리가 보이게 */
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.22)}
+/* 노랑처럼 밝은 색도 가장자리가 보이게 */
 .rg-slate.win .rg-bar span{background:var(--sc,var(--ink))}
 .rg-slate.to-runoff .rg-bar span{background:var(--sc,#d4000f)}
 .rg-no::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;

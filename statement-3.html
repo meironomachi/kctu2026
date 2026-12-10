@@ -8,38 +8,16 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
 <link rel="icon" href="favicon.ico?v=2" sizes="48x48">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="base.css?v=1">
 <style>
-:root{
-  --red:#e8192c; --navy:#1b2a5e; --ink:#17181c; --muted:#5f626b;
-  --bg:#f4f3ef; --paper:#fff; --line:#e0ded7;
-  --font:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  color-scheme:light;
-}
+.note{margin:22px 0 0;padding:14px 16px;background:var(--paper);border:1px solid var(--line);   border-radius:10px;font-size:13px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note a{color:inherit}
+:root{--red:#e8192c; --navy:#1b2a5e}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#121317; --paper:#1b1d22; --ink:#ecebe7; --muted:#a3a5ad; --line:#2d3038;
-    --red:#ff5566; --navy:#9db4ff; color-scheme:dark;
-  }
+  :root:not([data-theme="light"]){--red:#ff5566; --navy:#9db4ff}
 }
-:root[data-theme="dark"]{
-  --bg:#121317; --paper:#1b1d22; --ink:#ecebe7; --muted:#a3a5ad; --line:#2d3038;
-  --red:#ff5566; --navy:#9db4ff; color-scheme:dark;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
-  line-height:1.65;word-break:keep-all;-webkit-text-size-adjust:100%}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
-
-.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
-  padding:16px 0}
-.back{font-size:14px;color:var(--muted);text-decoration:none}
-.back:hover{color:var(--ink)}
-.theme{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
-  background:var(--paper);color:var(--muted);cursor:pointer;font-size:14px}
-
-.kicker{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
-.kicker b{color:var(--ink)}
-
+:root[data-theme="dark"]{--red:#ff5566; --navy:#9db4ff}
 /* 입장문 — 원본 자보의 짜임새를 따라감 (붉은 테두리 · 붉은 제목 · 남색 본문) */
 .sheet{background:var(--paper);border:6px solid var(--red);border-radius:4px;
   padding:clamp(24px,6vw,52px) clamp(20px,5vw,48px)}
@@ -53,17 +31,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
   line-height:1.35;letter-spacing:-.02em;font-weight:800}
 .sheet .close + .close{margin-top:clamp(22px,4.5vw,36px)}
 .sheet .br{display:block}
-
-.orig{margin:26px 0 0}
-.orig summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--muted);
-  padding:10px 0}
-.orig summary:hover{color:var(--ink)}
-.orig img{width:100%;height:auto;margin-top:10px;border:1px solid var(--line);border-radius:6px}
-
-.note{margin:22px 0 0;padding:14px 16px;background:var(--paper);border:1px solid var(--line);
-  border-radius:10px;font-size:13px;color:var(--muted)}
-.note b{color:var(--ink)}
-.note a{color:inherit}
 </style>
 </head>
 <body>
