@@ -132,7 +132,8 @@ details.tbl summary:hover{color:var(--ink)}
     <figure class="tipwrap" id="mainwrap"></figure>
     <div class="stats" id="stats"></div>
     <p class="pick"><button type="button" id="all" hidden>← 전체 투표율로</button>
-      <button type="button" id="zoom" aria-pressed="true">1차 기준선 함께 보기</button></p>
+      <button type="button" id="zoom" aria-pressed="true">1차 기준선 함께 보기</button>
+      <button type="button" id="day" aria-pressed="false">12월 10일만 보기</button></p>
   </section>
 
   <section class="card">
@@ -275,18 +276,23 @@ const line = (pts, { w, h, pad, lo, hi, t0, t1, base = null, area = false }) => 
 /* ── 전체 투표율 ── */
 let picked = null;        // null 이면 전체
 let withBase = true;      // 1차 기준선을 눈금 범위에 넣을지
+let onlyToday = false;    // 마지막 날(12월 10일) 만 보기
+/* 12월 10일 0시(한국 시간) */
+const DAY10 = Date.UTC(2026, 11, 10, -9, 0);
+const inDay = (at) => !onlyToday || at >= DAY10;
 const drawMain = () => {
   /* 좁은 화면에서는 viewBox 를 좁게 잡아야 글자가 같이 줄어들지 않는다 */
   const narrow = innerWidth < 620;
   const w = narrow ? 420 : 920, h = narrow ? 300 : 300;
   const pad = narrow ? { l: 34, r: 46, t: 12, b: 28 } : { l: 44, r: 54, t: 14, b: 30 };
-  const every = narrow ? 12 : 6;
+  const every = onlyToday ? (narrow ? 3 : 2) : narrow ? 12 : 6;
   const f = picked ? first[picked] : null;
   const base = picked ? (f ? (f.voted / f.elig) * 100 : null) : FIRST_TOTAL;
-  const pts = picked
+  const pts = (picked
     ? series.filter((s2) => s2.m.has(picked))
         .map((s2) => ({ at: s2.at, v: (s2.m.get(picked)[0] / s2.m.get(picked)[1]) * 100, bt: s2.bt, n: s2.m.get(picked)[0] }))
-    : totals.map((t) => ({ at: t.at, v: (t.v / t.e) * 100, bt: t.bt, n: t.v }));
+    : totals.map((t) => ({ at: t.at, v: (t.v / t.e) * 100, bt: t.bt, n: t.v }))
+  ).filter((p) => inDay(p.at));
   const pj = pace(picked);
   const vs = pts.map((p) => p.v)
     .concat(base == null || !withBase ? [] : [base])
@@ -349,7 +355,8 @@ const drawMain = () => {
   document.getElementById("mainCap").innerHTML = (picked
     ? `선거인 ${fmt(series.at(-1).m.get(picked)[1])}명 · 지금 ${fmt(series.at(-1).m.get(picked)[0])}명이 투표했어요.`
       + (base == null || !withBase ? "" : ` 가로 점선은 이 조직의 1차 투표율 ${base.toFixed(1)}%.`)
-    : "선거관리위원회가 값을 갈아치울 때마다 받아 적은 것." + (withBase ? " 가로 점선은 1차 투표 최종 64.58%." : "")) + tail;
+    : "선거관리위원회가 값을 갈아치울 때마다 받아 적은 것." + (withBase ? " 가로 점선은 1차 투표 최종 64.58%." : ""))
+    + (onlyToday ? " <b>마지막 날 12월 10일</b>만 떼어 본 것이에요." : "") + tail;
   /* 고른 조직(또는 총연맹)의 속살 */
   const F1 = picked ? first[picked]
     : Object.values(first).reduce((a, x) => ({ elig: a.elig + x.elig, voted: a.voted + x.voted }),
@@ -378,6 +385,18 @@ const pickOrg = (n) => {
   document.getElementById("mainTitle").scrollIntoView({ behavior: "smooth", block: "start" });
 };
 document.getElementById("all").addEventListener("click", () => { picked = null; drawMain(); });
+document.getElementById("day").addEventListener("click", (ev) => {
+  onlyToday = !onlyToday;
+  ev.currentTarget.setAttribute("aria-pressed", String(onlyToday));
+  ev.currentTarget.textContent = onlyToday ? "← 전체 기간으로" : "12월 10일만 보기";
+  /* 1차 투표율(64.58%)을 눈금에 두면 하루치 움직임이 납작해진다. 함께 접어 둔다. */
+  withBase = !onlyToday;
+  const z = document.getElementById("zoom");
+  z.setAttribute("aria-pressed", String(withBase));
+  z.textContent = withBase ? "1차 기준선 함께 보기" : "추이만 크게 보기";
+  drawMult();
+  drawMain();
+});
 document.getElementById("zoom").addEventListener("click", (ev) => {
   withBase = !withBase;
   ev.currentTarget.setAttribute("aria-pressed", String(withBase));
@@ -394,12 +413,13 @@ const miniOf = (pts, fr) => {
   const w = 168, h = 52, pad = { l: 2, r: 2, t: 6, b: 4 };
   const vs = pts.map((p) => p.v).concat(fr == null ? [] : [fr]);
   const lo = Math.min(...vs) - 1.5, hi = Math.max(...vs) + 1.5;
-  const t0 = series[0].at, t1 = Math.max(END, series.at(-1).at);
+  const t0 = onlyToday ? DAY10 : series[0].at, t1 = Math.max(END, series.at(-1).at);
   return { w, h, svg: line(pts, { w, h, pad, lo, hi, t0, t1, base: fr, area: true }).svg };
 };
 
+const drawMult = () => {
 document.getElementById("mult").innerHTML = (() => {
-  const pts = totals.map((t) => ({ at: t.at, v: (t.v / t.e) * 100 }));
+  const pts = totals.map((t) => ({ at: t.at, v: (t.v / t.e) * 100 })).filter((p) => inDay(p.at));
   const { w, h, svg } = miniOf(pts, FIRST_TOTAL);
   return `<button type="button" class="m all" data-n="" aria-pressed="true"
       title="총연맹 전체 추이를 위 큰 그림으로 보기">
@@ -408,7 +428,7 @@ document.getElementById("mult").innerHTML = (() => {
     <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="총연맹 전체 투표율 ${pc((last.v / last.e) * 100, 2)}">${svg}</svg>
   </button>`;
 })() + names.map((n) => {
-  const pts = series.filter((s) => s.m.has(n)).map((s) => ({ at: s.at, v: (s.m.get(n)[0] / s.m.get(n)[1]) * 100 }));
+  const pts = series.filter((s) => s.m.has(n)).map((s) => ({ at: s.at, v: (s.m.get(n)[0] / s.m.get(n)[1]) * 100 })).filter((p) => inDay(p.at));
   const f = first[n];
   const fr = f ? (f.voted / f.elig) * 100 : null;
   const { w, h, svg } = miniOf(pts, fr);
@@ -424,6 +444,8 @@ document.getElementById("mult").innerHTML = (() => {
 
 for (const b of document.querySelectorAll(".m"))
   b.addEventListener("click", () => pickOrg(b.dataset.n || null));
+};
+drawMult();
 drawMain();   // 단추가 생긴 뒤 눌린 상태를 한 번 맞춘다
 
 /* ── 표 ── */
