@@ -52,6 +52,8 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 .grid{stroke:var(--line);stroke-width:1}
 .baseline{stroke:var(--base);stroke-width:1.5;stroke-dasharray:4 4}
 .lineseg{fill:none;stroke:var(--series);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.proj{fill:none;stroke:var(--series);stroke-width:2;stroke-dasharray:5 5;opacity:.55;stroke-linecap:round}
+.projlab{font-size:11.5px;font-weight:700;fill:var(--muted);font-variant-numeric:tabular-nums}
 .area{fill:var(--series-soft)}
 .dot{fill:var(--series);stroke:var(--paper);stroke-width:2}
 .endlab{font-size:12.5px;font-weight:800;fill:var(--ink);font-variant-numeric:tabular-nums}
@@ -125,7 +127,7 @@ details.tbl summary:hover{color:var(--ink)}
 
   <section class="card">
     <h2>표로 보기</h2>
-    <p class="cap">시간당 증가 속도는 <b id="win">최근</b> 두 집계 사이로 잰 값.</p>
+    <p class="cap">시간당 속도는 <b>최근 두 시간</b>으로 잰 값. 18시 예상은 그 속도가 이어질 때와, 막판에 <b>1.6배</b>로 몰릴 때 — 어제·오늘 낮 흐름에서 가늠한 폭이에요.</p>
     <details class="tbl" open><summary>산별연맹 표 펼치기 / 접기</summary>
       <div class="scroll" id="tbl"></div>
     </details>
@@ -150,11 +152,17 @@ const fmt = (n) => n.toLocaleString("ko-KR");
 const pc = (n, d = 2) => n.toFixed(d) + "%";
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-/* 「12월 9일 15시 44분」 → Date. 해를 넘기는 경우는 이 선거엔 없다. */
+/* 「12월 9일 15시 44분」 → Date. 선관위가 적는 시각은 한국 시간이므로
+   그렇게 못 박는다. 그래야 다른 시간대에서 열어도 마감까지 남은 시간이
+   어긋나지 않는다. 해를 넘기는 경우는 이 선거엔 없다. */
 const parseBase = (s) => {
   const m = /(\d+)월\s*(\d+)일\s*(\d+)시\s*(\d+)분/.exec(s ?? "");
-  return m ? new Date(2026, +m[1] - 1, +m[2], +m[3], +m[4]) : null;
+  return m ? new Date(Date.UTC(2026, +m[1] - 1, +m[2], +m[3] - 9, +m[4])) : null;
 };
+/* 눈금에 적을 한국 시간 */
+const KST = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", day: "numeric", hour: "numeric", hour12: false });
+const kstHour = (t) => Number(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", hour: "numeric", hour12: false }).format(t));
+const kstLabel = (t) => KST.format(t).replace(/\s+/g, " ").trim();
 
 const csv = (text) => {
   const [head, ...rest] = text.trim().split(/\r?\n/);
@@ -195,6 +203,9 @@ const sum = (m, i) => [...m.values()].reduce((a, v) => a + v[i], 0);
 const whole = Math.max(...series.map((s) => s.m.size));
 const totals = series.filter((s) => s.m.size >= whole - 1)
   .map((s) => ({ at: s.at, bt: s.bt, v: sum(s.m, 0), e: sum(s.m, 1) }));
+const WINDOW = 2 * 36e5;   // 최근 두 시간으로 속도를 잰다
+const SURGE = 1.6;         // 마감 전 몰릴 몫. 어제·오늘 낮 흐름에서 가늠한 값
+
 const last = totals.at(-1);
 /* 갱신이 몇 분 만에 잇따르면 시간당 속도가 널뛴다. 45분 이상 벌어진 집계를 짝으로 삼는다. */
 const prev = [...totals].reverse().find((t) => last.at - t.at >= 45 * 6e4) ?? totals.at(-2);
@@ -203,10 +214,27 @@ const names = [...series.at(-1).m.keys()].sort(
   (a, b) => series.at(-1).m.get(b)[0] / series.at(-1).m.get(b)[1] - series.at(-1).m.get(a)[0] / series.at(-1).m.get(a)[1],
 );
 
+/* 조직(또는 전체)의 최근 속도와 18시 예상. 점이 모자라면 null. */
+const pace = (name) => {
+  const pts = name
+    ? series.filter((s2) => s2.m.has(name)).map((s2) => ({ at: s2.at, v: (s2.m.get(name)[0] / s2.m.get(name)[1]) * 100 }))
+    : totals.map((t) => ({ at: t.at, v: (t.v / t.e) * 100 }));
+  if (pts.length < 2) return null;
+  const end = pts.at(-1);
+  const from = pts.find((p) => end.at - p.at <= WINDOW) ?? pts.at(-2);
+  const h = (end.at - from.at) / 36e5;
+  if (h <= 0) return null;
+  const rate = (end.v - from.v) / h;
+  const left = Math.max(0, (END - end.at) / 36e5);
+  return { now: end.v, rate, left,
+           flat: Math.min(100, end.v + rate * left),
+           surge: Math.min(100, end.v + rate * left * SURGE) };
+};
+
 /* ── 머리 숫자 ── */
 const hrsLeft = Math.max(0, (END - new Date()) / 36e5);
 const rate = ((last.v / last.e - prev.v / prev.e) * 100) / ((last.at - prev.at) / 36e5);
-const proj = Math.min(100, (last.v / last.e) * 100 + rate * hrsLeft);
+const P = pace(null);
 document.getElementById("hero").innerHTML = `
   <div><div class="lab">현재 투표율</div><div class="val">${pc((last.v / last.e) * 100)}</div>
     <div class="note">${esc(last.bt)} 기준</div></div>
@@ -215,7 +243,7 @@ document.getElementById("hero").innerHTML = `
   <div><div class="lab">1차 대비</div><div class="val">${((last.v / last.e) * 100 - FIRST_TOTAL).toFixed(2)}%p</div>
     <div class="note">1차 최종 ${FIRST_TOTAL}%</div></div>
   <div><div class="lab">마감까지</div><div class="val">${hrsLeft >= 1 ? hrsLeft.toFixed(1) + "시간" : hrsLeft > 0 ? Math.round(hrsLeft * 60) + "분" : "마감"}</div>
-    <div class="note">${hrsLeft > 0 ? `이 속도면 ${pc(proj, 1)}` : "12월 10일 18시"}</div></div>`;
+    <div class="note">${hrsLeft > 0 && P ? `18시에 ${pc(P.flat, 1)} ~ ${pc(P.surge, 1)}` : "12월 10일 18시"}</div></div>`;
 
 /* ── 꺾은선 하나를 그리는 틀 ── */
 const line = (pts, { w, h, pad, lo, hi, t0, t1, base = null, area = false }) => {
@@ -243,7 +271,10 @@ const drawMain = () => {
     ? series.filter((s2) => s2.m.has(picked))
         .map((s2) => ({ at: s2.at, v: (s2.m.get(picked)[0] / s2.m.get(picked)[1]) * 100, bt: s2.bt, n: s2.m.get(picked)[0] }))
     : totals.map((t) => ({ at: t.at, v: (t.v / t.e) * 100, bt: t.bt, n: t.v }));
-  const vs = pts.map((p) => p.v).concat(base == null || !withBase ? [] : [base]);
+  const pj = pace(picked);
+  const vs = pts.map((p) => p.v)
+    .concat(base == null || !withBase ? [] : [base])
+    .concat(pj ? [pj.flat, pj.surge] : []);
   const span = Math.max(...vs) - Math.min(...vs);
   const padv = Math.max(1, span * 0.12);
   const step = span > 25 ? 5 : span > 10 ? 2 : 1;
@@ -254,17 +285,21 @@ const drawMain = () => {
   const ticks = [];
   for (let v = lo; v <= hi + 1e-9; v += step) ticks.push(+v.toFixed(2));
   const hours = [];
-  for (const t = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate(), t0.getHours()); t <= t1; t.setHours(t.getHours() + 1))
-    if (t.getHours() % every === 0 && t >= t0) hours.push(new Date(t));
+  for (const t = new Date(Math.ceil(t0 / 36e5) * 36e5); t <= t1; t.setTime(+t + 36e5))
+    if (kstHour(t) % every === 0) hours.push(new Date(t));
   const e = pts.at(-1);
   document.getElementById("mainwrap").innerHTML = `
     <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(picked ?? "결선 전체")} 투표율이 시간에 따라 오르는 꺾은선. ${esc(pts[0].bt)} ${pc(pts[0].v)} 에서 ${esc(e.bt)} ${pc(e.v)} 까지.">
       ${ticks.map((v) => `<line class="grid" x1="${pad.l}" x2="${w - pad.r}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/>
          <text class="ax" x="${pad.l - 7}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${step < 1 ? v.toFixed(1) : v}%</text>`).join("")}
-      ${hours.map((t) => `<text class="ax" x="${x(t).toFixed(1)}" y="${h - 9}" text-anchor="middle">${t.getDate()}일 ${t.getHours()}시</text>`).join("")}
+      ${hours.map((t) => `<text class="ax" x="${x(t).toFixed(1)}" y="${h - 9}" text-anchor="middle">${kstLabel(t)}</text>`).join("")}
       ${base == null ? "" : `<text class="ax" x="${w - pad.r + 4}" y="${(y(base) + 4).toFixed(1)}">1차 ${base.toFixed(picked ? 1 : 2)}%</text>`}
       ${svg}
       <g id="xhair" style="display:none"><line class="cross" y1="${pad.t}" y2="${h - pad.b}"/><circle class="dot" r="5"/></g>
+      ${pj && pj.left > 0.05 ? `
+        <path class="proj" d="M${x(e.at).toFixed(1)} ${y(e.v).toFixed(1)}L${x(END).toFixed(1)} ${y(pj.surge).toFixed(1)}"/>
+        <path class="proj" d="M${x(e.at).toFixed(1)} ${y(e.v).toFixed(1)}L${x(END).toFixed(1)} ${y(pj.flat).toFixed(1)}"/>
+        <text class="projlab" x="${(x(END) - 2).toFixed(1)}" y="${(y(pj.surge) - 7).toFixed(1)}" text-anchor="end">18시 ${pc(pj.flat, 1)}~${pc(pj.surge, 1)}</text>` : ""}
       <circle class="dot" cx="${x(e.at).toFixed(1)}" cy="${y(e.v).toFixed(1)}" r="4.5"/>
       <text class="endlab" x="${(x(e.at) + 9).toFixed(1)}" y="${(y(e.v) + 4).toFixed(1)}">${pc(e.v)}</text>
     </svg>
@@ -292,10 +327,13 @@ const drawMain = () => {
   wrap.addEventListener("pointerleave", () => { tip.style.opacity = 0; xh.style.display = "none"; });
 
   document.getElementById("mainTitle").textContent = picked ?? "전체 투표율";
-  document.getElementById("mainCap").innerHTML = picked
+  const tail = pj && pj.left > 0.05
+    ? ` 점선은 18시 예상 — 지금 속도(시간당 ${pj.rate.toFixed(2)}%p)면 ${pc(pj.flat, 1)}, 막판에 ${SURGE}배로 몰리면 ${pc(pj.surge, 1)}.`
+    : "";
+  document.getElementById("mainCap").innerHTML = (picked
     ? `선거인 ${fmt(series.at(-1).m.get(picked)[1])}명 · 지금 ${fmt(series.at(-1).m.get(picked)[0])}명이 투표했어요.`
       + (base == null || !withBase ? "" : ` 점선은 이 조직의 1차 투표율 ${base.toFixed(1)}%.`)
-    : "선거관리위원회가 1시간 간격으로 갱신하는 값을 받아 적은 것." + (withBase ? " 점선은 1차 투표 최종 64.58%." : "");
+    : "선거관리위원회가 값을 갈아치울 때마다 받아 적은 것." + (withBase ? " 1차 투표 최종은 64.58%." : "")) + tail;
   document.getElementById("all").hidden = !picked;
   for (const b of document.querySelectorAll(".m"))
     b.setAttribute("aria-pressed", String(b.dataset.n === picked));
@@ -329,10 +367,11 @@ document.getElementById("mult").innerHTML = names.map((n) => {
   const t0 = series[0].at, t1 = Math.max(END, series.at(-1).at);
   const { svg } = line(pts, { w, h, pad, lo, hi, t0, t1, base: fr, area: true });
   const [v, e] = series.at(-1).m.get(n);
+  const pj2 = pace(n);
   return `<button type="button" class="m" data-n="${esc(n)}" aria-pressed="false"
       title="${esc(n)} 추이를 위 큰 그림으로 보기">
     <span class="nm">${esc(n)}<span>${pc((v / e) * 100, 1)}</span></span>
-    <span class="d">${fmt(v)}명${fr == null ? "" : ` · 1차 ${fr.toFixed(1)}%`}</span>
+    <span class="d">${fmt(v)}명${pj2 ? ` · 18시 ${pc(pj2.flat, 1)}~${pc(pj2.surge, 1)}` : fr == null ? "" : ` · 1차 ${fr.toFixed(1)}%`}</span>
     <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(n)} 투표율 ${pc((v / e) * 100, 1)}${fr == null ? "" : `, 1차 ${fr.toFixed(1)}%`}">${svg}</svg>
   </button>`;
 }).join("");
@@ -343,24 +382,23 @@ drawMain();   // 단추가 생긴 뒤 눌린 상태를 한 번 맞춘다
 
 /* ── 표 ── */
 document.getElementById("tbl").innerHTML = `<table>
-  <thead><tr><th>산별연맹</th><th>선거인</th><th>투표</th><th>현재</th><th>1차</th><th>차이</th><th>%p/h</th></tr></thead>
+  <thead><tr><th>산별연맹</th><th>선거인</th><th>투표</th><th>현재</th><th>1차</th><th>차이</th><th>%p/h</th><th>18시 예상</th></tr></thead>
   <tbody>${names.map((n) => {
     const [v, e] = series.at(-1).m.get(n);
     const f = first[n], fr = f ? (f.voted / f.elig) * 100 : null, now = (v / e) * 100;
-    const p = series[prevIdx]?.m.get(n);
-    const r = p ? ((now - (p[0] / p[1]) * 100) / ((last.at - prev.at) / 36e5)) : null;
+    const q = pace(n);
     return `<tr><td>${esc(n)}</td><td>${fmt(e)}</td><td>${fmt(v)}</td><td><b>${pc(now, 1)}</b></td>
       <td>${fr == null ? "—" : pc(fr, 1)}</td>
       <td class="${fr != null && now < fr ? "neg" : ""}">${fr == null ? "—" : (now - fr).toFixed(1) + "%p"}</td>
-      <td>${r == null ? "—" : r.toFixed(2)}</td></tr>`;
+      <td>${q == null ? "—" : q.rate.toFixed(2)}</td>
+      <td>${q == null ? "—" : `<b>${pc(q.flat, 1)}</b> ~ ${pc(q.surge, 1)}`}</td></tr>`;
   }).join("")}
   <tr><td><b>합계</b></td><td><b>${fmt(last.e)}</b></td><td><b>${fmt(last.v)}</b></td>
     <td><b>${pc((last.v / last.e) * 100, 1)}</b></td><td><b>${FIRST_TOTAL}%</b></td>
     <td class="neg"><b>${((last.v / last.e) * 100 - FIRST_TOTAL).toFixed(1)}%p</b></td>
-    <td><b>${rate.toFixed(2)}</b></td></tr>
+    <td><b>${P ? P.rate.toFixed(2) : "—"}</b></td>
+    <td><b>${P ? pc(P.flat, 1) + " ~ " + pc(P.surge, 1) : "—"}</b></td></tr>
   </tbody></table>`;
-document.getElementById("win").textContent =
-  `${((last.at - prev.at) / 36e5).toFixed(1)}시간 사이,`;
 </script>
 </body>
 </html>
