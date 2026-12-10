@@ -5,7 +5,7 @@
 그래서 받는 족족 적어 두지 않으면 추이가 영영 사라진다. baseTime 이 같으면
 같은 집계이므로 건너뛰고, 바뀐 것만 붙인다.
 """
-import csv, json, os, sys, time, urllib.request
+import csv, json, os, subprocess, sys, time, urllib.request
 
 URL = "https://list.kctu.org/api/home/polls-ratio-result"
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "turnout-log.csv")
@@ -60,14 +60,51 @@ def once(at=None):
     return bt, d.get("totalRatio"), len(rows)
 
 
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def publish(base_time):
+    """새 집계만 저장소에 올린다. 올려야 쪽에 추이가 쌓인다."""
+    def git(*a):
+        return subprocess.run(["git", "-C", REPO, *a], capture_output=True, text=True)
+    who = git("log", "-1", "--format=%an <%ae>").stdout.strip()
+    if git("diff", "--quiet", "--", "data/turnout-log.csv").returncode == 0:
+        return "바뀐 것 없음"
+    git("add", "--", "data/turnout-log.csv")
+    r = git("commit", f"--author={who}", "-m", f"투표율 {base_time}")
+    if r.returncode:
+        return f"커밋 실패: {r.stderr.strip()[:80]}"
+    git("pull", "--rebase", "--quiet")              # 내가 따로 커밋했을 수 있다
+    r = git("push", "--quiet")
+    return "올림" if r.returncode == 0 else f"푸시 실패: {r.stderr.strip()[:80]}"
+
+
+def next_hour(offset=0):
+    """다음 정각(+offset 초)까지 기다릴 시간."""
+    now = time.time()
+    return (3600 - (now + offset) % 3600) + offset
+
+
 if __name__ == "__main__":
-    every = int(sys.argv[1]) if len(sys.argv) > 1 else 300
+    # 첫 번째 값이 '0' 이면 정각마다, 그 밖에는 그 초마다.
+    every = int(sys.argv[1]) if len(sys.argv) > 1 else 0
     until = float(sys.argv[2]) if len(sys.argv) > 2 else time.time() + 3600
-    while time.time() < until:
-        try:
-            got = once()
-            if got:
-                print(f"{got[0]}  {got[1]}  ({got[2]}줄)", flush=True)
-        except Exception as e:                      # 한 번 실패해도 멈추지 않는다
-            print(f"건너뜀: {e}", flush=True)
-        time.sleep(every)
+    while True:
+        wait = next_hour() if every == 0 else every
+        if time.time() + wait > until:
+            break
+        time.sleep(wait)
+        got = None
+        # 정각에 아직 안 올라왔을 수 있으니 1분 간격으로 세 번까지 더 본다
+        for i in range(3 if every == 0 else 1):
+            try:
+                got = once()
+            except Exception as e:                  # 한 번 실패해도 멈추지 않는다
+                print(f"{time.strftime('%H:%M')} 건너뜀: {e}", flush=True)
+            if got or i == 2:
+                break
+            time.sleep(60)
+        if got:
+            print(f"{time.strftime('%H:%M')}  {got[0]}  {got[1]}  ({got[2]}줄)  {publish(got[0])}", flush=True)
+        else:
+            print(f"{time.strftime('%H:%M')}  새 집계 없음", flush=True)

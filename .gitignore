@@ -1,1 +1,3 @@
+*.pyc
 /poster-colors-sheet.png
+__pycache__/
