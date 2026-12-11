@@ -41,6 +41,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
 .orig summary:hover{color:var(--ink)}
 .orig > img{width:100%;height:auto;margin-top:10px;border:1px solid var(--line);border-radius:6px}
 
+/* 이 칸(또는 이 쪽)의 자료가 어느 시점 것인지 */
+.asof{display:inline-block;margin:7px 0 0;padding:2px 9px;border-radius:999px;
+  background:var(--soft);color:var(--muted);font-size:11.5px;font-weight:700;white-space:nowrap}
+.asof::before{content:"기준 ";opacity:.65}
+.asof.live{background:color-mix(in srgb,#1f9b4e 15%,var(--soft));color:#15733a}
+.asof.live::before{content:""}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .asof.live{color:#63d992}}
+:root[data-theme="dark"] .asof.live{color:#63d992}
+
 /* 다른 쪽으로 가는 알약 단추 */
 .more{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .more a{border:1px solid var(--line);border-radius:999px;padding:6px 13px;

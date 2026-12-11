@@ -127,7 +127,7 @@ img{display:block;max-width:100%}
 /* 11월 27일 일부 투표소 무효 결정 안내 */
 .revote{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .revote .wrap{padding-top:16px;padding-bottom:16px}
-.revote b:first-child{display:block;font-size:14px;font-weight:800;letter-spacing:-.01em}
+.revote .wrap > b{display:block;font-size:14px;font-weight:800;letter-spacing:-.01em}
 .revote p{margin:5px 0 0;font-size:13.5px;line-height:1.65;color:var(--muted);max-width:76ch}
 .revote p b{color:var(--ink);font-weight:700}
 
@@ -407,7 +407,8 @@ main.compare{padding-top:56px;padding-bottom:24px}
 .sec-toggle .chev svg{width:13px;height:13px}
 .sec-toggle[aria-expanded="true"] .chev{transform:rotate(180deg);color:var(--ink);border-color:var(--ink)}
 .sec-toggle:hover .chev{color:var(--ink);border-color:var(--ink)}
-.sec-toggle .peek{flex:none;font-size:12.5px;font-weight:700;color:var(--muted)}
+.sec-toggle .asof{flex:none;margin:0}
+@media (max-width:520px){.sec-toggle .asof{display:none}}   /* 아주 좁으면 제목만 */
 @media (prefers-reduced-motion:reduce){.sec-toggle .chev{transition:none}}
 main.compare > section{margin-top:0}
 main.compare > section + section{margin-top:0}
@@ -416,6 +417,12 @@ main.compare > section + section{margin-top:0}
 .sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
 .sec-head h2{margin:0;font-size:26px;font-weight:900;letter-spacing:-.01em}
 .sec-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
+/* 갱신 상태 알림 — .revote 와 같은 모양, 윗줄만 초록 */
+.status{background:var(--soft);border-top:3px solid #1f9b4e;border-bottom:1px solid var(--line)}
+.status .wrap{padding-top:16px;padding-bottom:16px}
+.status .wrap > b{display:block;font-size:14px;font-weight:800;letter-spacing:-.01em}
+.status p{margin:5px 0 0;font-size:13.5px;line-height:1.65;color:var(--muted);max-width:76ch}
+.status p b{color:var(--ink);font-weight:700}
 
 /* ---------- 투표율 ---------- */
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -594,6 +601,16 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
 </header>
 
 <section class="results" id="results" data-meiro-sb-wait aria-label="개표 결과"><div class="wrap"><p class="res-kicker">개표 결과</p><p class="res-note">불러오는 중…</p></div></section>
+<aside class="status" aria-label="특보 갱신 안내">
+  <div class="wrap">
+    <b>임원 직선은 끝났어요 · 부위원장 선거만 남았어요</b>
+    <p>위원장·수석부위원장·사무총장 선거는 <b>12월 10일 18시</b> 결선 투표로 끝나
+      <a href="winner.html">기호 2번 후보조가 당선</a>됐어요. 아래 후보조 자료와 쟁점 해설, 공보물, 토론회,
+      인터뷰는 <b>선거 기간에 모은 그대로 두고 더 갱신하지 않아요</b> — 칸마다 어느 시점 자료인지 적어 두었어요.
+      아직 남은 건 <b>12기 부위원장 선거</b> 하나로, <b>12월 23·24일</b> 대의원 투표예요.
+      <a href="vice.html">그 칸</a>은 계속 챙겨요.</p>
+  </div>
+</aside>
 <aside class="revote" aria-label="일부 투표소 무효 결정 안내">
   <div class="wrap">
     <b>11월 27일 일부 투표소 무효 결정</b>
@@ -609,7 +626,7 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
 <main class="wrap compare">
   <section class="turnout" aria-labelledby="turnout-title" id="turnout">
     <div class="sec-head">
-      <div><h2 id="turnout-title">투표율</h2><p>결선투표는 12월 10일 18시에 끝났어요. 아래는 선관위가 공개하는 산별연맹·지역본부별 <b>마지막 실시간 집계</b>로, 공고된 최종 투표율 <b>52.00%</b>보다 2.87%p 낮아요 — 실시간 집계에 끝내 잡히지 않은 표가 27,940명분 있었어요. <a class="video-link" href="turnout.html">시간별 추이 보기 →</a> <a class="video-link" href="https://list.kctu.org/ratio" target="_blank" rel="noopener">선관위 투표율 현황 →</a></p></div>
+      <div><h2 id="turnout-title">투표율</h2><span class="asof">12월 10일 18시 마감</span><p>결선투표는 12월 10일 18시에 끝났어요. 아래는 선관위가 공개하는 산별연맹·지역본부별 <b>마지막 실시간 집계</b>로, 공고된 최종 투표율 <b>52.00%</b>보다 2.87%p 낮아요 — 실시간 집계에 끝내 잡히지 않은 표가 27,940명분 있었어요. <a class="video-link" href="turnout.html">시간별 추이 보기 →</a> <a class="video-link" href="https://list.kctu.org/ratio" target="_blank" rel="noopener">선관위 투표율 현황 →</a></p></div>
       <div class="tools" role="tablist" aria-label="투표율 구분" id="t-tabs"></div>
     </div>
     <p class="t-hero"><span class="lab">민주노총 전체</span><b id="t-total">—</b><span class="base" id="t-base"></span></p>
@@ -624,7 +641,7 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
 
   <section aria-labelledby="regions-title" id="regions">
     <div class="sec-head"><div>
-      <h2 id="regions-title">지역본부 선거 결과</h2>
+      <h2 id="regions-title">지역본부 선거 결과</h2><span class="asof">12월 9일까지</span>
       <p>16개 지역본부의 본부장·수석부본부장·사무처장 선거예요. 중앙 임원선거와는 따로 치러졌어요.</p>
     </div></div>
     <a class="go-card" href="regions.html">
@@ -641,7 +658,7 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
 
   <section aria-labelledby="vice-title" id="vice">
     <div class="sec-head"><div>
-      <h2 id="vice-title">부위원장 선거</h2>
+      <h2 id="vice-title">부위원장 선거</h2><span class="asof live">12월 23·24일 투표 · 갱신 중</span>
       <p>부위원장은 직선이 아니라 대의원대회에서 뽑아요. 12월 23일에 8명을 뽑는데 후보는 11명이에요.</p>
     </div></div>
     <a class="go-card" href="vice.html">
@@ -656,7 +673,7 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
 
   <section aria-labelledby="campaign-title" id="campaign">
     <div class="sec-head"><div>
-      <h2 id="campaign-title">선거 중 주요 이슈</h2>
+      <h2 id="campaign-title">선거 중 주요 이슈</h2><span class="asof">12월 10일까지</span>
       <p>선거 기간에 불거진 일들을 간추렸어요. 사실관계를 다투는 사안이 섞여 있어서, 어느 쪽 주장인지 드러나게 적었어요.</p>
     </div></div>
 
@@ -763,7 +780,7 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
 
   <section aria-labelledby="issue-title" id="issues">
     <div class="sec-head">
-      <div><h2 id="issue-title">쟁점 해설</h2><p>이번 선거에서 많이 이야기되는 민주노총 현안의 배경과 경과를 정리했어요. 11월 10일 기준이에요.</p></div>
+      <div><h2 id="issue-title">쟁점 해설</h2><span class="asof">11월 10일</span><p>이번 선거에서 많이 이야기되는 민주노총 현안의 배경과 경과를 정리했어요.</p></div>
       <div class="tools" role="tablist" aria-label="쟁점" id="issue-tabs"></div>
     </div>
     <div class="issue" id="issue" role="tabpanel" aria-labelledby="issue-title"></div>
@@ -772,7 +789,7 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
 
   <section aria-labelledby="pub-title">
     <div class="sec-head">
-      <div><h2 id="pub-title">선본 정책 자료 모아 보기</h2><p>각 후보조가 선관위 <a href="https://election.kctu.org/candidate/" target="_blank" rel="noopener">정책과 공약</a>에 올린 공보물·정책자료집·카드뉴스·웹자보·성명을 주제별로 나란히 봐요. 11월 10일까지 올라온 자료 기준이에요.</p></div>
+      <div><h2 id="pub-title">선본 정책 자료 모아 보기</h2><span class="asof">11월 10일까지 올라온 자료</span><p>각 후보조가 선관위 <a href="https://election.kctu.org/candidate/" target="_blank" rel="noopener">정책과 공약</a>에 올린 공보물·정책자료집·카드뉴스·웹자보·성명을 주제별로 나란히 봐요.</p></div>
       <div class="tools" role="tablist" aria-label="공보물 주제" id="pub-tabs"></div>
     </div>
     <div class="debate" id="pub" role="tabpanel" aria-labelledby="pub-title"></div>
@@ -781,7 +798,7 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
 
   <section aria-labelledby="debate-title">
     <div class="sec-head">
-      <div><h2 id="debate-title">정책 토론회 발언</h2><p>후보 소견 발표와 기자단 공통 질의응답을 주제별로 나란히 봐요. <a class="video-link" href="https://www.youtube.com/live/LfiKQqpTt-M" target="_blank" rel="noopener">▶ 토론회 영상 보기</a></p></div>
+      <div><h2 id="debate-title">정책 토론회 발언</h2><span class="asof">11월 토론회</span><p>후보 소견 발표와 기자단 공통 질의응답을 주제별로 나란히 봐요. <a class="video-link" href="https://www.youtube.com/live/LfiKQqpTt-M" target="_blank" rel="noopener">▶ 토론회 영상 보기</a></p></div>
       <div class="tools" role="tablist" aria-label="주제">
         <button class="tool" type="button" role="tab" data-topic="diag" aria-selected="true" aria-pressed="true">현장 진단</button>
         <button class="tool" type="button" role="tab" data-topic="pledges" aria-selected="false" aria-pressed="false">주요 공약</button>
@@ -794,7 +811,7 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
 
   <section aria-labelledby="rally-title">
     <div class="sec-head">
-      <div><h2 id="rally-title">합동토론회 · 지역 합동유세</h2><p>11월에 열린 후보 합동토론회와 지역본부 합동유세 생중계를 자리별로 정리했어요. <a class="video-link" id="rally-video" href="#" target="_blank" rel="noopener">▶ 영상 보기</a></p></div>
+      <div><h2 id="rally-title">합동토론회 · 지역 합동유세</h2><span class="asof">11월 토론회·유세</span><p>11월에 열린 후보 합동토론회와 지역본부 합동유세 생중계를 자리별로 정리했어요. <a class="video-link" id="rally-video" href="#" target="_blank" rel="noopener">▶ 영상 보기</a></p></div>
       <div class="tools" role="tablist" aria-label="행사" id="rally-tabs"></div>
     </div>
     <p class="rally-lead" id="rally-lead"></p>
@@ -804,7 +821,7 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
 
   <section aria-labelledby="interview-title">
     <div class="sec-head">
-      <div><h2 id="interview-title">위원장 후보 연쇄인터뷰</h2><p>&lt;매일노동뉴스&gt;가 네 후보에게 같은 질문을 던진 인터뷰를 쟁점별로 나란히 봐요. 기호 순으로 나흘간 실렸고, 네 후보 인터뷰가 모두 올라왔어요.</p></div>
+      <div><h2 id="interview-title">위원장 후보 연쇄인터뷰</h2><span class="asof">11월 9~12일 기사</span><p>&lt;매일노동뉴스&gt;가 네 후보에게 같은 질문을 던진 인터뷰를 쟁점별로 나란히 봐요. 기호 순으로 나흘간 실렸고, 네 후보 인터뷰가 모두 올라왔어요.</p></div>
       <div class="tools" role="tablist" aria-label="쟁점" id="iv-tabs"></div>
     </div>
     <div class="debate" id="interview" role="tabpanel" aria-labelledby="interview-title"></div>
@@ -1673,15 +1690,18 @@ function setupFold() {
     body.id = `body-${key}`;
     while (head.nextSibling) body.append(head.nextSibling);
     // 맨 앞에 끼우는 방식이라, 탭을 먼저 넣고 설명문단을 넣어야 '설명 → 탭' 차례가 됨
-    const titleBlock = h2.parentElement;              // h2 + 설명문단
+    const titleBlock = h2.parentElement;              // h2 + 기준 딱지 + 설명문단
+    const chip = titleBlock.querySelector(".asof");   // 접힌 채로도 보이게 제목 줄에 남긴다
     [...head.children].forEach((el) => { if (el !== titleBlock) body.prepend(el); });
-    [...titleBlock.children].reverse().forEach((el) => { if (el !== h2) body.prepend(el); });
+    [...titleBlock.children].reverse().forEach((el) => { if (el !== h2 && el !== chip) body.prepend(el); });
 
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "sec-toggle";
     btn.setAttribute("aria-controls", body.id);
-    btn.append(h2, document.createRange().createContextualFragment(chev));
+    btn.append(h2);
+    if (chip) btn.append(chip);
+    btn.append(document.createRange().createContextualFragment(chev));
     head.replaceWith(btn);
     sec.append(body);
 
