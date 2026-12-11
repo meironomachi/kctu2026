@@ -1,11 +1,13 @@
 // 지역본부 선거 결과: 타일 지도를 누르면 그 지역 결과가 아래에 펼쳐진다.
-import { REGIONS, ROLE3, turnoutOf, topOf } from "./regions.js?v=6";
+import { REGIONS, ROLE3, turnoutOf, topOf } from "./regions.js?v=8";
 import { VIEWBOX, PATHS, LABELS } from "./map-paths.js?v=3";
 import { SLATE_COLORS } from "./region-colors.js?v=4";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const num = (n) => Number(n).toLocaleString("ko-KR");
+/* 결선까지 치러 당선이 확정된 곳 (1차 state 는 "runoff" 인 채로 둔다) */
+const settled = (r) => r.state === "won" || !!r.runoff;
 const pct = (n) => `${Number(n).toFixed(2)}%`;
 
 const byId = (id) => REGIONS.find((r) => r.id === id);
@@ -43,9 +45,10 @@ function drawMap() {
     <svg class="rg-svg" viewBox="${VIEWBOX}" role="group" aria-label="지역 고르기"
          xmlns="http://www.w3.org/2000/svg">
       <g class="rg-areas">${REGIONS.map((r) => `<path class="rg-area" d="${PATHS[r.id]}" data-rg="${r.id}"
-          data-state="${r.state}" tabindex="0" role="button" aria-pressed="false"
+          data-state="${r.runoff ? "won" : r.state}" tabindex="0" role="button" aria-pressed="false"
           style="--rc:${topColor(r) ?? "var(--ink)"}"
-          aria-label="${esc(r.name)} ${r.state === "runoff" ? "결선 투표"
+          aria-label="${esc(r.name)} ${r.runoff ? `결선 찬성 ${pct(r.runoff.rate)}`
+            : r.state === "runoff" ? "결선 투표"
             : `${chipPct(r).what} ${chipPct(r).v}`}">
           <title>${esc(r.name)}</title></path>`).join("")}</g>
       <g class="rg-labs">${REGIONS.map((r) => {
@@ -60,10 +63,11 @@ function drawMap() {
       }).join("")}</g>
     </svg>
     <div class="rg-chips">${REGIONS.map((r) =>
-      `<button type="button" class="rg-chip" data-rg="${r.id}" data-state="${r.state}"
-         aria-pressed="false" aria-label="${esc(r.name)} ${r.state === "runoff" ? "결선 투표"
+      `<button type="button" class="rg-chip" data-rg="${r.id}" data-state="${r.runoff ? "won" : r.state}"
+         aria-pressed="false" aria-label="${esc(r.name)} ${r.runoff ? `결선 찬성 ${pct(r.runoff.rate)}`
+           : r.state === "runoff" ? "결선 투표"
            : `${chipPct(r).what} ${chipPct(r).v}`}"><b>${esc(r.name)}</b><small>${
-           r.state === "runoff" ? "결선" : chipPct(r).v}</small></button>`).join("")}</div>
+           r.runoff ? pct(r.runoff.rate) : r.state === "runoff" ? "결선" : chipPct(r).v}</small></button>`).join("")}</div>
   </div>`;
 }
 
@@ -82,7 +86,8 @@ function panel(r) {
         <h3>${esc(r.name)}지역본부</h3>
         <p class="rg-sub">${esc(r.date)} 공고 · ${single ? "단독 후보조 찬반투표" : `${r.slates.length}개 후보조`}</p>
       </div>
-      <span class="rg-badge ${r.state}">${r.state === "runoff" ? "결선 투표" : "당선 확정"}</span>
+      <span class="rg-badge ${r.runoff ? "won" : r.state}">${
+        r.runoff ? "결선 당선 확정" : r.state === "runoff" ? "결선 투표" : "당선 확정"}</span>
     </div>
 
     <dl class="rg-stats">
@@ -112,7 +117,35 @@ function panel(r) {
       }).join("")}
     </ul>
 
-    ${r.note ? `<p class="rg-note">${esc(r.note)}</p>` : ""}
+    ${r.runoff ? (() => {
+      const f = r.runoff, c = colorOf(f.no);
+      return `<div class="rg-rf">
+        <h4>결선 찬반 투표<span>${esc(f.date)} 공고</span></h4>
+        <dl class="rg-stats">
+          <div><dt>재적</dt><dd>${num(f.eligible)}명</dd></div>
+          <div><dt>총투표</dt><dd>${num(f.voted)}명</dd></div>
+          <div><dt>투표율</dt><dd>${pct(f.turnout)}</dd></div>
+          <div><dt>무효</dt><dd>${num(f.invalid)}표</dd></div>
+          <div><dt>유효</dt><dd>${num(f.valid)}표</dd></div>
+        </dl>
+        <ul class="rg-slates">
+          <li class="rg-slate win"${c ? ` style="--sc:${c}"` : ""}>
+            <div class="rg-no">기호 ${f.no}</div>
+            <div class="rg-body">
+              <div class="rg-people">${f.people.map((x, k) =>
+                `<span><small>${ROLE3[k]}</small><b>${esc(x)}</b></span>`).join("")}</div>
+              <div class="rg-bar"><span style="width:${f.rate}%"></span></div>
+              <div class="rg-nums"><b>${pct(f.rate)}</b>
+                <span>찬성 ${num(f.yes)} · 반대 ${num(f.nay)}표</span><em>당선</em></div>
+            </div>
+          </li>
+        </ul>
+        <p class="rg-rf-note">찬성률은 <b>유효 투표수 ${num(f.valid)}표 대비</b>예요.</p>
+        ${f.img ? `<details class="rg-rf-orig"><summary>원본 공고 보기</summary>
+          <img src="${f.img}?v=1" alt="${esc(r.name)}지역본부 임원선거 당선자 결정 공고. 위 숫자와 같은 내용이에요." loading="lazy"></details>` : ""}
+      </div>`;
+    })() : ""}
+    ${r.note ? `<p class="rg-note${settled(r) ? " settled" : ""}">${esc(r.note)}</p>` : ""}
     ${r.fix ? `<p class="rg-fix">공고 표기 참고 — ${esc(r.fix)}</p>` : ""}
 
     <details class="rg-poster">
@@ -141,12 +174,13 @@ function select(id, { focus = false } = {}) {
 export function drawRegions() {
   const host = $("#regions-body");
   if (!host) return;
-  const done = REGIONS.filter((r) => r.state === "won").length;
-  const runoff = REGIONS.filter((r) => r.state === "runoff");
+  const done = REGIONS.filter(settled).length;
+  const runoff = REGIONS.filter((r) => r.state === "runoff" && !r.runoff);
 
   host.innerHTML = `
-    <p class="rg-lead">16개 지역본부 가운데 <b>${done}곳</b>이 당선을 확정했고,
-      <b>${esc(runoff.map((r) => r.name).join("·"))}</b>${esc(eun(runoff[runoff.length - 1].name).slice(-1))} 1위가 과반에 못 미쳐 결선 투표로 갑니다.
+    <p class="rg-lead">16개 지역본부 가운데 <b>${done}곳</b>이 당선을 확정했어요.${
+      runoff.length ? ` <b>${esc(runoff.map((r) => r.name).join("·"))}</b>${
+        esc(eun(runoff[runoff.length - 1].name).slice(-1))} 1위가 과반에 못 미쳐 결선 투표가 남았어요.` : ""}
       지도에서 지역을 눌러 보세요.</p>
     <p class="rg-hint">아래 숫자는 <b>1위 후보조 득표율</b>이에요.
       단독 후보조만 나온 곳은 득표율이 늘 비슷해서 <b>투표율</b>을 적었어요.</p>
