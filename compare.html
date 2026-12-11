@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1차와 결선, 무엇이 달라졌나 — 2026 민주노총 임원 선거</title>
+<meta name="description" content="2026 민주노총 12기 임원 선거 결선 투표를 1차 투표와 산별 조직 23곳 단위로 맞대본 분석. 3번·4번 표의 이전율, 12만 표의 이탈, 무효표 반감까지.">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<script>
+  try { const t = localStorage.getItem("meiro-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="stylesheet" href="base.css?v=1">
+<style>
+:root{--wrapw:920px;
+  --c1:#e3001b; --c2:#f0661a; --c3:#1b1f4b; --c4:#0b5a31;
+  --c1-hi:#ff4d63; --c3-hi:#8d93d6;
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
+.sub{margin:10px 0 0;color:var(--muted);font-size:15px}
+.note{margin:26px 0 0;font-size:13px;color:var(--muted)}
+.note b{color:var(--ink);font-weight:700}
+
+/* ── 한 줄 요약 ── */
+.gist{margin:24px 0 0;background:var(--paper);border:1px solid var(--line);
+  border-left:4px solid var(--c2);border-radius:12px;padding:16px 18px}
+.gist b{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+.gist p{margin:0;font-size:14px;line-height:1.75;color:var(--muted)}
+.gist p b{display:inline;color:var(--ink);font-size:inherit;margin:0}
+
+/* ── 발견 묶음 ── */
+.find{margin:38px 0 0;padding-top:26px;border-top:1px solid var(--line)}
+.find:first-of-type{border-top:none;padding-top:0}
+.find h2{margin:0 0 4px;font-size:clamp(18px,3.6vw,22px);letter-spacing:-.02em;
+  display:flex;align-items:baseline;gap:9px}
+.find h2 em{font-style:normal;font-size:12px;font-weight:800;color:var(--muted);
+  background:var(--soft);border-radius:999px;padding:3px 9px;flex:none}
+.find > p{margin:10px 0 0;font-size:14.5px;line-height:1.8;color:var(--muted)}
+.find > p b{color:var(--ink);font-weight:700}
+
+/* ── 100% 띠 비교 ── */
+.band{margin:20px 0 0}
+.band-row{margin:0 0 14px}
+.band-row > span{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:0 0 5px}
+.band-bar{display:flex;height:34px;border-radius:7px;overflow:hidden;border:1px solid var(--line)}
+.band-bar i{display:flex;align-items:center;justify-content:center;font-style:normal;
+  font-size:12.5px;font-weight:800;color:#fff;min-width:0;white-space:nowrap;overflow:hidden}
+.band-bar i[data-n="1"]{background:var(--c1)}
+.band-bar i[data-n="2"]{background:var(--c2)}
+.band-bar i[data-n="3"]{background:var(--c3)}
+.band-bar i[data-n="4"]{background:var(--c4)}
+/* 남색·진초록은 어두운 쪽에서 바탕에 묻혀, 밝은 짝으로 바꾼다 */
+:root[data-theme="dark"] .band-bar i[data-n="3"]{background:#4a52a8}
+:root[data-theme="dark"] .band-bar i[data-n="4"]{background:#1d8c4e}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .band-bar i[data-n="3"]{background:#4a52a8}
+  :root:not([data-theme="light"]) .band-bar i[data-n="4"]{background:#1d8c4e}}
+.band-foot{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.band-foot b{color:var(--ink);font-weight:700}
+
+/* ── 이전율 그림 ── */
+.flow{margin:22px 0 0;display:grid;gap:14px}
+.flow-item{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.flow-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 9px}
+.flow-head b{font-size:14.5px;font-weight:800;letter-spacing:-.01em}
+.flow-head span{font-size:12.5px;color:var(--muted)}
+.flow-bar{display:flex;height:26px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.flow-bar i{display:flex;align-items:center;justify-content:center;font-style:normal;
+  font-size:12px;font-weight:800;color:#fff;min-width:0;white-space:nowrap}
+.flow-bar i.to1{background:var(--c1)}
+.flow-bar i.to2{background:var(--c2)}
+.flow-note{margin:8px 0 0;font-size:12.5px;line-height:1.65;color:var(--muted)}
+.flow-note b{color:var(--ink);font-weight:700}
+
+/* ── 역전 문턱 ── */
+.gauge{margin:20px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.gauge-track{position:relative;height:16px;border-radius:999px;background:var(--soft);overflow:hidden}
+.gauge-track i{position:absolute;inset:0 auto 0 0;background:var(--c1);border-radius:999px}
+.gauge-mark{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink)}
+.gauge-legend{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--muted)}
+.gauge-legend span{display:flex;align-items:center;gap:6px}
+.gauge-legend b{color:var(--ink);font-weight:800}
+.gauge-legend s{width:11px;height:11px;border-radius:3px;flex:none;text-decoration:none}
+.gauge-legend s.a{background:var(--c1)}
+.gauge-legend s.b{background:var(--ink)}
+
+/* ── 산별 표 ── */
+.tbl-wrap{margin:20px 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.u{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}
+table.u th,table.u td{padding:7px 9px;text-align:right;white-space:nowrap;
+  border-bottom:1px solid var(--line)}
+table.u th{font-size:11.5px;font-weight:800;color:var(--muted);text-align:right;
+  position:sticky;top:0;background:var(--bg)}
+table.u th:first-child,table.u td:first-child{text-align:left;position:sticky;left:0;
+  background:var(--bg);font-weight:700}
+table.u tbody tr:hover td{background:var(--soft)}
+table.u tbody tr:hover td:first-child{background:var(--soft)}
+table.u tfoot td{font-weight:800;border-top:2px solid var(--ink);border-bottom:none;background:var(--bg)}
+table.u tfoot td:first-child{background:var(--bg)}
+.up{color:#15733a;font-weight:700}
+.dn{color:#b3261e;font-weight:700}
+:root[data-theme="dark"] .up{color:#63d992}
+:root[data-theme="dark"] .dn{color:#ff8a80}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .up{color:#63d992}
+  :root:not([data-theme="light"]) .dn{color:#ff8a80}}
+.tbl-hint{margin:8px 0 0;font-size:12px;color:var(--muted)}
+
+/* ── 복귀율 막대 ── */
+.ret{margin:20px 0 0;display:grid;gap:7px}
+.ret-row{display:grid;grid-template-columns:5.5em 1fr 7.5em;gap:9px;align-items:center;font-size:12.5px}
+.ret-row > b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ret-bar{height:15px;border-radius:4px;background:var(--soft);overflow:hidden}
+.ret-bar i{display:block;height:100%;background:var(--c2);border-radius:4px}
+.ret-row > span{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.ret-row > span b{color:var(--ink);font-weight:800}
+@media (max-width:480px){.ret-row{grid-template-columns:4.6em 1fr 6.6em;font-size:12px}}
+
+/* ── 내 모델 채점 ── */
+.score{margin:22px 0 0;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.score h3{margin:0 0 10px;font-size:15px;letter-spacing:-.01em}
+.score dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:13.5px}
+.score dt{color:var(--muted);font-weight:700;white-space:nowrap}
+.score dd{margin:0}
+.score dd b{font-weight:800}
+.score > p{margin:13px 0 0;font-size:13.5px;line-height:1.75;color:var(--muted)}
+.score > p b{color:var(--ink);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./">← 2026 민주노총 직선 5기 선거 특보</a>
+    <button class="theme" id="theme" type="button" aria-label="밝기 바꾸기">◐</button>
+  </div>
+
+  <p class="kicker"><b>분석</b></p>
+  <h1>1차와 결선, 무엇이 달라졌나</h1>
+  <p><span class="asof">12월 10일 당선자 결정 공고</span></p>
+  <p class="sub">산별 조직 23곳의 1차 득표와 결선 득표를 한 줄씩 맞대봤습니다. 선관위가 공고한 숫자만 썼고, 더한 값은 공고의 합계와 한 표도 어긋나지 않습니다.</p>
+
+  <div class="gist">
+    <b>결선은 새 선거가 아니라 1차의 재확인이었습니다.</b>
+    <p>1차에서 1·2번만 떼어 보면 <b>46.67 : 53.33</b>이었고, 결선 결과는 <b>47.37 : 52.63</b>이었습니다. 3·4번이 받은 17만 표가 양쪽으로 갈렸지만 판을 <b>0.70%p</b>밖에 움직이지 못했습니다. 바뀐 것은 누가 이기느냐가 아니라, <b>12만 명이 투표장에 돌아오지 않았다</b>는 사실이었습니다.</p>
+  </div>
+
+  <section class="find" id="f1">
+    <h2><em>발견 1</em>거의 그대로였다</h2>
+    <p>결선 표를 받기 전에도 답은 1차 안에 있었습니다. 1차 유효표에서 1번은 33.37%, 2번은 38.13%였습니다. 3·4번을 빼고 둘만 100으로 환산하면 <b>46.67 : 53.33</b>. 실제 결선은 <b>47.37 : 52.63</b>으로, 1번이 <b>0.70%p</b> 더 받은 데 그쳤습니다.</p>
+    <div class="band" id="band"></div>
+  </section>
+
+  <section class="find" id="f2">
+    <h2><em>발견 2</em>3번 표가 갈림길이었다</h2>
+    <p>3번·4번을 찍은 17만 325표가 어디로 갔는지, 조직 23곳을 한꺼번에 놓고 되짚었습니다. 각 조직의 복귀율로 1차 득표를 먼저 할인한 뒤, 남은 증감을 3번 표와 4번 표에 가장 잘 들어맞게 쪼갠 값입니다. 적합 뒤 1번 예측은 234,098표로 실제 232,931표와 <b>1,167표(0.5%)</b> 차이였습니다.</p>
+    <div class="flow" id="flow"></div>
+    <p>4번(권영국) 표는 1번으로 크게 쏠렸지만, 그보다 1만 표 더 많았던 3번(김태영) 표가 2번 쪽으로 더 갔습니다. 두 갈래가 서로를 거의 지워, 합쳐 보면 1번이 <b>53.3%</b>를 가져간 셈이 됩니다.</p>
+    <div class="gauge" id="gauge"></div>
+  </section>
+
+  <section class="find" id="f3">
+    <h2><em>발견 3</em>12만 표가 집에 남았다</h2>
+    <p>1차 투표자 62만 9,822명 가운데 결선에 돌아온 사람은 50만 5,514명, <b>80.3%</b>입니다. 12만 4,308명이 한 번은 찍고 두 번째는 찍지 않았습니다. 이 이탈은 조직마다 전혀 달랐습니다 — 대학노조는 <b>97.4%</b>가 돌아왔고 전교조는 <b>55.2%</b>만 돌아왔습니다.</p>
+    <div class="ret" id="ret"></div>
+    <p>이 편차는 결과에도 값을 남겼습니다. 모든 조직이 똑같이 80.3%씩 돌아왔다고 가정하면 계산상 <b>48.80 : 51.20</b>이 됩니다. 실제는 47.37 : 52.63이었으니, 조직별 복귀율의 쏠림만으로 1번이 <b>1.43%p</b>를 더 잃었습니다. 1번이 강했던 공공운수·금속의 복귀율이 전국 평균보다 조금 높았는데도 그렇습니다. 2번이 63%를 얻은 서비스연맹이 <b>95.0%</b>라는 압도적 복귀율을 보였기 때문입니다.</p>
+  </section>
+
+  <section class="find" id="f4">
+    <h2><em>발견 4</em>무효표가 절반 아래로</h2>
+    <p>1차의 무효표는 3만 2,140표, 투표자의 <b>5.10%</b>였습니다. 결선에서는 1만 3,818표, <b>2.73%</b>로 거의 반이 됐습니다. 넷 가운데 하나를 고르는 투표에서 둘 가운데 하나를 고르는 투표로 바뀐 것이 가장 큰 이유로 보입니다. 줄어든 폭은 조직마다 달랐는데, 언론노조는 <b>11.61%p</b>, 화섬식품노조는 <b>6.83%p</b>나 줄었습니다.</p>
+    <p class="note">무효표에는 아무 칸도 찍지 않은 표, 두 칸 모두 찍은 표가 섞여 있습니다. 선관위 공고는 그 속내를 나누어 밝히지 않으므로, 여기서 줄어든 이유를 더 좁혀 말하기는 어렵습니다.</p>
+  </section>
+
+  <section class="find" id="f5">
+    <h2><em>발견 5</em>1차 표를 지키지 못한 곳</h2>
+    <p>전국으로 보면 1번은 1차보다 3만 3,482표를, 2번은 3만 864표를 더 받았습니다. 그런데 조직을 하나씩 열어 보면 <b>1차 득표보다 결선 득표가 적은 곳</b>이 양쪽 모두에 있습니다. 1번은 공무원노조에서 6,599표, 전교조에서 2,052표를 잃었습니다. 둘 다 복귀율이 55~63%로 가장 낮았던 조직입니다.</p>
+    <div class="tbl-wrap" id="tbl"></div>
+    <p class="tbl-hint">가로로 밀어 더 볼 수 있습니다. <b>복귀</b>는 결선 투표자 ÷ 1차 투표자. <b>Δ1·Δ2</b>는 1차 대비 득표 증감(표). <b>점유</b>는 유효표 대비 득표율로, 1차는 넷 가운데, 결선은 둘 가운데 비율입니다.</p>
+  </section>
+
+  <section class="find" id="f6">
+    <h2><em>발견 6</em>실시간 집계는 2만 7,940표를 놓쳤다</h2>
+    <p>이 특보가 2분마다 긁어 모은 선관위 실시간 집계는 12월 10일 18시 21분 이후 47만 7,574표(49.13%)에서 멈췄습니다. 그런데 공고된 최종 투표수는 50만 5,514표(52.00%)입니다. <b>2만 7,940표, 2.87%p</b>가 실시간 화면에 끝까지 나타나지 않았습니다. 산별로도 똑같이 확인됩니다 — 금속노조는 실시간 마지막 8만 1,640명이었지만 최종 공고는 9만 6,820명, 공공운수노조는 11만 5,867명에서 12만 2,620명으로 늘었습니다.</p>
+    <p>마감 직전 표가 집계 화면에 반영되기 전에 공개 API가 갱신을 멈춘 것으로 보이지만, 선관위가 사정을 밝히지 않았으므로 원인은 알 수 없습니다. 이 특보의 투표율 그래프는 실시간 집계를 그대로 기록한 것이어서, <b>마지막 구간은 실제보다 낮게 그려져 있습니다.</b></p>
+    <div class="more">
+      <a href="turnout.html">투표율 추이 보기</a>
+    </div>
+  </section>
+
+  <section class="find" id="f7">
+    <h2><em>발견 7</em>내 예측은 얼마나 틀렸나</h2>
+    <p>이 특보는 결선 나흘 동안 예측 모델을 공개해 뒀습니다. 결과가 나왔으니 채점합니다.</p>
+    <div class="score">
+      <h3>채점표</h3>
+      <dl>
+        <dt>예측(보수)</dt><dd>1번 <b>49.08%</b> : 2번 50.92% — 격차 8,400표</dd>
+        <dt>실제</dt><dd>1번 <b>47.37%</b> : 2번 52.63% — 격차 25,834표</dd>
+        <dt>빗나간 폭</dt><dd>1번을 <b class="dn">1.70%p 과대평가</b>, 격차는 3배 과소평가</dd>
+        <dt>3번 이전율</dt><dd>가정 40% → 실측 <b>37.9%</b> <span class="up">(거의 맞음)</span></dd>
+        <dt>4번 이전율</dt><dd>가정 80% → 실측 <b>72.6%</b> <span class="dn">(7.4%p 과대)</span></dd>
+      </dl>
+      <p>이전율 가정은 둘 다 꽤 맞았습니다. 그러면 1.70%p는 어디서 왔을까요. <b>조직별 복귀율의 쏠림</b>입니다. 모델은 조직마다 비슷한 비율로 돌아온다고 보았는데, 실제로는 2번이 압도한 서비스연맹이 95%를 채우고 1번이 앞섰던 공무원노조가 63%에 머물렀습니다. 이것만으로 1.43%p가 설명됩니다.</p>
+      <p>더 중요한 교훈은 이쪽입니다. 투표율 50%가 초박빙의 경계라는 통념도, 이전율을 몇 %p 다듬는 일도 결과를 바꾸지 못했습니다. <b>결선을 가른 것은 이미 1차에 적혀 있던 4.76%p의 격차</b>였고, 1번이 이기려면 3번·4번 표를 둘 다 63% 넘게 가져와야 했습니다. 1차에서 2번에 6.7%p 뒤진 후보조에게는 애초에 좁은 길이었습니다.</p>
+    </div>
+  </section>
+
+  <p class="note">자료 출처: 민주노총 선거관리위원회 <b>당선자 결정 공고</b>(2026년 12월 10일)와 1차 투표 개표 결과 공고. 1차 수치는 11월 27일 일부 투표소 무효 결정을 반영한 공고치입니다. 선거인 수가 1차 97만 5,279명에서 결선 97만 2,109명으로 3,170명 줄어든 것도 그 결정 때문입니다. 계산에 쓴 자료는 <a href="data/union-compare.json">data/union-compare.json</a>에 그대로 올려 두었습니다.</p>
+
+  <div class="more">
+    <a href="./">특보 첫 쪽</a>
+    <a href="winner.html">당선자 결정 공고</a>
+    <a href="turnout.html">투표율 추이</a>
+    <a href="regions.html">지역본부 결과</a>
+    <a href="vice.html">부위원장 선거</a>
+  </div>
+</div>
+
+<script src="compare-ui.js?v=1"></script>
+<script>
+document.getElementById("theme").addEventListener("click", function () {
+  var root = document.documentElement;
+  var dark = root.dataset.theme ? root.dataset.theme === "dark"
+    : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("meiro-theme", root.dataset.theme); } catch (e) {}
+});
+</script>
+</body>
+</html>
