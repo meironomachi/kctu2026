@@ -86,6 +86,28 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
 .gauge-legend s.a{background:var(--c1)}
 .gauge-legend s.b{background:var(--ink)}
 
+/* ── 산별 승자 ── */
+.win{margin:20px 0 0;display:grid;gap:6px}
+.win-row{display:grid;grid-template-columns:7.2em 1fr 7.4em;gap:10px;align-items:center;font-size:12.5px}
+.win-row > b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.win-bar{position:relative;height:17px;background:var(--soft);border-radius:4px;overflow:hidden}
+.win-bar::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.win-bar i{position:absolute;top:0;bottom:0;display:block}
+.win-bar i.a{background:var(--c1);right:50%;border-radius:4px 0 0 4px}
+.win-bar i.b{background:var(--c2);left:50%;border-radius:0 4px 4px 0}
+.win-row > span{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);line-height:1.35}
+.win-row > span em{display:block;font-style:normal;font-size:11px;opacity:.8}
+.win-row > span b{font-weight:800}
+.win-row > span b.a{color:var(--c1)}
+.win-row > span b.b{color:var(--c2)}
+:root[data-theme="dark"] .win-row > span b.a{color:var(--c1-hi)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .win-row > span b.a{color:var(--c1-hi)}}
+.win-row.flip > b::after{content:" ↺";color:var(--muted);font-weight:800}
+.win-key{margin:11px 0 0;display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}
+.win-key span{display:flex;align-items:center;gap:6px}
+.win-key s{width:11px;height:11px;border-radius:3px;text-decoration:none;flex:none}
+.win-key s.a{background:var(--c1)} .win-key s.b{background:var(--c2)}
+@media (max-width:480px){.win-row{grid-template-columns:5.6em 1fr 6.4em;font-size:11.5px}}
 /* ── 믿을 만한 정도를 밝히는 상자 ── */
 .caveat{margin:22px 0 0;background:var(--soft);border:1px solid var(--line);
   border-left:4px solid var(--muted);border-radius:12px;padding:16px 18px}
@@ -164,7 +186,15 @@ table.u tfoot td:first-child{background:var(--bg)}
   </section>
 
   <section class="find" id="f2">
-    <h2><em>발견 2</em>3번 표가 갈림길이었다</h2>
+    <h2><em>발견 2</em>조직 수로는 11 : 12, 표로는 2번</h2>
+    <p>어느 조직에서 누가 이겼는지만 세면 1번이 11곳, 2번이 12곳으로 거의 반반입니다. 그런데 표로는 2번이 2만 5,834표 앞섰습니다. <b>이긴 곳의 수가 아니라 이긴 폭</b>이 갈랐습니다.</p>
+    <div class="win" id="win"></div>
+    <p>2번의 최대 승지인 서비스연맹 한 곳의 격차가 <b>3만 2,599표</b>로, 전국 격차보다 큽니다. 1번의 최대 승지인 공공운수노조는 2만 6,606표였습니다. 큰 두 곳이 서로를 지우고 남은 자리에서 나머지가 결정된 셈입니다.</p>
+    <p>1차에서 1·2번의 앞뒤가 결선에서 뒤바뀐 곳은 세 군데뿐입니다. <b>금속노조</b>는 1차에서 2번이 앞섰으나 결선에서 1번이 1,114표(1.2%p) 차로 가져갔고, <b>언론노조</b>는 48표(1.5%p) 차였습니다. 반대로 <b>비정규교수노조</b>는 1번이 앞서다 26표 차로 2번에 넘어갔습니다.</p>
+  </section>
+
+  <section class="find" id="f3">
+    <h2><em>발견 3</em>3번 표가 갈림길이었다</h2>
     <p>3번·4번을 찍은 17만 332표가 어디로 갔는지, 조직 23곳을 한꺼번에 놓고 되짚었습니다. 각 조직의 복귀율로 1차 득표를 먼저 할인한 뒤, 남은 증감을 3번 표와 4번 표에 가장 잘 들어맞게 쪼갠 값입니다. 위에 적은 이전율을 그대로 되먹이면 1번은 23만 3,315표가 나와, 실제 23만 2,931표와 <b>384표(0.16%)</b> 차이입니다.</p>
     <p>다만 이 두 숫자는 <b>잘 들어맞는다고 해서 맞는 것이 아닙니다.</b> 아래에 어디까지 믿을 수 있는지 따로 적어 두었습니다.</p>
     <div class="flow" id="flow"></div>
@@ -188,28 +218,28 @@ table.u tfoot td:first-child{background:var(--bg)}
     </div>
   </section>
 
-  <section class="find" id="f3">
-    <h2><em>발견 3</em>12만 표가 집에 남았다</h2>
+  <section class="find" id="f4">
+    <h2><em>발견 4</em>12만 표가 집에 남았다</h2>
     <p>1차 투표자 62만 9,822명 가운데 결선에 돌아온 사람은 50만 5,514명, <b>80.3%</b>입니다. 12만 4,308명이 한 번은 찍고 두 번째는 찍지 않았습니다. 이 이탈은 조직마다 전혀 달랐습니다 — 대학노조는 <b>97.4%</b>가 돌아왔고 전교조는 <b>55.2%</b>만 돌아왔습니다.</p>
     <div class="ret" id="ret"></div>
     <p>이 편차는 결과에도 값을 남겼습니다. 모든 조직이 똑같이 80.3%씩 돌아왔다고 가정하면 계산상 <b>48.80 : 51.20</b>이 됩니다. 실제는 47.37 : 52.63이었으니, 조직별 복귀율의 쏠림만으로 1번이 <b>1.43%p</b>를 더 잃었습니다. 1번이 강했던 공공운수·금속의 복귀율이 전국 평균보다 조금 높았는데도 그렇습니다. 2번이 63%를 얻은 서비스연맹이 <b>95.0%</b>라는 압도적 복귀율을 보였기 때문입니다.</p>
   </section>
 
-  <section class="find" id="f4">
-    <h2><em>발견 4</em>무효표가 절반 아래로</h2>
+  <section class="find" id="f5">
+    <h2><em>발견 5</em>무효표가 절반 아래로</h2>
     <p>1차의 무효표는 3만 2,140표, 투표자의 <b>5.10%</b>였습니다. 결선에서는 1만 3,818표, <b>2.73%</b>로 거의 반이 됐습니다. 넷 가운데 하나를 고르는 투표에서 둘 가운데 하나를 고르는 투표로 바뀐 것이 가장 큰 이유로 보입니다. 줄어든 폭은 조직마다 달랐는데, 언론노조는 <b>11.61%p</b>, 화섬식품노조는 <b>6.83%p</b>나 줄었습니다.</p>
     <p class="note">무효표에는 아무 칸도 찍지 않은 표, 두 칸 모두 찍은 표가 섞여 있습니다. 선관위 공고는 그 속내를 나누어 밝히지 않으므로, 여기서 줄어든 이유를 더 좁혀 말하기는 어렵습니다.</p>
   </section>
 
-  <section class="find" id="f5">
-    <h2><em>발견 5</em>1차 표를 지키지 못한 곳</h2>
+  <section class="find" id="f6">
+    <h2><em>발견 6</em>1차 표를 지키지 못한 곳</h2>
     <p>전국으로 보면 1번은 1차보다 3만 3,482표를, 2번은 3만 864표를 더 받았습니다. 그런데 조직을 하나씩 열어 보면 <b>1차 득표보다 결선 득표가 적은 곳</b>이 양쪽 모두에 있습니다. 1번은 공무원노조에서 6,599표, 전교조에서 2,052표를 잃었습니다. 둘 다 복귀율이 55~63%로 가장 낮았던 조직입니다.</p>
     <div class="tbl-wrap" id="tbl"></div>
     <p class="tbl-hint">가로로 밀어 더 볼 수 있습니다. <b>복귀</b>는 결선 투표자 ÷ 1차 투표자. <b>Δ1·Δ2</b>는 1차 대비 득표 증감(표). <b>점유</b>는 유효표 대비 득표율로, 1차는 1·2번만 떼어 100으로 환산한 값, 결선은 실제 값입니다. 선거인이 수십 명뿐인 지역본부 직가입은 한두 사람으로 비율이 크게 흔들려 복귀율이 100%를 넘기도 합니다.</p>
   </section>
 
-  <section class="find" id="f6">
-    <h2><em>발견 6</em>실시간 집계에는 현장투표가 빠져 있다</h2>
+  <section class="find" id="f7">
+    <h2><em>발견 7</em>실시간 집계에는 현장투표가 빠져 있다</h2>
     <p>이 특보가 2분마다 긁어 모은 선관위 실시간 집계는 12월 10일 18시 21분 이후 47만 7,574표(49.13%)에서 멈췄습니다. 공고된 최종 투표수는 50만 5,514표(52.00%)입니다. 차이는 <b>2만 7,940표, 2.87%p</b>인데, 집계가 틀렸던 것이 아닙니다. <b>투표소에서 종이로 찍은 현장투표는 실시간 화면에 올라오지 않고 마감 뒤에 한꺼번에 합산되기 때문입니다.</b></p>
     <p>산별로 보면 분명합니다. 실시간 집계에 이름이 오르는 산별 16곳이 <b>하나도 빠짐없이</b> 늘었고, 늘어난 폭은 현장투표 비중을 그대로 따라갑니다. 금속노조는 마지막 실시간 8만 1,640명에서 최종 9만 6,820명으로 <b>1만 5,180명(15.7%)</b>이 뒤늦게 더해졌습니다. 전체 2만 7,897표 가운데 절반 이상이 금속노조 한 곳에서 나왔습니다.</p>
     <div class="tbl-wrap" id="late"></div>
@@ -220,8 +250,8 @@ table.u tfoot td:first-child{background:var(--bg)}
     </div>
   </section>
 
-  <section class="find" id="f7">
-    <h2><em>발견 7</em>내 예측은 얼마나 틀렸나</h2>
+  <section class="find" id="f8">
+    <h2><em>발견 8</em>내 예측은 얼마나 틀렸나</h2>
     <p>이 특보는 결선 나흘 동안 예측 모델을 공개해 뒀습니다. 결과가 나왔으니 채점합니다.</p>
     <div class="score">
       <h3>채점표</h3>
@@ -248,7 +278,7 @@ table.u tfoot td:first-child{background:var(--bg)}
   </div>
 </div>
 
-<script src="compare-ui.js?v=2"></script>
+<script src="compare-ui.js?v=4"></script>
 <script>
 document.getElementById("theme").addEventListener("click", function () {
   var root = document.documentElement;

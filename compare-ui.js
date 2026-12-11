@@ -137,3 +137,31 @@ const F = CMP.first, R = CMP.runoff, E = CMP.estimate;
       <td class="up">+${num(S((u) => u.v2 - u.live2))}</td>
       <td>${pc(S((u) => u.v2 - u.live2) / S((u) => u.v2) * 100, 1)}</td></tr></tfoot></table>`));
 })();
+
+/* ── 발견 2: 조직마다 누가 이겼나 ──
+   막대 길이는 격차 '표수'다. 득표율 격차로 그리면 선거인이 수십 명뿐인
+   지역본부 직가입이 눈금을 다 차지해, 실제로 판을 가른 큰 조직이 작아 보인다. */
+(() => {
+  const box = document.getElementById("win");
+  if (!box) return;
+  const rows = CMP.unions.slice().sort((a, b) => b.e2 - a.e2).map((u) => {
+    const w = u.r1 > u.r2 ? 1 : u.r1 < u.r2 ? 2 : 0;
+    const lead = u.c1 > u.c2 ? 1 : u.c1 < u.c2 ? 2 : 0;
+    return { ...u, w, gap: Math.abs(u.r1 - u.r2),
+      gapPp: Math.abs(u.r1 - u.r2) / u.val2 * 100, flip: lead && w && lead !== w };
+  });
+  const max = Math.max(...rows.map((r) => r.gap));
+  const short = (s) => s.replace(/(노조|연맹)$/, "").replace(/본부직가입$/, " 직가입");
+  box.append(el(rows.map((r) => {
+    const side = r.w === 1 ? "a" : "b";
+    return `<div class="win-row${r.flip ? " flip" : ""}">
+      <b title="${r.name}${r.flip ? " — 1차 우위와 결선 승자가 뒤바뀐 곳" : ""}">${short(r.name)}</b>
+      <div class="win-bar"><i class="${side}" style="width:${r.gap / max * 50}%"></i></div>
+      <span><b class="${side}">${r.w}번</b> +${num(r.gap)}<em>${r.gapPp.toFixed(1)}%p</em></span>
+    </div>`;
+  }).join("") + `<p class="win-key">
+    <span><s class="a"></s>기호 1번 엄길용 후보조 승 ${rows.filter((r) => r.w === 1).length}곳</span>
+    <span><s class="b"></s>기호 2번 양경수 후보조 승 ${rows.filter((r) => r.w === 2).length}곳</span>
+    <span>↺ 1차 우위가 뒤바뀐 곳 ${rows.filter((r) => r.flip).length}곳</span>
+    <span>막대 길이 = 격차 표수</span></p>`));
+})();
