@@ -7,7 +7,10 @@
 <meta name="description" content="민주노총 12기 임원 결선투표의 산별연맹별·전체 투표율이 시간에 따라 어떻게 움직였는지 그린 쪽.">
 <link rel="icon" href="favicon.ico?v=2" sizes="48x48">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="base.css?v=1">
+<script>
+  try { const t = localStorage.getItem("meiro-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="stylesheet" href="base.css?v=2">
 <style>
 :root{--wrapw:1000px}
 body{line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -18,7 +21,8 @@ body{line-height:1.6;-webkit-font-smoothing:antialiased}
 }
 :root[data-theme="dark"]{--series:#338ced; --series-soft:#338ced2b; --base:#787c86; --warn:#fb923c}
 html{-webkit-text-size-adjust:100%}
-header{padding:26px 0 10px}
+header{padding:0 0 10px}
+.top .back{margin-bottom:0}
 h1{margin:0;font-size:clamp(23px,5vw,33px);letter-spacing:-.03em;font-weight:800}
 .sub{margin:6px 0 0;color:var(--muted);font-size:14.5px}
 /* 머리 숫자 */
@@ -102,7 +106,10 @@ details.tbl summary:hover{color:var(--ink)}
 <body>
 <div class="wrap">
   <header>
-    <a class="back" href="./">← 선거 특보로</a>
+    <div class="top">
+      <a class="back" href="./">← 선거 특보로</a>
+      <button class="theme" id="theme" type="button" aria-label="밝기 바꾸기">◐</button>
+    </div>
     <h1>결선 투표율 추이</h1>
     <p class="sub">민주노총 12기 임원 결선투표 · 12월 6일 07시 ~ <b>12월 10일 18시</b></p>
     <p><span class="asof">12월 10일 18시 마감 · 실시간 집계</span></p>
@@ -113,7 +120,7 @@ details.tbl summary:hover{color:var(--ink)}
   <section class="card">
     <h2 id="mainTitle">전체 투표율</h2>
     <p class="cap" id="mainCap">선거관리위원회가 1시간 간격으로 갱신하는 값을 받아 적은 것. 점선은 1차 투표 최종 64.58%.</p>
-    <p class="cap">실시간 집계에는 <b>온라인·모바일 투표만</b> 들어가요. 투표소 현장투표는 마감 뒤에 합산되기 때문에, 이 그래프의 마지막 값(49.13%)은 공고된 최종 투표율 <b>52.00%</b>보다 2.87%p 낮아요. <a href="compare.html">왜 그런지 보기 →</a></p>
+    <p class="cap">실시간 집계에는 <b>온라인·모바일 투표만</b> 들어가요. 투표소 현장투표는 마감 뒤에 합산되기 때문에, 이 그래프의 마지막 값은 공고된 최종 투표율 <b>52.00%</b>(선거인 972,109명 가운데 505,514명)보다 약 2.8%p 낮아요. <a href="compare.html">왜 그런지 보기 →</a></p>
     <figure class="tipwrap" id="mainwrap"></figure>
     <div class="stats" id="stats"></div>
     <p class="pick"><button type="button" id="all" hidden>← 전체 투표율로</button>
@@ -453,5 +460,15 @@ document.getElementById("tbl").innerHTML = `<table>
     <td><b>${P ? pc(P.flat, 1) + " ~ " + pc(P.surge, 1) : "—"}</b></td></tr>
   </tbody></table>`;
 </script>
+<script>
+document.getElementById("theme").addEventListener("click", function () {
+  var root = document.documentElement;
+  var dark = root.dataset.theme ? root.dataset.theme === "dark"
+    : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("meiro-theme", root.dataset.theme); } catch (e) {}
+});
+</script>
+<script src="nav.js?v=1"></script>
 </body>
 </html>

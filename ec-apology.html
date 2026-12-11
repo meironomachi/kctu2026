@@ -11,7 +11,7 @@
 <script>
   try { const t = localStorage.getItem("meiro-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
-<link rel="stylesheet" href="base.css?v=1">
+<link rel="stylesheet" href="base.css?v=2">
 <style>
 .note{margin:16px 0 0;padding:14px 16px;background:var(--paper);border:1px solid var(--line);   border-radius:10px;font-size:13px;color:var(--muted)}
 .note b{color:var(--ink)}
@@ -94,5 +94,6 @@ document.getElementById("theme").addEventListener("click", function () {
   try { localStorage.setItem("meiro-theme", root.dataset.theme); } catch (e) {}
 });
 </script>
+<script src="nav.js?v=1"></script>
 </body>
 </html>
