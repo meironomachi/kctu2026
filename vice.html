@@ -53,6 +53,10 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
 .sl-head h2{margin:0;font-size:18px}
 .sl-head span{font-size:13.5px;color:var(--muted)}
 .sl-head em{font-style:normal;font-weight:800;color:var(--red)}
+.sl-head .official{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--muted);
+  text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 11px;white-space:nowrap}
+.sl-head .official:hover{color:var(--ink);border-color:var(--muted)}
+@media (max-width:430px){.sl-head .official{margin-left:0}}
 .cands{list-style:none;margin:0;padding:0;display:grid;gap:8px;
   grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));align-items:start}
 .cands li{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;align-items:center;
@@ -142,7 +146,8 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
 
   <section class="slate" aria-labelledby="f-title">
     <div class="sl-head"><h2 id="f-title">여성할당명부</h2>
-      <span>후보 5명 중 <em>3명</em> 선출</span></div>
+      <span>후보 5명 중 <em>3명</em> 선출</span>
+      <a class="official" href="https://election.kctu.org/candidate/read.php?no=1194" target="_blank" rel="noopener">선관위 후보 공고 <span aria-hidden="true">↗</span></a></div>
     <ul class="cands">
       <li class="has-ban" style="--ca:#e2540d;--cb:#f0a35a"><span class="no">1</span><span class="nm">김은형</span><span class="org">금속노조 경남지부</span>
         <details class="ban">
@@ -179,7 +184,8 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
 
   <section class="slate" aria-labelledby="g-title">
     <div class="sl-head"><h2 id="g-title">일반명부</h2>
-      <span>후보 6명 중 <em>5명</em> 선출</span></div>
+      <span>후보 6명 중 <em>5명</em> 선출</span>
+      <a class="official" href="https://election.kctu.org/candidate/read.php?no=1195" target="_blank" rel="noopener">선관위 후보 공고 <span aria-hidden="true">↗</span></a></div>
     <ul class="cands">
       <li class="has-ban" style="--ca:#3a62b5;--cb:#f26a21"><span class="no">1</span><span class="nm">전호일</span><span class="org">공무원노조 법원본부 수원지부</span>
         <details class="ban">
@@ -232,7 +238,9 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
   '후보자 확정 공고'(2026년 12월 8일). 투표 방식 설명은 민주노총 선거관리규정을 옮긴 것이에요.
   이 페이지는 meiro.kr에서 만든 <b>비공식</b> 특보로, 민주노총이나 선거관리위원회와 관계가 없고
   특정 후보를 지지하지 않아요.
-  공식 자료는 <a href="https://election.kctu.org/" target="_blank" rel="noopener">민주노총 선거관리위원회</a>에서 확인해 주세요.</p>
+  공식 자료는 민주노총 중앙선거관리위원회의
+  <a href="https://election.kctu.org/candidate/read.php?no=1195" target="_blank" rel="noopener">부위원장 일반명부</a>·<a href="https://election.kctu.org/candidate/read.php?no=1194" target="_blank" rel="noopener">여성명부</a>
+  후보 공고와 <a href="https://election.kctu.org/" target="_blank" rel="noopener">선거관리위원회 누리집</a>에서 확인해 주세요.</p>
 </div>
 
 <script>
