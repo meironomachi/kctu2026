@@ -44,84 +44,32 @@ img{display:block;max-width:100%}
 [data-n="3"]{--c:var(--c3);--cd:var(--c3-deep);--ch:var(--c3-hi);--on:#fff}
 [data-n="4"]{--c:var(--c4);--cd:var(--c4-deep);--ch:var(--c4-hi);--on:#fff}
 
-/* 최상단 속보 띠. 라벨은 제자리에 두고 글만 왼쪽으로 흐른다 */
-.newsflash{display:block;background:#d4000f;color:#fff;position:relative;z-index:5;text-decoration:none}
-.newsflash:hover{background:#b80009}
-.newsflash:focus-visible{outline:3px solid #fff;outline-offset:-3px}
-/* 맨 위 긴급속보는 검정 바탕. 아래 두 속보 띠와 한눈에 갈린다 */
-.newsflash.nf-urgent{background:var(--cover)}
-.newsflash.nf-urgent:hover{background:#000}
-.newsflash.nf-urgent .nf-track{animation-duration:23s}
-.newsflash.nf-urgent .nf-label{background:#d4000f;color:#fff}
-
-/* 지지 선언 배너. 흐르지 않고 가만히 있어서 위의 긴급속보 띠와 갈린다 */
-.bigbanner{background:var(--paper);border-bottom:1px solid var(--line);position:relative;z-index:4}
-.bigbanner .wrap{padding-top:11px;padding-bottom:11px}
-.bb-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
-  gap:9px 20px;padding:7px 0}
-.bb-row + .bb-row{border-top:1px solid var(--line)}
-.bb-line{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:0;min-width:0}
-.bb-tag{flex:none;background:#d4000f;color:#fff;border-radius:4px;padding:3px 9px;
-  font-size:12px;font-weight:800;letter-spacing:.06em}
-.bb-line b{font-size:clamp(15px,2.4vw,18px);font-weight:800;letter-spacing:-.015em}
-.bb-line b small{font-weight:700;color:var(--muted);font-size:.84em;letter-spacing:0}
-.bb-links{display:flex;flex-wrap:wrap;gap:8px}
-.bb-go{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;text-decoration:none;
-  border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:800;
-  color:#fff;background:var(--bbc);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
-.bb-go:hover{filter:brightness(1.1)}
-.bb-go.n1{--bbc:var(--c1)}   /* 기호 1번 — 빨강 */
-.bb-go.n2{--bbc:var(--c2)}   /* 기호 2번 — 주황 */
-.bb-go.n3{--bbc:#d6006e}     /* 기호 3번 — 마젠타 */
-.bb-go.n4{--bbc:#0b5a31}     /* 기호 4번 — 녹색 */
-@media (max-width:620px){
-  .bb-row{flex-direction:column;align-items:stretch}
-  .bb-go{flex:1;justify-content:center}
-}
-.nf-more{flex:none;font-size:12px;font-weight:800;opacity:.92;white-space:nowrap;
-  border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:3px 9px}
-@media (max-width:560px){.nf-more{display:none}}
-.nf-wrap{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:12px;
-  padding:9px max(16px,env(safe-area-inset-right)) 9px max(16px,env(safe-area-inset-left))}
-.nf-label{flex:none;background:#fff;color:#c3000e;border-radius:4px;padding:3px 9px;
-  font-weight:800;font-size:13px;letter-spacing:.08em;white-space:nowrap}
-.nf-view{flex:1;min-width:0;overflow:hidden;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 28px),transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 28px),transparent)}
-.nf-track{display:flex;width:max-content;animation:nf-roll 26s linear infinite}
-.nf-track span{white-space:nowrap;font-weight:700;font-size:15px;padding-right:72px}
-.nf-view:hover .nf-track,.nf-view:focus-within .nf-track{animation-play-state:paused}
-/* 두 벌을 이어 붙이고 절반만큼 밀면 끊김 없이 이어진다 */
-@keyframes nf-roll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (max-width:560px){
-  .nf-label{font-size:12px;padding:2px 7px}
-  .nf-track span{font-size:14px;padding-right:48px}
-}
-/* 움직임을 줄이기로 한 분에게는 흐르지 않고 그대로 보인다 (위의 animation:none 규칙) */
-
-/* 속보 띠 바로 아래, 맨 위에 두는 결선투표 안내 */
-.votebar{background:var(--cover);color:#fff;position:relative;z-index:4}
-.votebar .wrap{padding-top:12px;padding-bottom:12px;text-align:center}
-.votebar .vb-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;
-  gap:6px 20px;padding:3px 0}
-.votebar .vb-row + .vb-row{margin-top:8px;padding-top:10px;border-top:1px solid rgba(255,255,255,.16)}
-/* 둘째 줄(부위원장)은 한 단계 작게 — 지금 진행 중인 결선이 먼저 보이게 */
-.vb-row.sub .vb-when{font-size:clamp(15px,2.4vw,19px);opacity:.95}
-.vb-row.sub .vb-what{font-size:clamp(13px,1.9vw,15px);opacity:.88}
-.vb-row.sub .vb-what b{border-bottom:0}   /* 노란 줄은 지금 진행 중인 결선에만 */
-.vb-row.sub a{color:#ffd400;font-weight:800;text-decoration:none;white-space:nowrap;margin-left:10px}
-.vb-row.sub a:hover{text-decoration:underline}
-.vb-when{margin:0;font-variant-numeric:tabular-nums;letter-spacing:-.01em;
-  font-size:clamp(19px,3.4vw,27px);font-weight:900;color:#ffd400}
-.vb-when small{font-size:.62em;font-weight:700;opacity:.85;margin-left:1px}
-.vb-when .vb-dash{opacity:.7;margin:0 2px;font-weight:700}
-.vb-what{margin:0;font-size:clamp(14px,2.2vw,17px);font-weight:700;opacity:.92}
-.vb-what b{font-weight:900;color:#fff;border-bottom:3px solid #ffd400;padding-bottom:1px}
-.vb-stop{margin:0;font-size:clamp(13px,2vw,15px);font-weight:700;color:#ff8a94}
-.vb-stop b{font-weight:900;color:#ff5566}
-@media (max-width:640px){
-  /* 세로로 쌓을 때도 가운데 (stretch 라야 text-align 이 먹는다) */
-  .votebar .vb-row{flex-direction:column;align-items:stretch;gap:4px}
+/* ---------- 최상단 소식 세 칸 ----------
+   서울본부 선거 / 부위원장 선거 일정 / 위원장 선거 결과를 같은 크기로 나란히 둔다 */
+.topnews{background:var(--cover);color:#fff;position:relative;z-index:5}
+.topnews .wrap{padding-top:14px;padding-bottom:14px}
+.tn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tnc{display:flex;flex-direction:column;gap:6px;min-width:0;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.17);border-radius:12px;
+  padding:13px 15px 12px;color:#fff;text-decoration:none;
+  transition:background .14s ease,border-color .14s ease,transform .14s ease}
+.tnc:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.4);transform:translateY(-2px)}
+.tnc:focus-visible{outline:3px solid #ffd400;outline-offset:2px}
+.tn-tag{align-self:start;flex:none;border-radius:4px;padding:3px 8px;
+  font-size:11.5px;font-weight:800;letter-spacing:.04em;background:var(--tnc,#d4000f);color:#fff}
+.tn-ttl{margin:0;font-size:clamp(14.5px,1.65vw,17px);font-weight:900;line-height:1.38;
+  letter-spacing:-.02em;word-break:keep-all}
+.tn-sub{margin:0;font-size:clamp(12px,1.25vw,13px);line-height:1.55;font-weight:600;
+  opacity:.82;word-break:keep-all}
+.tn-when{margin:0;font-variant-numeric:tabular-nums;font-size:clamp(12px,1.3vw,13.5px);
+  font-weight:800;color:#ffd400;letter-spacing:-.01em}
+.tn-more{margin-top:auto;padding-top:6px;font-size:12px;font-weight:800;opacity:.78}
+.tn-stop{color:#ff8a94}
+@media (max-width:760px){
+  .tn-grid{grid-template-columns:1fr;grid-auto-rows:1fr}
+  .tnc{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:11px 13px}
+  .tn-ttl{flex:1 1 100%}
+  .tn-more{margin-top:0;padding-top:0;margin-left:auto}
 }
 
 /* 11월 27일 일부 투표소 무효 결정 안내 */
@@ -204,7 +152,7 @@ img{display:block;max-width:100%}
 .slate-fold{border-bottom:1px solid rgba(0,0,0,.18)}
 .slate-fold>summary{list-style:none;cursor:pointer;background:var(--c);color:var(--on);
   display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;
-  padding:14px max(16px,env(safe-area-inset-left));max-width:none}
+  padding:12px max(16px,env(safe-area-inset-left));max-width:none;min-height:64px}
 .slate-fold>summary::-webkit-details-marker{display:none}
 .slate-fold>summary:hover{background:var(--cd)}
 .slate-fold>summary:focus-visible{outline:3px solid #ffd400;outline-offset:-5px}
@@ -213,9 +161,10 @@ img{display:block;max-width:100%}
 .sf-no small{font-size:11px;font-weight:800;letter-spacing:.14em;opacity:.8}
 .sf-no b{font-size:30px;font-weight:900;line-height:1;letter-spacing:-.04em;color:var(--ch)}
 .slate-fold[data-n="1"] .sf-no b{color:#fff}
-/* 슬로건은 글자 대신 선본 로고 그대로. 높이만 맞추고 가로는 비율대로 */
-.sf-logo{height:clamp(30px,4.4vw,44px);width:auto;max-width:min(54vw,420px);
-  object-fit:contain;object-position:left center;flex:none}
+/* 슬로건은 글자 대신 선본 로고 그대로.
+   네 띠의 길이가 들쭉날쭉하지 않게 로고 자리를 같은 크기 상자로 잡고 그 안에 맞춘다 */
+.sf-logo{flex:none;width:clamp(124px,21vw,196px);height:clamp(28px,4vw,40px);
+  object-fit:contain;object-position:left center}
 .slate-fold[data-n="3"] .sf-logo{filter:drop-shadow(3px 2px 0 var(--c3-hi))}
 .sf-who{font-size:13.5px;font-weight:700;opacity:.85}
 .sf-tag{margin-left:auto;flex:none;font-size:11.5px;font-weight:800;letter-spacing:.02em;
@@ -535,44 +484,34 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
 </style>
 </head>
 <body>
-<a class="newsflash nf-urgent" href="seoul-injunction.html" target="_blank" rel="noopener"
-   aria-label="긴급속보: 서울중앙지법이 가처분을 전부 인용해, 중앙선거관리위원회가 서울본부 결선 찬반투표를 12월 7일 24시부로 중지한다고 통지 — 자세히 보기 (새 창)">
-  <div class="nf-wrap">
-    <b class="nf-label">緊急速報</b>
-    <div class="nf-view">
-      <div class="nf-track" aria-hidden="true">
-        <span>서울중앙지법 가처분 전부 인용 — 중앙선관위, 서울본부 결선 찬반투표를 12월 7일 24시부로 중지 통지</span>
-        <span>서울중앙지법 가처분 전부 인용 — 중앙선관위, 서울본부 결선 찬반투표를 12월 7일 24시부로 중지 통지</span>
-      </div>
-    </div>
-    <span class="nf-more" aria-hidden="true">자세히 ↗</span>
-  </div>
-</a>
-<section class="bigbanner" aria-labelledby="bb-title">
+<section class="topnews" aria-label="최신 소식">
   <div class="wrap">
-    <div class="bb-row">
-      <p class="bb-line"><span class="bb-tag">당선</span>
-        <b id="bb-title">기호 2번 양경수<span aria-hidden="true">•</span><span class="sr-only">·</span>정재범<span aria-hidden="true">•</span><span class="sr-only">·</span>엄미경 후보조 당선 <small>결선 52.63%</small></b></p>
-      <div class="bb-links">
-        <a class="bb-go n2" href="winner.html">당선자 결정 공고 보기 <span aria-hidden="true">↗</span></a>
-        <a class="bb-go n1" href="turnout.html">투표율 추이 보기 <span aria-hidden="true">↗</span></a>
-        <a class="bb-go n4" href="compare.html">1차와 결선 비교 분석 <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="votebar" aria-label="결선투표 일정">
-  <div class="wrap">
-    <div class="vb-row">
-      <p class="vb-when"><b>12.6.</b><small>(일)</small> <b>7시</b> <span class="vb-dash" aria-hidden="true">—</span>
-        <b>12.10.</b><small>(목)</small> <b>18시</b></p>
-      <p class="vb-what">총연맹<span aria-hidden="true">•</span><span class="sr-only">, </span>인천본부 임원 <b>결선투표 종료</b> · 최종 투표율 <b>52.00%</b></p>
-      <p class="vb-stop">서울본부는 법원 결정에 따라 12월 7일 24시부로 <b>중지</b></p>
-    </div>
-    <div class="vb-row sub">
-      <p class="vb-when"><b>12.9.</b><small>(수)</small> <b>0시</b> <span class="vb-dash" aria-hidden="true">—</span>
-        <b>12.22.</b><small>(화)</small> <b>24시</b></p>
-      <p class="vb-what">12기 <b>부위원장 선거운동</b> 기간 <a href="vice.html">후보 11명 보기 →</a></p>
+    <div class="tn-grid">
+
+      <a class="tnc" href="seoul-injunction.html" style="--tnc:#d4000f">
+        <span class="tn-tag">서울본부</span>
+        <p class="tn-ttl">결선 찬반투표 <span class="tn-stop">중지</span></p>
+        <p class="tn-when">12.7.(월) 24시부로</p>
+        <p class="tn-sub">서울중앙지법 가처분 전부 인용 — 중앙선관위가 중지를 통지했어요.</p>
+        <span class="tn-more" aria-hidden="true">자세히 보기 →</span>
+      </a>
+
+      <a class="tnc" href="vice.html" style="--tnc:#2d5fae">
+        <span class="tn-tag">부위원장</span>
+        <p class="tn-ttl">12기 부위원장 선거</p>
+        <p class="tn-when">12.23.(수)<span aria-hidden="true">·</span><span class="sr-only">, </span>24.(목) 투표</p>
+        <p class="tn-sub">대의원대회에서 8명을 뽑아요. 후보는 11명이에요.</p>
+        <span class="tn-more" aria-hidden="true">후보 11명 보기 →</span>
+      </a>
+
+      <a class="tnc" href="winner.html" style="--tnc:#e5700f">
+        <span class="tn-tag">당선</span>
+        <p class="tn-ttl" id="bb-title">기호 2번 양경수<span aria-hidden="true">·</span><span class="sr-only">, </span>정재범<span aria-hidden="true">·</span><span class="sr-only">, </span>엄미경</p>
+        <p class="tn-when">결선 득표율 52.63%</p>
+        <p class="tn-sub">12월 10일 18시 결선투표가 끝나 당선이 확정됐어요.</p>
+        <span class="tn-more" aria-hidden="true">당선자 결정 공고 보기 →</span>
+      </a>
+
     </div>
   </div>
 </section>
@@ -1667,7 +1606,7 @@ drawAll();
    페이지가 길어서 제목만 남기고 접음. 연 상태는 이 브라우저에 기억해 두고,
    주소에 #issues 같은 자리가 붙어 들어오면 그 칸은 열어 줌. */
 const FOLD_KEY = "kctu-fold";
-const FOLD_OPEN_DEFAULT = ["turnout", "regions", "vice", "campaign"];   // 투표율·지역본부·부위원장·주요 이슈는 처음부터 펼쳐 둠
+const FOLD_OPEN_DEFAULT = [];   // 투표율부터 직책별 비교까지 모두 접어 둔 채로 연다
 
 const foldRead = () => { try { return JSON.parse(localStorage.getItem(FOLD_KEY)) || {}; } catch (e) { return {}; } };
 const foldWrite = (s) => { try { localStorage.setItem(FOLD_KEY, JSON.stringify(s)); } catch (e) {} };
