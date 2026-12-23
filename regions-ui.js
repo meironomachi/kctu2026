@@ -1,5 +1,5 @@
 // 지역본부 선거 결과: 타일 지도를 누르면 그 지역 결과가 아래에 펼쳐진다.
-import { REGIONS, ROLE3, turnoutOf, topOf } from "./regions.js?v=8";
+import { REGIONS, ROLE3, turnoutOf, topOf } from "./regions.js?v=9";
 import { VIEWBOX, PATHS, LABELS } from "./map-paths.js?v=3";
 import { SLATE_COLORS } from "./region-colors.js?v=4";
 
@@ -140,9 +140,9 @@ function panel(r) {
             </div>
           </li>
         </ul>
-        <p class="rg-rf-note">찬성률은 <b>유효 투표수 ${num(f.valid)}표 대비</b>예요.</p>
+        <p class="rg-rf-note">찬성률은 <b>유효 투표수 ${num(f.valid)}표 대비</b>입니다.</p>
         ${f.img ? `<details class="rg-rf-orig"><summary>원본 공고 보기</summary>
-          <img src="${f.img}?v=1" alt="${esc(r.name)}지역본부 임원선거 당선자 결정 공고. 위 숫자와 같은 내용이에요." loading="lazy"></details>` : ""}
+          <img src="${f.img}?v=1" alt="${esc(r.name)}지역본부 임원선거 당선자 결정 공고. 위 숫자와 같은 내용입니다." loading="lazy"></details>` : ""}
       </div>`;
     })() : ""}
     ${r.note ? `<p class="rg-note${settled(r) ? " settled" : ""}">${esc(r.note)}</p>` : ""}
@@ -178,12 +178,12 @@ export function drawRegions() {
   const runoff = REGIONS.filter((r) => r.state === "runoff" && !r.runoff);
 
   host.innerHTML = `
-    <p class="rg-lead">16개 지역본부 가운데 <b>${done}곳</b>이 당선을 확정했어요.${
+    <p class="rg-lead">16개 지역본부 가운데 <b>${done}곳</b>이 당선을 확정했습니다.${
       runoff.length ? ` <b>${esc(runoff.map((r) => r.name).join("·"))}</b>${
-        esc(eun(runoff[runoff.length - 1].name).slice(-1))} 1위가 과반에 못 미쳐 결선 투표가 남았어요.` : ""}
-      지도에서 지역을 눌러 보세요.</p>
-    <p class="rg-hint">아래 숫자는 <b>1위 후보조 득표율</b>이에요.
-      단독 후보조만 나온 곳은 득표율이 늘 비슷해서 <b>투표율</b>을 적었어요.</p>
+        esc(eun(runoff[runoff.length - 1].name).slice(-1))} 1위가 과반에 못 미쳐 결선 투표가 남았습니다.` : ""}
+      지도에서 지역을 눌러 보십시오.</p>
+    <p class="rg-hint">아래 숫자는 <b>1위 후보조 득표율</b>입니다.
+      단독 후보조만 나온 곳은 득표율이 늘 비슷해서 <b>투표율</b>을 적었습니다.</p>
     ${drawMap()}
     <div id="rg-detail"></div>`;
 

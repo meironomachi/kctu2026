@@ -1,5 +1,5 @@
 // 개표 결과 화면: 누구나 보고, 관리자로 로그인했으면 직접 입력. 1분마다 새로 불러옴
-import { judgeFirst, judgeRunoff, headline, fromPercents } from "./results.js?v=4";
+import { judgeFirst, judgeRunoff, headline, fromPercents } from "./results.js?v=5";
 
 const SUPABASE_URL = "https://eonixnwmqpiktmcaeznf.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVvbml4bndtcXBpa3RtY2Flem5mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI3MjU3OTMsImV4cCI6MjEwODMwMTc5M30.2N_5RvUGwQUrBYEwq2EvuAoYTqa8faA9bWf2ZdDmB2U";
@@ -87,24 +87,24 @@ function draw() {
   box.dataset.state = head.kind;
   box.dataset.mock = data.mock && first.started ? "1" : "";
   box.innerHTML = `<div class="wrap">
-    ${data.mock && first.started ? '<p class="mock-band" role="note">모의 개표 · 실제 결과가 아니에요</p>' : ""}
+    ${data.mock && first.started ? '<p class="mock-band" role="note">모의 개표 · 실제 결과가 아닙니다</p>' : ""}
     <div class="res-head">
       <div><p class="res-kicker">개표 결과${data.mock && first.started ? " (모의)" : ""}</p>
         <h2 class="res-title" ${head.n ? `data-n="${head.n}"` : ""}>${esc(head.text)}</h2></div>
       ${isAdmin ? '<button class="tool res-edit" type="button" id="res-edit">결과 입력</button>' : ""}
     </div>
-    ${loadError ? '<p class="res-note">개표 결과를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p>' : ""}
+    ${loadError ? '<p class="res-note">개표 결과를 불러오지 못했습니다. 잠시 뒤 새로고침해 주십시오.</p>' : ""}
     ${first.started ? `
       ${runoff ? `<section class="res-round"><h3>결선 투표 ${runoff.final ? "<span>확정</span>" : runoff.started ? "<span class=live>개표 중</span>" : "<span>개표 전</span>"}</h3>
         ${runoff.started ? stats(data.runoff ?? {}, runoff.valid) + bars(runoff, { badge: (n) => (runoff.final && runoff.winner === n ? { cls: "won", text: "당선" } : null) })
-          : `<p class="res-note">기호 ${pair[0]}번과 ${pair[1]}번 후보조의 결선 투표 결과를 기다리고 있어요.</p>`}
+          : `<p class="res-note">기호 ${pair[0]}번과 ${pair[1]}번 후보조의 결선 투표 결과를 기다리고 있습니다.</p>`}
       </section>` : ""}
       <section class="res-round"><h3>1차 투표 ${first.final ? "<span>확정</span>" : "<span class=live>개표 중</span>"}</h3>
         ${stats(data.first ?? {}, first.valid)}
         ${bars(first, { max: 40, badge: (n) => first.final ? (first.winner === n ? { cls: "won", text: "당선" } : first.runoff?.includes(n) && !first.tie ? { cls: "run", text: "결선 진출" } : null) : null })}
       </section>
-      <p class="res-note">득표율은 ${basisText} 대비예요. 막대는 서로 견주기 좋게 1차 투표는 40%까지, 결선 투표는 100%까지로 그렸어요(결선 막대 가운데 점선이 과반선). 단독 과반 후보조가 없으면 1·2위 후보조가 결선에 올라가요. ${data.mock ? "지금 보이는 숫자는 화면을 미리 보기 위한 <b>모의 결과</b>예요." : "결과는 공식 발표를 옮겨 적은 것으로, 정확한 결과는 선거관리위원회 공고를 확인해 주세요."}${updatedAt && first.started ? ` · ${stamp(updatedAt)} 기준` : ""}</p>`
-      : `<dl class="res-stats" style="margin-top:12px"><div><dt>선거인</dt><dd>${n0(ELIGIBLE)}명</dd></div></dl><p class="res-note">개표가 시작되면 후보조별 득표와 당선·결선 여부를 여기에 보여 드려요. 단독 과반 후보조가 없으면 1·2위 후보조가 결선에 올라가요.</p>`}
+      <p class="res-note">득표율은 ${basisText} 대비입니다. 막대는 서로 견주기 좋게 1차 투표는 40%까지, 결선 투표는 100%까지로 그렸어요(결선 막대 가운데 점선이 과반선). 단독 과반 후보조가 없으면 1·2위 후보조가 결선에 올라갑니다. ${data.mock ? "지금 보이는 숫자는 화면을 미리 보기 위한 <b>모의 결과</b>입니다." : "결과는 공식 발표를 옮겨 적은 것으로, 정확한 결과는 선거관리위원회 공고를 확인해 주십시오."}${updatedAt && first.started ? ` · ${stamp(updatedAt)} 기준` : ""}</p>`
+      : `<dl class="res-stats" style="margin-top:12px"><div><dt>선거인</dt><dd>${n0(ELIGIBLE)}명</dd></div></dl><p class="res-note">개표가 시작되면 후보조별 득표와 당선·결선 여부를 여기에 보여 드립니다. 단독 과반 후보조가 없으면 1·2위 후보조가 결선에 올라갑니다.</p>`}
   </div>`;
   document.getElementById("res-edit")?.addEventListener("click", editDialog);
   drawAdminLink();
@@ -117,7 +117,7 @@ function drawAdminLink() {
   let el = document.getElementById("admin-link");
   if (!el) { el = document.createElement("span"); el.id = "admin-link"; foot.append(" · ", el); }
   el.innerHTML = signedIn
-    ? `${isAdmin ? "관리자로 로그인됨" : "관리자 권한이 없는 계정이에요"} · <button type="button" class="link-btn" id="admin-out">로그아웃</button>`
+    ? `${isAdmin ? "관리자로 로그인됨" : "관리자 권한이 없는 계정입니다"} · <button type="button" class="link-btn" id="admin-out">로그아웃</button>`
     : '<button type="button" class="link-btn" id="admin-in">관리자</button>';
   document.getElementById("admin-in")?.addEventListener("click", loginDialog);
   document.getElementById("admin-out")?.addEventListener("click", () => sb.auth.signOut());
@@ -128,7 +128,7 @@ function loginDialog() {
   dlg.className = "res-dlg";
   dlg.innerHTML = `<form method="dialog">
     <h2>관리자 로그인</h2>
-    <p class="res-help">meiro.kr과 같은 계정으로 로그인해요. 관리자 계정만 개표 결과를 입력할 수 있어요.</p>
+    <p class="res-help">meiro.kr과 같은 계정으로 로그인합니다. 관리자 계정만 개표 결과를 입력할 수 있습니다.</p>
     <label class="rf"><span>이메일</span><input name="email" type="email" required autocomplete="email"></label>
     <label class="rf"><span>비밀번호</span><input name="pw" type="password" required autocomplete="current-password"></label>
     <p class="res-msg" role="status"></p>
@@ -143,7 +143,7 @@ function loginDialog() {
     const btn = fm.querySelector("[type=submit]");
     btn.disabled = true;
     const { error } = await sb.auth.signInWithPassword({ email: fm.email.value.trim(), password: fm.pw.value });
-    if (error) { btn.disabled = false; fm.querySelector(".res-msg").textContent = "로그인하지 못했어요. 이메일과 비밀번호를 확인해 주세요."; return; }
+    if (error) { btn.disabled = false; fm.querySelector(".res-msg").textContent = "로그인하지 못했습니다. 이메일과 비밀번호를 확인해 주십시오."; return; }
     dlg.close();
   };
   dlg.showModal();
@@ -182,7 +182,7 @@ function editDialog() {
       <p class="res-help pv" id="pv-first"></p>
     </div>
     <div class="rgrid">${field("fc", "개표율 % (선택)", f.counted, 'inputmode="decimal"')}</div>
-    <label class="rcheck"><input type="checkbox" name="ff" ${f.final ? "checked" : ""}> 1차 개표 확정 (확정해야 당선·결선이 정해져요)</label>
+    <label class="rcheck"><input type="checkbox" name="ff" ${f.final ? "checked" : ""}> 1차 개표 확정 (확정해야 당선·결선이 정해집니다)</label>
     ${pair ? `<h3>결선 투표 · 기호 ${pair[0]}번 vs ${pair[1]}번</h3>
       <div class="m-votes">
         <div class="rgrid">${pair.map((n) => field(`r${n}`, who(n), r.votes?.[n])).join("")}</div>
@@ -194,8 +194,8 @@ function editDialog() {
       </div>
       <div class="rgrid">${field("rc", "개표율 % (선택)", r.counted, 'inputmode="decimal"')}</div>
       <label class="rcheck"><input type="checkbox" name="rf" ${r.final ? "checked" : ""}> 결선 개표 확정</label>`
-      : '<p class="res-help">1차를 확정했는데 단독 과반이 없으면, 저장 뒤 다시 열었을 때 결선 칸이 생겨요.</p>'}
-    <label class="rcheck mock-check"><input type="checkbox" name="mock" ${data.mock ?? mode === "pct" ? "checked" : ""}> 모의 결과로 표시 (페이지에 "모의 개표 · 실제 결과가 아니에요" 띠가 붙어요)</label>
+      : '<p class="res-help">1차를 확정했는데 단독 과반이 없으면, 저장 뒤 다시 열었을 때 결선 칸이 생깁니다.</p>'}
+    <label class="rcheck mock-check"><input type="checkbox" name="mock" ${data.mock ?? mode === "pct" ? "checked" : ""}> 모의 결과로 표시 (페이지에 "모의 개표 · 실제 결과가 아닙니다" 띠가 붙습니다)</label>
     <p class="res-msg" id="res-msg" role="status"></p>
     <div class="ractions">${data.first || data.runoff ? '<button class="tool danger" type="button" value="wipe">결과 삭제</button>' : ""}<button class="tool" type="button" value="cancel">취소</button><button class="tool primary" type="submit">저장</button></div>
   </form>`;
@@ -223,11 +223,11 @@ function editDialog() {
   // 1차·결선 결과를 모두 지워 개표 전 상태로 (행은 남기고 내용만 비움)
   const wipe = fm.querySelector("[value=wipe]");
   if (wipe) wipe.onclick = async () => {
-    if (!confirm("입력한 개표 결과(1차·결선)를 모두 지울까요? 되돌릴 수 없어요.")) return;
+    if (!confirm("입력한 개표 결과(1차·결선)를 모두 지우시겠습니까? 되돌릴 수 없습니다.")) return;
     wipe.disabled = true;
     const now = new Date().toISOString();
     const { error } = await sb.from("kctu_election").update({ data: {}, updated_at: now }).eq("id", ROW_ID);
-    if (error) { wipe.disabled = false; msg("삭제하지 못했어요. 관리자 계정으로 로그인했는지 확인해 주세요."); return; }
+    if (error) { wipe.disabled = false; msg("삭제하지 못했습니다. 관리자 계정으로 로그인했는지 확인해 주십시오."); return; }
     data = {}; updatedAt = now;
     dlg.close();
     draw();
@@ -258,7 +258,7 @@ function editDialog() {
     fm.querySelector("[type=submit]").disabled = true;
     const now = new Date().toISOString();
     const { error } = await sb.from("kctu_election").update({ data: next, updated_at: now }).eq("id", ROW_ID);
-    if (error) { fm.querySelector("[type=submit]").disabled = false; msg("저장하지 못했어요. 관리자 계정으로 로그인했는지 확인해 주세요."); return; }
+    if (error) { fm.querySelector("[type=submit]").disabled = false; msg("저장하지 못했습니다. 관리자 계정으로 로그인했는지 확인해 주십시오."); return; }
     data = next; updatedAt = now;
     dlg.close();
     draw();
