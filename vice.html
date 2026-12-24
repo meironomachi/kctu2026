@@ -78,32 +78,7 @@
 .rkey span{display:inline-flex;align-items:center;gap:5px}
 .rkey i{width:12px;height:12px;border-radius:3px;background:var(--ok)}
 .rkey i.line{width:2px;height:13px;border-radius:2px;background:var(--red)}
-/* 2차 투표 — 결과가 나오면 이 칸이 1차와 같은 막대로 바뀐다 */
 .r2{margin:0 0 22px}
-.res-h .stamp.live{background:var(--amb);color:#231c00}
-.r2-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));margin:0 0 12px}
-.r2-slate{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:14px 16px 15px}
-.r2-slate h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 9px;margin:0 0 10px;
-  padding-bottom:9px;border-bottom:1px solid var(--line);font-size:15.5px}
-.r2-slate h3 span{font-size:13px;font-weight:600;color:var(--muted)}
-.r2-slate h3 em{font-style:normal;font-weight:800;color:var(--red)}
-.r2-slate ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-.r2-slate li{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 9px}
-.r2-slate .rnm{font-size:16px;font-weight:800;letter-spacing:-.01em}
-.r2-slate .rorg{font-size:12.5px;color:var(--muted);word-break:keep-all}
-.r2v{flex:1 0 100%;font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--muted)}
-.r2-cav{margin:0 0 14px;padding:12px 15px;background:var(--soft);border-radius:11px;
-  font-size:13px;line-height:1.68;color:var(--muted);word-break:keep-all}
-.r2-cav b{color:var(--ink);font-weight:700}
-.r2-how{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:9px}
-.r2-how li{padding-left:16px;position:relative;font-size:14px;line-height:1.7;color:var(--muted);
-  word-break:keep-all}
-.r2-how li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;
-  border-radius:50%;background:var(--red)}
-.r2-how b{color:var(--ink);font-weight:700}
-.r2-wait{margin:0;padding:13px 15px;border:1px dashed var(--line);border-radius:11px;
-  font-size:13.5px;color:var(--muted);text-align:center}
-.r2-wait b{color:var(--ink);font-weight:700}
 .rclose{margin:16px 0 0;padding:14px 16px;background:var(--cover);color:#fff;border-radius:13px}
 .rclose h3{margin:0 0 7px;font-size:13px;font-weight:800;letter-spacing:.1em;color:#ffd400}
 .rclose p{margin:0;font-size:14px;line-height:1.72;word-break:keep-all;opacity:.93}
@@ -193,7 +168,7 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
   </div>
 
   <h1>12기 부위원장 선거</h1>
-  <p><span class="asof live">12월 23일 1차 투표 끝 · 24일 2차 투표 · 갱신 중</span></p>
+  <p><span class="asof">12월 24일 2차 투표 끝 · 부위원장 8명 모두 확정</span></p>
   <p class="sub">위원장·수석부위원장·사무총장 직선과 달리, 부위원장은 <b>대의원대회에서</b> 뽑습니다.
     모두 <b>8명</b>을 뽑는데 후보는 <b>11명</b>입니다.</p>
 
@@ -305,52 +280,74 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
         5위 <b>전호일</b>도 5표 차이였습니다.</p>
       <p>여성할당명부는 <b>3명</b>을 뽑아야 하는데 과반을 넘은 사람이 <b>1명</b>뿐입니다.
         나머지 네 명이 46~49%대에 몰려 있어, 2차 투표에서 <b>찬반</b>을 다시 묻게 됐습니다.</p>
-      <p>그래서 남은 <b>4자리</b>가 모두 24일 2차 투표로 넘어갔습니다.
-        아래 <a href="#round2">2차 투표</a> 칸에 누가 대상인지 정리해 뒀습니다.</p>
+      <p>그래서 남은 <b>4자리</b>가 모두 24일 2차 투표로 넘어갔고, 네 사람 모두 과반 찬성을 받았습니다.
+        아래 <a href="#round2">2차 투표 결과</a>를 보십시오.</p>
     </div>
   </section>
 
-  <section class="r2" aria-labelledby="r2-title" id="round2">
-    <div class="res-h"><h2 id="r2-title">2차 투표</h2>
-      <span class="stamp live">12.24.(목) 09시 — 15시 · 진행 예정</span></div>
+  <section class="res r2" aria-labelledby="r2-title" id="round2">
+    <div class="res-h"><h2 id="r2-title">2차 투표 결과</h2>
+      <span class="stamp">12.24.(목) 15시 07분 개표 종료</span></div>
 
-    <p class="res-lede">남은 <b>4자리</b>를 놓고 투표합니다. 1차처럼 여럿 가운데 고르는 게 아니라,
-      <b>후보 한 사람씩 찬성·반대</b>를 묻습니다.</p>
+    <p class="res-lede">남은 <b>4자리</b>를 놓고 후보 한 사람씩 찬성·반대를 물었습니다.
+      네 사람 모두 과반 찬성을 받아 <b>8자리가 모두 찼습니다</b>.</p>
 
-    <div class="r2-grid">
-      <div class="r2-slate">
-        <h3>여성할당명부 <span>남은 <em>2</em>자리</span></h3>
-        <ul>
-          <li><span class="rk">2</span><span class="rnm">전경현</span>
-            <span class="rorg">사무금융노조 KB손보CNS지부</span><span class="r2v">1차 781표 · 49.15%</span></li>
-          <li><span class="rk">3</span><span class="rnm">안명자</span>
-            <span class="rorg">공공운수노조 전국교육공무직본부</span><span class="r2v">1차 776표 · 48.84%</span></li>
-        </ul>
-      </div>
-      <div class="r2-slate">
-        <h3>일반명부 <span>남은 <em>2</em>자리</span></h3>
-        <ul>
-          <li><span class="rk">4</span><span class="rnm">이양수</span>
-            <span class="rorg">금속노조 기아자동차지부 화성지회</span><span class="r2v">1차 791표 · 49.78%</span></li>
-          <li><span class="rk">5</span><span class="rnm">전호일</span>
-            <span class="rorg">공무원노조 법원본부 수원지부</span><span class="r2v">1차 790표 · 49.72%</span></li>
-        </ul>
-      </div>
+    <p class="res-nums"><span>재적 <b>1,865</b></span><span>투표 <b>1,538</b> (82.47%)</span>
+      <span>재적 과반 933 <b>충족</b></span><span>당선선 <b>찬성 770표</b></span></p>
+
+  <div class="rs">
+    <div class="rs-h"><h3>여성할당명부</h3>
+      <span><em>2명</em> 선출 · 확정 <em>2명</em> · 남은 자리 <em>0</em></span></div>
+    <ol class="rbars">
+      <li class="win">
+        <div class="rtop"><span class="rk">4</span><span class="rnm">안명자</span>
+          <span class="rorg">공공운수노조 전국교육공무직본부</span><span class="rtag w">당선</span></div>
+        <div class="rbar" role="img" aria-label="안명자 찬성 990표, 투표자의 64.37퍼센트. 당선선은 50퍼센트인 770표."><i style="--w:64.37"></i></div>
+        <div class="rfoot"><b>찬성 990표</b> <span>64.37%</span> <span class="gap up">당선선 +220표</span></div>
+      </li>
+      <li class="win">
+        <div class="rtop"><span class="rk">5</span><span class="rnm">전경현</span>
+          <span class="rorg">사무금융노조 KB손보CNS지부</span><span class="rtag w">당선</span></div>
+        <div class="rbar" role="img" aria-label="전경현 찬성 975표, 투표자의 63.39퍼센트. 당선선은 50퍼센트인 770표."><i style="--w:63.39"></i></div>
+        <div class="rfoot"><b>찬성 975표</b> <span>63.39%</span> <span class="gap up">당선선 +205표</span></div>
+      </li>
+    </ol>
+  </div>
+  <div class="rs">
+    <div class="rs-h"><h3>일반명부</h3>
+      <span><em>2명</em> 선출 · 확정 <em>2명</em> · 남은 자리 <em>0</em></span></div>
+    <ol class="rbars">
+      <li class="win">
+        <div class="rtop"><span class="rk">1</span><span class="rnm">전호일</span>
+          <span class="rorg">공무원노조 법원본부 수원지부</span><span class="rtag w">당선</span></div>
+        <div class="rbar" role="img" aria-label="전호일 찬성 903표, 투표자의 58.71퍼센트. 당선선은 50퍼센트인 770표."><i style="--w:58.71"></i></div>
+        <div class="rfoot"><b>찬성 903표</b> <span>58.71%</span> <span class="gap up">당선선 +133표</span></div>
+      </li>
+      <li class="win">
+        <div class="rtop"><span class="rk">4</span><span class="rnm">이양수</span>
+          <span class="rorg">금속노조 기아자동차지부 화성지회</span><span class="rtag w">당선</span></div>
+        <div class="rbar" role="img" aria-label="이양수 찬성 913표, 투표자의 59.36퍼센트. 당선선은 50퍼센트인 770표."><i style="--w:59.36"></i></div>
+        <div class="rfoot"><b>찬성 913표</b> <span>59.36%</span> <span class="gap up">당선선 +143표</span></div>
+      </li>
+    </ol>
+  </div>
+
+    <p class="res-note">당선선은 그날 투표한 사람 수의 과반입니다. 1차는 1,589명이 투표해 795표,
+      2차는 1,538명이 투표해 <b>770표</b>였습니다. 찬반투표라 막대는 <b>찬성 비율</b>이고,
+      한가운데 붉은 선이 당선선(50%)입니다.</p>
+
+    <div class="rclose">
+      <h3>눈여겨볼 것</h3>
+      <p>1차에서 아슬아슬했던 네 사람이 2차에서는 모두 <b>당선선을 130표 이상</b> 넘겼습니다.
+        1차에서 4표가 모자랐던 <b>이양수</b>는 찬성 913표(+143), 5표가 모자랐던 <b>전호일</b>은 찬성 903표(+133)입니다.</p>
+      <p>여성할당명부는 1차 순위가 뒤집혔습니다. 1차에서는 전경현(781)이 안명자(776)보다 앞섰는데,
+        2차에서는 <b>안명자</b>가 찬성 990표로 가장 많았습니다. 다만 2차는 후보끼리 겨루는 투표가 아니라
+        한 사람씩 찬반을 묻는 투표라, 순위 자체에 당락이 걸려 있지는 않습니다.</p>
+      <p>투표율은 1차 85.20%에서 2차 <b>82.47%</b>로 조금 내렸지만 재적 과반(933명)은 넉넉히 넘겼습니다.</p>
+      <p>숫자는 민주노총 중앙선거관리위원회 집계록을 그대로 옮긴 것입니다.
+        집계록에 적힌 득표율 4개가 모두 투표자 1,538명 기준과 소수점 둘째 자리까지 맞는 것을 확인했습니다.
+        후보 이름 앞의 번호는 순위가 아니라 집계록에 적힌 기호입니다.</p>
     </div>
-
-    <p class="r2-cav">득표가 많은 순서로 남은 자리 수만큼을 올린 것이라, <b>규정대로라면</b> 이 네 사람입니다.
-      <b>최종 대상자와 방식은 중앙선거관리위원회 공고로 확정</b>되니 공고를 확인해 주십시오.</p>
-
-    <ul class="r2-how">
-      <li><b>당선선은 다시 정해집니다.</b> 1차의 795표가 그대로 쓰이지 않습니다.
-        24일에 투표한 사람 수의 과반이 그날의 당선선입니다.</li>
-      <li><b>재적 과반이 투표해야 합니다.</b> 투표한 대의원이 재적 1,865명의 과반(933명)에
-        못 미치면 찬성을 많이 받아도 당선이 되지 않습니다.</li>
-      <li><b>자리가 빌 수 있습니다.</b> 과반 찬성을 받은 사람이 없으면 그 자리는
-        <b>당선자 없음</b>으로 정해집니다.</li>
-    </ul>
-
-    <p class="r2-wait">15시에 투표가 끝나고 집계록이 나오면 <b>1차와 같은 방식으로</b> 이 자리에 올립니다.</p>
   </section>
 
   <section class="when" aria-labelledby="when-title">
@@ -359,9 +356,9 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
       <li><span class="lab done">1차 끝</span>
         <b>12월 23일 (수) 09시 — 18시</b>
         <small>투표 1,589명 (85.20%) · 8자리 중 4명 확정</small></li>
-      <li><span class="lab n2">2차</span>
+      <li><span class="lab done">2차 끝</span>
         <b>12월 24일 (목) 09시 — 15시</b>
-        <small>남은 <b>4자리</b>를 놓고 후보마다 찬성·반대를 묻습니다</small></li>
+        <small>투표 1,538명 (82.47%) · 남은 4자리 모두 확정 · <b>부위원장 8명 완료</b></small></li>
     </ul>
     <p class="meta"><span>투표 방법 <b>비집합 모바일 투표</b></span>
       <span>뽑는 수 <b>부위원장 8명</b> (일반명부 5 · 여성할당명부 3)</span>
