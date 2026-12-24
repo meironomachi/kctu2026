@@ -53,7 +53,9 @@
 .rtop{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 9px;margin:0 0 7px}
 .rk{flex:none;display:grid;place-items:center;min-width:21px;height:21px;padding:0 5px;border-radius:6px;
   background:var(--soft);color:var(--muted);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
-.rbars li.win .rk{background:var(--ok);color:#fff}
+.rk.g1{background:var(--g1)} .rk.g2{background:var(--g2)} .rk.g3{background:var(--g3)}
+.rk.g4{background:var(--g4)} .rk.g5{background:var(--g5)} .rk.g6{background:var(--g6)}
+.rk[class*=" g"]{color:var(--gink,#fff)}
 .rtop .rnm{font-size:16px;font-weight:800;letter-spacing:-.01em}
 .rtop .rorg{font-size:12.5px;color:var(--muted);word-break:keep-all}
 .rtag{margin-left:auto;flex:none;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800;
@@ -79,7 +81,54 @@
 .rkey i{width:12px;height:12px;border-radius:3px;background:var(--ok)}
 .rkey i.line{width:2px;height:13px;border-radius:2px;background:var(--red)}
 .r2{margin:0 0 22px}
+/* 1차·2차 한 표 — 칸을 숨기지 않고, 좁아지면 숫자 아래로 비율이 내려간다 */
+.vt-sec{margin:0 0 22px}
+.vt{width:100%;max-width:760px;border-collapse:collapse;font-variant-numeric:tabular-nums;
+  table-layout:auto;margin:0 0 12px}
+.vt caption{text-align:left;font-size:13px;color:var(--muted);padding:0 0 9px;word-break:keep-all}
+.vt th,.vt td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.vt thead th{font-size:12px;font-weight:800;color:var(--muted);border-bottom:2px solid var(--ink);
+  line-height:1.35;word-break:keep-all}
+.vt thead th small{display:block;font-size:11px;font-weight:600;opacity:.85;margin-top:2px}
+.vt .vt-r{text-align:right}
+.vt .vt-no{width:1%;white-space:nowrap;padding-right:2px}
+.vt-grp th{padding:13px 6px 7px;border-bottom:1px solid var(--line);
+  font-size:13.5px;font-weight:900;letter-spacing:-.01em;color:var(--ink)}
+.vt-grp th span{font-weight:700;color:var(--muted);font-size:12px;margin-left:6px}
+.vt-chip{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:7px;
+  font-size:12.5px;font-weight:900;color:var(--gink,#fff);background:var(--vc,#6b7280)}
+.vt-nm b{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.vt-org{display:block;font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:1px;
+  word-break:keep-all}
+.vt-won{display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;
+  background:var(--okbg);color:var(--ok);font-size:10.5px;font-weight:800;white-space:nowrap;
+  vertical-align:2px}
+.vt .vt-r b{font-size:15px;font-weight:800}
+/* 좁아지면 비율이 득표수 아래로 내려가 가로로 넘치지 않는다 */
+.vt-p{font-size:12px;color:var(--muted);white-space:nowrap}
+@media (max-width:560px){
+  .vt th,.vt td{padding:9px 4px}
+  .vt-p{display:block;margin-top:1px}
+  .vt-org{display:none}            /* 아주 좁으면 이름만 — 소속은 위 막대 칸에 있다 */
+}
+.vt-x{color:var(--muted);opacity:.6}
+.vt tr.out .vt-nm b{font-weight:700;color:var(--muted)}
+.vt tr.out .vt-r b{font-weight:700;color:var(--muted)}
+.vt tfoot td{border-bottom:0;padding-top:11px;font-size:12px;line-height:1.65;
+  color:var(--muted);word-break:keep-all}
+/* 기호 색 — 읽기 쉬우라고 붙인 것이고 선관위가 정한 상징색이 아니다 */
+:root{--g1:#b5322e;--g2:#a0631f;--g3:#1e6b4f;--g4:#1f5d9e;--g5:#4b3f9e;--g6:#8a3a74;
+  --gink:#fff}
+.vt-chip.c1{--vc:var(--g1)} .vt-chip.c2{--vc:var(--g2)} .vt-chip.c3{--vc:var(--g3)}
+.vt-chip.c4{--vc:var(--g4)} .vt-chip.c5{--vc:var(--g5)} .vt-chip.c6{--vc:var(--g6)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--g1:#f08a84;--g2:#e0a94e;--g3:#4fba8a;--g4:#5fa8e8;--g5:#9a90e8;--g6:#d986bd;--gink:#15171c}
+}
+:root[data-theme="dark"]{--g1:#f08a84;--g2:#e0a94e;--g3:#4fba8a;--g4:#5fa8e8;--g5:#9a90e8;--g6:#d986bd;--gink:#15171c}
+
 .rclose{margin:16px 0 0;padding:14px 16px;background:var(--cover);color:#fff;border-radius:13px}
+/* 늘 어두운 상자라, 링크가 본문 색을 물려받으면 밝은 쪽에서 읽히지 않는다 */
+.rclose a{color:#ffd400;text-underline-offset:3px}
 .rclose h3{margin:0 0 7px;font-size:13px;font-weight:800;letter-spacing:.1em;color:#ffd400}
 .rclose p{margin:0;font-size:14px;line-height:1.72;word-break:keep-all;opacity:.93}
 .rclose p + p{margin-top:8px}
@@ -175,6 +224,7 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
   <section class="res" aria-labelledby="res-title">
     <div class="res-h"><h2 id="res-title">1차 투표 결과</h2>
       <span class="stamp">12.23. 집계록</span></div>
+    <p class="res-lede"><a href="#all">1차·2차를 한 표로 보기 →</a></p>
 
     <p class="res-lede">8자리 가운데 <b>4명</b>이 1차에서 정해졌습니다.
       여성할당명부에서 <b>엄미야</b>, 일반명부에서 <b>박정훈·진기영·김호정</b>입니다.
@@ -196,31 +246,31 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
       <span><em>3명</em> 선출 · 1차 확정 <em>1명</em> · 남은 자리 <em>2</em></span></div>
     <ol class="rbars">
       <li class="win">
-        <div class="rtop"><span class="rk">1</span><span class="rnm">엄미야</span>
+        <div class="rtop"><span class="rk g3">3</span><span class="rnm">엄미야</span>
           <span class="rorg">금속노조 경기지부</span><span class="rtag w">당선</span></div>
         <div class="rbar" role="img" aria-label="엄미야 818표, 투표자의 51.48퍼센트. 당선선은 50퍼센트인 795표."><i style="--w:51.48"></i></div>
         <div class="rfoot"><b>818표</b> <span>51.48%</span> <span class="gap up">당선선 +23표</span></div>
       </li>
       <li class="">
-        <div class="rtop"><span class="rk">2</span><span class="rnm">전경현</span>
+        <div class="rtop"><span class="rk g5">5</span><span class="rnm">전경현</span>
           <span class="rorg">사무금융노조 KB손보CNS지부</span><span class="rtag n">2차 대상</span></div>
         <div class="rbar" role="img" aria-label="전경현 781표, 투표자의 49.15퍼센트. 당선선은 50퍼센트인 795표."><i style="--w:49.15"></i></div>
         <div class="rfoot"><b>781표</b> <span>49.15%</span> <span class="gap dn">당선선 -14표</span></div>
       </li>
       <li class="">
-        <div class="rtop"><span class="rk">3</span><span class="rnm">안명자</span>
+        <div class="rtop"><span class="rk g4">4</span><span class="rnm">안명자</span>
           <span class="rorg">공공운수노조 전국교육공무직본부</span><span class="rtag n">2차 대상</span></div>
         <div class="rbar" role="img" aria-label="안명자 776표, 투표자의 48.84퍼센트. 당선선은 50퍼센트인 795표."><i style="--w:48.84"></i></div>
         <div class="rfoot"><b>776표</b> <span>48.84%</span> <span class="gap dn">당선선 -19표</span></div>
       </li>
       <li class="">
-        <div class="rtop"><span class="rk">4</span><span class="rnm">이미선</span>
+        <div class="rtop"><span class="rk g2">2</span><span class="rnm">이미선</span>
           <span class="rorg">서비스연맹 전국학교비정규직노동조합</span></div>
         <div class="rbar" role="img" aria-label="이미선 757표, 투표자의 47.64퍼센트. 당선선은 50퍼센트인 795표."><i style="--w:47.64"></i></div>
         <div class="rfoot"><b>757표</b> <span>47.64%</span> <span class="gap dn">당선선 -38표</span></div>
       </li>
       <li class="">
-        <div class="rtop"><span class="rk">5</span><span class="rnm">김은형</span>
+        <div class="rtop"><span class="rk g1">1</span><span class="rnm">김은형</span>
           <span class="rorg">금속노조 경남지부</span></div>
         <div class="rbar" role="img" aria-label="김은형 741표, 투표자의 46.63퍼센트. 당선선은 50퍼센트인 795표."><i style="--w:46.63"></i></div>
         <div class="rfoot"><b>741표</b> <span>46.63%</span> <span class="gap dn">당선선 -54표</span></div>
@@ -232,37 +282,37 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
       <span><em>5명</em> 선출 · 1차 확정 <em>3명</em> · 남은 자리 <em>2</em></span></div>
     <ol class="rbars">
       <li class="win">
-        <div class="rtop"><span class="rk">1</span><span class="rnm">박정훈</span>
+        <div class="rtop"><span class="rk g2">2</span><span class="rnm">박정훈</span>
           <span class="rorg">공공운수노조 라이더유니온지부</span><span class="rtag w">당선</span></div>
         <div class="rbar" role="img" aria-label="박정훈 977표, 투표자의 61.49퍼센트. 당선선은 50퍼센트인 795표."><i style="--w:61.49"></i></div>
         <div class="rfoot"><b>977표</b> <span>61.49%</span> <span class="gap up">당선선 +182표</span></div>
       </li>
       <li class="win">
-        <div class="rtop"><span class="rk">2</span><span class="rnm">진기영</span>
+        <div class="rtop"><span class="rk g5">5</span><span class="rnm">진기영</span>
           <span class="rorg">공공운수노조 전국건설엔지니어링지부</span><span class="rtag w">당선</span></div>
         <div class="rbar" role="img" aria-label="진기영 891표, 투표자의 56.07퍼센트. 당선선은 50퍼센트인 795표."><i style="--w:56.07"></i></div>
         <div class="rfoot"><b>891표</b> <span>56.07%</span> <span class="gap up">당선선 +96표</span></div>
       </li>
       <li class="win">
-        <div class="rtop"><span class="rk">3</span><span class="rnm">김호정</span>
+        <div class="rtop"><span class="rk g3">3</span><span class="rnm">김호정</span>
           <span class="rorg">사무금융노조</span><span class="rtag w">당선</span></div>
         <div class="rbar" role="img" aria-label="김호정 799표, 투표자의 50.28퍼센트. 당선선은 50퍼센트인 795표."><i style="--w:50.28"></i></div>
         <div class="rfoot"><b>799표</b> <span>50.28%</span> <span class="gap up">당선선 +4표</span></div>
       </li>
       <li class="">
-        <div class="rtop"><span class="rk">4</span><span class="rnm">이양수</span>
+        <div class="rtop"><span class="rk g4">4</span><span class="rnm">이양수</span>
           <span class="rorg">금속노조 기아자동차지부 화성지회</span><span class="rtag n">2차 대상</span></div>
         <div class="rbar" role="img" aria-label="이양수 791표, 투표자의 49.78퍼센트. 당선선은 50퍼센트인 795표."><i style="--w:49.78"></i></div>
         <div class="rfoot"><b>791표</b> <span>49.78%</span> <span class="gap dn">당선선 -4표</span></div>
       </li>
       <li class="">
-        <div class="rtop"><span class="rk">5</span><span class="rnm">전호일</span>
+        <div class="rtop"><span class="rk g1">1</span><span class="rnm">전호일</span>
           <span class="rorg">공무원노조 법원본부 수원지부</span><span class="rtag n">2차 대상</span></div>
         <div class="rbar" role="img" aria-label="전호일 790표, 투표자의 49.72퍼센트. 당선선은 50퍼센트인 795표."><i style="--w:49.72"></i></div>
         <div class="rfoot"><b>790표</b> <span>49.72%</span> <span class="gap dn">당선선 -5표</span></div>
       </li>
       <li class="">
-        <div class="rtop"><span class="rk">6</span><span class="rnm">김태훈</span>
+        <div class="rtop"><span class="rk g6">6</span><span class="rnm">김태훈</span>
           <span class="rorg">공공운수노조 국민연금지부</span></div>
         <div class="rbar" role="img" aria-label="김태훈 710표, 투표자의 44.68퍼센트. 당선선은 50퍼센트인 795표."><i style="--w:44.68"></i></div>
         <div class="rfoot"><b>710표</b> <span>44.68%</span> <span class="gap dn">당선선 -85표</span></div>
@@ -275,6 +325,9 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
 
     <div class="rclose">
       <h3>눈여겨볼 것</h3>
+      <p>후보 이름 앞의 번호는 순위가 아니라 <b>기호</b>입니다 (12월 24일 투표 결과 공고 기준).
+        줄 차례가 득표순이라, 위에서부터 많이 받은 순서입니다.</p>
+
       <p>일반명부 3위와 4위는 <b>8표</b> 차이였습니다. 그 사이에 당선선 795표가 놓였습니다.
         <b>김호정</b>은 4표를 더 받아 1차에서 당선됐고, <b>이양수</b>는 4표가 모자랐습니다.
         5위 <b>전호일</b>도 5표 차이였습니다.</p>
@@ -300,13 +353,13 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
       <span><em>2명</em> 선출 · 확정 <em>2명</em> · 남은 자리 <em>0</em></span></div>
     <ol class="rbars">
       <li class="win">
-        <div class="rtop"><span class="rk">4</span><span class="rnm">안명자</span>
+        <div class="rtop"><span class="rk g4">4</span><span class="rnm">안명자</span>
           <span class="rorg">공공운수노조 전국교육공무직본부</span><span class="rtag w">당선</span></div>
         <div class="rbar" role="img" aria-label="안명자 찬성 990표, 투표자의 64.37퍼센트. 당선선은 50퍼센트인 770표."><i style="--w:64.37"></i></div>
         <div class="rfoot"><b>찬성 990표</b> <span>64.37%</span> <span class="gap up">당선선 +220표</span></div>
       </li>
       <li class="win">
-        <div class="rtop"><span class="rk">5</span><span class="rnm">전경현</span>
+        <div class="rtop"><span class="rk g5">5</span><span class="rnm">전경현</span>
           <span class="rorg">사무금융노조 KB손보CNS지부</span><span class="rtag w">당선</span></div>
         <div class="rbar" role="img" aria-label="전경현 찬성 975표, 투표자의 63.39퍼센트. 당선선은 50퍼센트인 770표."><i style="--w:63.39"></i></div>
         <div class="rfoot"><b>찬성 975표</b> <span>63.39%</span> <span class="gap up">당선선 +205표</span></div>
@@ -318,13 +371,13 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
       <span><em>2명</em> 선출 · 확정 <em>2명</em> · 남은 자리 <em>0</em></span></div>
     <ol class="rbars">
       <li class="win">
-        <div class="rtop"><span class="rk">1</span><span class="rnm">전호일</span>
+        <div class="rtop"><span class="rk g1">1</span><span class="rnm">전호일</span>
           <span class="rorg">공무원노조 법원본부 수원지부</span><span class="rtag w">당선</span></div>
         <div class="rbar" role="img" aria-label="전호일 찬성 903표, 투표자의 58.71퍼센트. 당선선은 50퍼센트인 770표."><i style="--w:58.71"></i></div>
         <div class="rfoot"><b>찬성 903표</b> <span>58.71%</span> <span class="gap up">당선선 +133표</span></div>
       </li>
       <li class="win">
-        <div class="rtop"><span class="rk">4</span><span class="rnm">이양수</span>
+        <div class="rtop"><span class="rk g4">4</span><span class="rnm">이양수</span>
           <span class="rorg">금속노조 기아자동차지부 화성지회</span><span class="rtag w">당선</span></div>
         <div class="rbar" role="img" aria-label="이양수 찬성 913표, 투표자의 59.36퍼센트. 당선선은 50퍼센트인 770표."><i style="--w:59.36"></i></div>
         <div class="rfoot"><b>찬성 913표</b> <span>59.36%</span> <span class="gap up">당선선 +143표</span></div>
@@ -346,8 +399,116 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
       <p>투표율은 1차 85.20%에서 2차 <b>82.47%</b>로 조금 내렸지만 재적 과반(933명)은 넉넉히 넘겼습니다.</p>
       <p>숫자는 민주노총 중앙선거관리위원회 집계록을 그대로 옮긴 것입니다.
         집계록에 적힌 득표율 4개가 모두 투표자 1,538명 기준과 소수점 둘째 자리까지 맞는 것을 확인했습니다.
-        후보 이름 앞의 번호는 순위가 아니라 집계록에 적힌 기호입니다.</p>
+        후보 이름 앞의 번호는 순위가 아니라 <b>기호</b>입니다. 줄 차례가 득표순입니다.
+        두 차수를 함께 보시려면 아래 <a href="#all">1차·2차 한눈에</a> 표를 보십시오.</p>
     </div>
+  </section>
+
+  <section class="res vt-sec" aria-labelledby="vt-title" id="all">
+    <div class="res-h"><h2 id="vt-title">1차·2차 한눈에</h2>
+      <span class="stamp">12.24. 투표 결과 공고</span></div>
+
+    <p class="res-lede">중앙선거관리위원회가 12월 24일 낸 <b>투표 결과 공고</b>를 그대로 옮긴 표입니다.
+      차례는 공고와 같이 <b>기호 순</b>입니다.</p>
+
+    <table class="vt">
+      <caption>민주노총 12기 부위원장 선거 투표 결과 — 재적 1,865명</caption>
+      <thead><tr>
+        <th scope="col" class="vt-no">기호</th><th scope="col">이름</th>
+        <th scope="col" class="vt-r">1차 투표 <small>1,589명 · 85.20%</small></th>
+        <th scope="col" class="vt-r">2차 투표 <small>1,538명 · 82.47%</small></th>
+      </tr></thead>
+      <tbody>
+        <tr class="vt-grp"><th scope="colgroup" colspan="4">여성할당명부
+          <span>3명 선출</span></th></tr>
+        <tr class="out">
+          <td class="vt-no"><span class="vt-chip c1">1</span></td>
+          <td class="vt-nm"><b>김은형</b>
+            <span class="vt-org">금속노조 경남지부</span></td>
+          <td class="vt-r"><b>741</b> <span class="vt-p">46.63%</span></td>
+          <td class="vt-r"><span class="vt-x" aria-label="해당 없음">—</span></td>
+        </tr>
+        <tr class="out">
+          <td class="vt-no"><span class="vt-chip c2">2</span></td>
+          <td class="vt-nm"><b>이미선</b>
+            <span class="vt-org">서비스연맹 전국학교비정규직노동조합</span></td>
+          <td class="vt-r"><b>757</b> <span class="vt-p">47.64%</span></td>
+          <td class="vt-r"><span class="vt-x" aria-label="해당 없음">—</span></td>
+        </tr>
+        <tr class="win">
+          <td class="vt-no"><span class="vt-chip c3">3</span></td>
+          <td class="vt-nm"><b>엄미야</b><span class="vt-won">1차 당선</span>
+            <span class="vt-org">금속노조 경기지부</span></td>
+          <td class="vt-r"><b>818</b> <span class="vt-p">51.48%</span></td>
+          <td class="vt-r"><span class="vt-x" aria-label="해당 없음">—</span></td>
+        </tr>
+        <tr class="win">
+          <td class="vt-no"><span class="vt-chip c4">4</span></td>
+          <td class="vt-nm"><b>안명자</b><span class="vt-won">2차 당선</span>
+            <span class="vt-org">공공운수노조 전국교육공무직본부</span></td>
+          <td class="vt-r"><b>776</b> <span class="vt-p">48.84%</span></td>
+          <td class="vt-r"><b>990</b> <span class="vt-p">64.37%</span></td>
+        </tr>
+        <tr class="win">
+          <td class="vt-no"><span class="vt-chip c5">5</span></td>
+          <td class="vt-nm"><b>전경현</b><span class="vt-won">2차 당선</span>
+            <span class="vt-org">사무금융노조 KB손보CNS지부</span></td>
+          <td class="vt-r"><b>781</b> <span class="vt-p">49.15%</span></td>
+          <td class="vt-r"><b>975</b> <span class="vt-p">63.39%</span></td>
+        </tr>
+      </tbody>
+      <tbody>
+        <tr class="vt-grp"><th scope="colgroup" colspan="4">일반명부
+          <span>5명 선출</span></th></tr>
+        <tr class="win">
+          <td class="vt-no"><span class="vt-chip c1">1</span></td>
+          <td class="vt-nm"><b>전호일</b><span class="vt-won">2차 당선</span>
+            <span class="vt-org">공무원노조 법원본부 수원지부</span></td>
+          <td class="vt-r"><b>790</b> <span class="vt-p">49.72%</span></td>
+          <td class="vt-r"><b>903</b> <span class="vt-p">58.71%</span></td>
+        </tr>
+        <tr class="win">
+          <td class="vt-no"><span class="vt-chip c2">2</span></td>
+          <td class="vt-nm"><b>박정훈</b><span class="vt-won">1차 당선</span>
+            <span class="vt-org">공공운수노조 라이더유니온지부</span></td>
+          <td class="vt-r"><b>977</b> <span class="vt-p">61.49%</span></td>
+          <td class="vt-r"><span class="vt-x" aria-label="해당 없음">—</span></td>
+        </tr>
+        <tr class="win">
+          <td class="vt-no"><span class="vt-chip c3">3</span></td>
+          <td class="vt-nm"><b>김호정</b><span class="vt-won">1차 당선</span>
+            <span class="vt-org">사무금융노조</span></td>
+          <td class="vt-r"><b>799</b> <span class="vt-p">50.28%</span></td>
+          <td class="vt-r"><span class="vt-x" aria-label="해당 없음">—</span></td>
+        </tr>
+        <tr class="win">
+          <td class="vt-no"><span class="vt-chip c4">4</span></td>
+          <td class="vt-nm"><b>이양수</b><span class="vt-won">2차 당선</span>
+            <span class="vt-org">금속노조 기아자동차지부 화성지회</span></td>
+          <td class="vt-r"><b>791</b> <span class="vt-p">49.78%</span></td>
+          <td class="vt-r"><b>913</b> <span class="vt-p">59.36%</span></td>
+        </tr>
+        <tr class="win">
+          <td class="vt-no"><span class="vt-chip c5">5</span></td>
+          <td class="vt-nm"><b>진기영</b><span class="vt-won">1차 당선</span>
+            <span class="vt-org">공공운수노조 전국건설엔지니어링지부</span></td>
+          <td class="vt-r"><b>891</b> <span class="vt-p">56.07%</span></td>
+          <td class="vt-r"><span class="vt-x" aria-label="해당 없음">—</span></td>
+        </tr>
+        <tr class="out">
+          <td class="vt-no"><span class="vt-chip c6">6</span></td>
+          <td class="vt-nm"><b>김태훈</b>
+            <span class="vt-org">공공운수노조 국민연금지부</span></td>
+          <td class="vt-r"><b>710</b> <span class="vt-p">44.68%</span></td>
+          <td class="vt-r"><span class="vt-x" aria-label="해당 없음">—</span></td>
+        </tr>
+      </tbody>
+      <tfoot><tr><td colspan="4">1차 당선선 795표 · 2차 당선선 770표
+        (그날 투표한 사람 수의 과반). 2차 칸의 &mdash; 는 그 차수에 투표 대상이 아니었다는 뜻입니다.</td></tr></tfoot>
+    </table>
+
+    <p class="res-note">기호 옆 색은 표를 읽기 쉬우라고 <b>저희가 붙인 것</b>이며,
+      선관위가 정한 상징색이 아닙니다. 같은 기호라도 명부가 다르면 다른 사람입니다.</p>
   </section>
 
   <section class="when" aria-labelledby="when-title">
@@ -477,7 +638,9 @@ h1{margin:6px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:-.02em}
   </details>
 
   <p class="note">출처: 민주노총 중앙선거관리위원회 '민주노총 12기 부위원장 선거일정 공고'(2026년 12월 3일)와
-  '후보자 확정 공고'(2026년 12월 8일). 투표 방식 설명은 민주노총 선거관리규정을 옮긴 것입니다.
+  '후보자 확정 공고'(2026년 12월 8일), <b>'투표 결과 공고'(2026년 12월 24일)</b>.
+  1차·2차 득표수와 기호는 투표 결과 공고를, 그에 앞선 숫자는 개표 집계록을 옮긴 것입니다.
+  투표 방식 설명은 민주노총 선거관리규정을 옮긴 것입니다.
   이 페이지는 meiro.kr에서 만든 <b>비공식</b> 특보로, 민주노총이나 선거관리위원회와 관계가 없고
   특정 후보를 지지하지 않습니다.
   공식 자료는 민주노총 중앙선거관리위원회의

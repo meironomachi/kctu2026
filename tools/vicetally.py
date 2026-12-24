@@ -18,28 +18,29 @@
 import sys
 
 # 차수 -> {mode, jeok 재적 선거인수, tu 총 투표자 수, slates}
-# slates: (명부 이름, 뽑을 자리, [(이름, 득표(2차면 찬성표), 집계록 득표율, 집계록에 적힌 번호, 소속)])
+# slates: (명부 이름, 뽑을 자리, [(이름, 득표(2차면 찬성표), 집계록 득표율, 기호, 소속)])
+# 기호는 12월 24일 중앙선관위 '투표 결과 공고' 에 적힌 번호. 줄 차례는 득표가 많은 순이다
 ROUNDS = {}
 
 ROUNDS[1] = dict(mode="pick", jeok=1865, tu=1589, slates=[
     ("여성할당명부", 3, [
-        ("엄미야", 818, 51.48, 1, "금속노조 경기지부"),
-        ("전경현", 781, 49.15, 2, "사무금융노조 KB손보CNS지부"),
-        ("안명자", 776, 48.84, 3, "공공운수노조 전국교육공무직본부"),
-        ("이미선", 757, 47.64, 4, "서비스연맹 전국학교비정규직노동조합"),
-        ("김은형", 741, 46.63, 5, "금속노조 경남지부"),
+        ("엄미야", 818, 51.48, 3, "금속노조 경기지부"),
+        ("전경현", 781, 49.15, 5, "사무금융노조 KB손보CNS지부"),
+        ("안명자", 776, 48.84, 4, "공공운수노조 전국교육공무직본부"),
+        ("이미선", 757, 47.64, 2, "서비스연맹 전국학교비정규직노동조합"),
+        ("김은형", 741, 46.63, 1, "금속노조 경남지부"),
     ]),
     ("일반명부", 5, [
-        ("박정훈", 977, 61.49, 1, "공공운수노조 라이더유니온지부"),
-        ("진기영", 891, 56.07, 2, "공공운수노조 전국건설엔지니어링지부"),
+        ("박정훈", 977, 61.49, 2, "공공운수노조 라이더유니온지부"),
+        ("진기영", 891, 56.07, 5, "공공운수노조 전국건설엔지니어링지부"),
         ("김호정", 799, 50.28, 3, "사무금융노조"),
         ("이양수", 791, 49.78, 4, "금속노조 기아자동차지부 화성지회"),
-        ("전호일", 790, 49.72, 5, "공무원노조 법원본부 수원지부"),
+        ("전호일", 790, 49.72, 1, "공무원노조 법원본부 수원지부"),
         ("김태훈", 710, 44.68, 6, "공공운수노조 국민연금지부"),
     ]),
 ])
 
-# 2차는 1차에서 안 찬 자리만 다시 묻는 찬반투표. 번호는 순위가 아니라 집계록의 기호
+# 2차는 1차에서 안 찬 자리만 다시 묻는 찬반투표
 ROUNDS[2] = dict(mode="yesno", jeok=1865, tu=1538, slates=[
     ("여성할당명부", 2, [
         ("안명자", 990, 64.37, 4, "공공운수노조 전국교육공무직본부"),
@@ -111,6 +112,44 @@ def html(r, line):
     return "\n".join(out)
 
 
+def table():
+    """1차·2차를 한 표로. 12.24. 중앙선관위 '투표 결과 공고' 와 같은 차례(기호 순)."""
+    r1, r2 = ROUNDS[1], ROUNDS[2]
+    line1, line2 = r1["tu"] // 2 + 1, r2["tu"] // 2 + 1
+    seats = dict((t, n) for t, n, _ in r1["slates"])
+    out = [f'''<table class="vt">
+  <caption>민주노총 12기 부위원장 선거 투표 결과 — 재적 {r1['jeok']:,}명</caption>
+  <thead><tr>
+    <th scope="col" class="vt-no">기호</th><th scope="col">이름</th>
+    <th scope="col" class="vt-r">1차 투표 <small>{r1['tu']:,}명 · {r1['tu']/r1['jeok']*100:.2f}%</small></th>
+    <th scope="col" class="vt-r">2차 투표 <small>{r2['tu']:,}명 · {r2['tu']/r2['jeok']*100:.2f}%</small></th>
+  </tr></thead>''']
+    for title, _, cands in r1["slates"]:
+        two = {c[0]: c for _, _, cs in r2["slates"] for c in cs}
+        rows = sorted(cands, key=lambda c: c[3])          # 공고와 같이 기호 순
+        out.append(f'''  <tbody>
+    <tr class="vt-grp"><th scope="colgroup" colspan="4">{esc(title)}
+      <span>{seats[title]}명 선출</span></th></tr>''')
+        for name, v1, p1, no, org in rows:
+            c2 = two.get(name)
+            won = v1 >= line1 or (c2 and c2[1] >= line2)
+            where = "1차 당선" if v1 >= line1 else "2차 당선" if won else ""
+            cell2 = (f'<b>{c2[1]:,}</b> <span class="vt-p">{c2[2]:.2f}%</span>' if c2
+                     else '<span class="vt-x" aria-label="해당 없음">—</span>')
+            out.append(f'''    <tr class="{'win' if won else 'out'}">
+      <td class="vt-no"><span class="vt-chip c{no}">{no}</span></td>
+      <td class="vt-nm"><b>{esc(name)}</b>{f'<span class="vt-won">{where}</span>' if won else ''}
+        <span class="vt-org">{esc(org)}</span></td>
+      <td class="vt-r"><b>{v1:,}</b> <span class="vt-p">{p1:.2f}%</span></td>
+      <td class="vt-r">{cell2}</td>
+    </tr>''')
+        out.append("  </tbody>")
+    out.append(f'''  <tfoot><tr><td colspan="4">1차 당선선 {line1:,}표 · 2차 당선선 {line2:,}표
+    (그날 투표한 사람 수의 과반). 2차 칸의 &mdash; 는 그 차수에 투표 대상이 아니었다는 뜻입니다.</td></tr></tfoot>
+</table>''')
+    return "\n".join(out)
+
+
 if __name__ == "__main__":
     nums = [int(a) for a in sys.argv[1:] if a.isdigit()]
     n = nums[0] if nums else max(ROUNDS)
@@ -129,3 +168,6 @@ if __name__ == "__main__":
     if "--html" in sys.argv:
         print("--- vice.html 의 .rbars 자리에 넣을 것 ---")
         print(html(r, line))
+    if "--table" in sys.argv:
+        print("--- 1차·2차 한 표 ---")
+        print(table())
