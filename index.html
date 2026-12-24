@@ -73,9 +73,16 @@ img{display:block;max-width:100%}
 }
 
 /* 11월 27일 일부 투표소 무효 결정 안내 */
-.revote{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.revote .wrap{padding-top:16px;padding-bottom:16px}
-.revote .wrap > b{display:block;font-size:14px;font-weight:800;letter-spacing:-.01em}
+/* 결과 칸과 '선거 기간 자료' 칸 사이의 가름막 */
+.past-mark{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 10px;
+  margin:26px 0 2px;padding:11px 15px;border-radius:12px;background:var(--soft);
+  border:1px dashed var(--line)}
+.past-mark b{font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+.past-mark span{font-size:12.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+
+.revote{background:var(--soft);border:1px solid var(--line);border-radius:13px;
+  padding:14px 16px;margin:0 0 14px}
+.revote > b{display:block;font-size:14px;font-weight:800;letter-spacing:-.01em}
 .revote p{margin:5px 0 0;font-size:13.5px;line-height:1.65;color:var(--muted);max-width:76ch}
 .revote p b{color:var(--ink);font-weight:700}
 
@@ -490,14 +497,6 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
   <div class="wrap">
     <div class="tn-grid">
 
-      <a class="tnc" href="seoul-injunction.html" style="--tnc:#d4000f">
-        <span class="tn-tag">서울본부</span>
-        <p class="tn-ttl">결선 찬반투표 <span class="tn-stop">중지</span></p>
-        <p class="tn-when">12.7.(월) 24시부로</p>
-        <p class="tn-sub">서울중앙지법 가처분 전부 인용 — 중앙선관위가 중지를 통지했습니다.</p>
-        <span class="tn-more" aria-hidden="true">자세히 보기 →</span>
-      </a>
-
       <a class="tnc" href="vice.html" style="--tnc:#2d5fae">
         <span class="tn-tag">부위원장</span>
         <p class="tn-ttl">부위원장 8명 모두 확정</p>
@@ -514,6 +513,13 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
         <span class="tn-more" aria-hidden="true">당선자 결정 공고 보기 →</span>
       </a>
 
+      <a class="tnc" href="seoul-injunction.html" style="--tnc:#d4000f">
+        <span class="tn-tag">서울본부</span>
+        <p class="tn-ttl">결선 찬반투표 <span class="tn-stop">중지</span></p>
+        <p class="tn-when">12.7.(월) 24시부로</p>
+        <p class="tn-sub">서울중앙지법 가처분 전부 인용 — 중앙선관위가 중지를 통지했습니다.</p>
+        <span class="tn-more" aria-hidden="true">자세히 보기 →</span>
+      </a>
     </div>
   </div>
 </section>
@@ -528,7 +534,8 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
     <div class="mast">
       <div class="tag"><b>선거 특보</b><span>비공식</span></div>
       <h1><span class="y">2026</span><span>민주노총 직선 5기</span><span>임원 선거</span></h1>
-      <p>위원장 · 수석부위원장 · 사무총장 후보조 네 팀의 표어와 공약을 한 장씩 펼쳐 봅니다. 11월 19일 1차 투표에 이어 12월 10일 결선투표까지 모두 끝났고, <a href="winner.html">기호 2번 후보조가 당선</a>됐습니다.</p>
+      <p>위원장 · 수석부위원장 · 사무총장 후보조 네 팀의 표어와 공약을 한 장씩 펼쳐 봅니다. 11월 19일 1차 투표에 이어 12월 10일 결선투표까지 모두 끝났고, <a href="winner.html">기호 2번 후보조가 당선</a>됐습니다.
+        <a href="vice.html">12기 부위원장 8명</a>도 12월 24일 확정됐습니다.</p>
     </div>
     <div class="front-head">
       <h2>위원장 · 수석부위원장 · 사무총장 후보조 4팀</h2>
@@ -545,21 +552,11 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
 <section class="results" id="results" data-meiro-sb-wait aria-label="개표 결과"><div class="wrap"><p class="res-kicker">개표 결과</p><p class="res-note">불러오는 중…</p></div></section>
 <aside class="status" aria-label="특보 갱신 안내">
   <div class="wrap">
-    <b>임원 직선은 끝났습니다 · 부위원장 선거만 남았습니다</b>
-    <p>위원장·수석부위원장·사무총장 선거는 <b>12월 10일 18시</b> 결선 투표로 끝나
-      <a href="winner.html">기호 2번 후보조가 당선</a>됐습니다. 아래 후보조 자료와 쟁점 해설, 공보물, 토론회,
-      인터뷰는 <b>선거 기간에 모은 그대로 두고 더 갱신하지 않습니다</b> — 칸마다 어느 시점 자료인지 적어 두었습니다.
-      아직 남은 건 <b>12기 부위원장 선거</b> 하나로, <b>12월 23·24일</b> 대의원 투표입니다.
-      <a href="vice.html">그 칸</a>은 계속 챙깁니다.</p>
-  </div>
-</aside>
-<aside class="revote" aria-label="일부 투표소 무효 결정 안내">
-  <div class="wrap">
-    <b>11월 27일 일부 투표소 무효 결정</b>
-    <p>11월 27일 19차 중앙선거관리위원회가 선거관리규정 96조(이의신청의 처리)에 따라
-      전국사무금융서비스노동조합 <b>한화생명지부·iM라이프지부</b> 투표소의 투표를 무효로 결정했습니다.
-      98조(선거의 일부무효로 인한 재투표)에 따라 그 두 곳의 투표수가 당락에 영향을 주지 않아
-      재투표 없이 무효로 처리하기로 했고, 이에 맞춰 총연맹과 16개 지역본부의 득표수·무효표가 다시 공고됐습니다.</p>
+    <b>선거가 모두 끝났습니다</b>
+    <p>위원장·수석부위원장·사무총장 선거는 <b>12월 10일</b> 결선으로 끝나
+      <a href="winner.html">기호 2번 후보조가 당선</a>됐고, <b>12기 부위원장 선거</b>도
+      <b>12월 24일</b> 2차 투표로 <a href="vice.html">8명이 모두 확정</a>됐습니다.
+      아래 자료는 <b>선거 기간에 모은 그대로 두고 더 갱신하지 않습니다</b> — 칸마다 어느 시점 자료인지 적어 두었습니다.</p>
   </div>
 </aside>
 
@@ -600,7 +597,7 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
 
   <section aria-labelledby="vice-title" id="vice">
     <div class="sec-head"><div>
-      <h2 id="vice-title">부위원장 선거</h2><span class="asof live">12월 23·24일 투표 · 갱신 중</span>
+      <h2 id="vice-title">부위원장 선거</h2><span class="asof">12월 24일 2차까지 끝 · 8명 확정</span>
       <p>부위원장은 직선이 아니라 대의원대회에서 뽑습니다. 12월 23일에 8명을 뽑는데 후보는 11명입니다.</p>
     </div></div>
     <a class="go-card" href="vice.html">
@@ -613,11 +610,22 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
     </a>
   </section>
 
+  <p class="past-mark"><b>여기부터는 선거 기간에 모은 자료입니다</b>
+    <span>선거가 끝나 더 갱신하지 않습니다. 칸마다 어느 시점 자료인지 적어 두었습니다.</span></p>
+
   <section aria-labelledby="campaign-title" id="campaign">
     <div class="sec-head"><div>
       <h2 id="campaign-title">선거 중 주요 이슈</h2><span class="asof">12월 10일까지</span>
       <p>선거 기간에 불거진 일들을 간추렸습니다. 사실관계를 다투는 사안이 섞여 있어서, 어느 쪽 주장인지 드러나게 적었습니다.</p>
     </div></div>
+
+    <div class="revote" id="revote">
+  <b>11월 27일 일부 투표소 무효 결정</b>
+  <p>11월 27일 19차 중앙선거관리위원회가 선거관리규정 96조(이의신청의 처리)에 따라
+  전국사무금융서비스노동조합 <b>한화생명지부·iM라이프지부</b> 투표소의 투표를 무효로 결정했습니다.
+  98조(선거의 일부무효로 인한 재투표)에 따라 그 두 곳의 투표수가 당락에 영향을 주지 않아
+  재투표 없이 무효로 처리하기로 했고, 이에 맞춰 총연맹과 16개 지역본부의 득표수·무효표가 다시 공고됐습니다.</p>
+    </div>
 
     <p class="iz-count"><b>37건</b><span>이번 선거에서 공표된 선거운동 제재 건수입니다.
       아래는 그 가운데 많이 이야기된 것과, 제재와는 별개로 선거 기간에 불거진 일들입니다.</span></p>
@@ -644,7 +652,7 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
               <p>조직 이름이나 직함으로 특정 후보조를 일괄 지지하거나 투표를 결정·안내·지시하는 행위도
                 금지된다며, 제94조에 따라 <b>특정 후보자와 위반 행위자를 동시에 제재</b>하겠다고 했고,
                 사무금융노조에도 자체 제재를 권고했습니다.
-                <span class="iz-ctx">이 두 지부의 투표소는 11월 27일 무효로 결정됐습니다 (위 '11월 27일 일부 투표소 무효 결정' 참고).</span></p>
+                <span class="iz-ctx">이 두 지부의 투표소는 11월 27일 무효로 결정됐습니다 (<a href="#revote">이 칸 맨 위</a> 참고).</span></p>
             </div></li>
           <li><span class="iz-tag claim">제기된 문제</span>
             <p><b>그 밖의 지지 독려.</b>
