@@ -128,7 +128,7 @@ function loginDialog() {
   dlg.className = "res-dlg";
   dlg.innerHTML = `<form method="dialog">
     <h2>관리자 로그인</h2>
-    <p class="res-help">meiro.kr과 같은 계정으로 로그인합니다. 관리자 계정만 개표 결과를 입력할 수 있습니다.</p>
+    <p class="res-help">관리자 계정만 개표 결과를 입력할 수 있습니다.</p>
     <label class="rf"><span>이메일</span><input name="email" type="email" required autocomplete="email"></label>
     <label class="rf"><span>비밀번호</span><input name="pw" type="password" required autocomplete="current-password"></label>
     <p class="res-msg" role="status"></p>
@@ -193,8 +193,7 @@ function editDialog() {
         <p class="res-help pv" id="pv-runoff"></p>
       </div>
       <div class="rgrid">${field("rc", "개표율 % (선택)", r.counted, 'inputmode="decimal"')}</div>
-      <label class="rcheck"><input type="checkbox" name="rf" ${r.final ? "checked" : ""}> 결선 개표 확정</label>`
-      : '<p class="res-help">1차를 확정했는데 단독 과반이 없으면, 저장 뒤 다시 열었을 때 결선 칸이 생깁니다.</p>'}
+      <label class="rcheck"><input type="checkbox" name="rf" ${r.final ? "checked" : ""}> 결선 개표 확정</label>` : ""}
     <label class="rcheck mock-check"><input type="checkbox" name="mock" ${data.mock ?? mode === "pct" ? "checked" : ""}> 모의 결과로 표시 (페이지에 "모의 개표 · 실제 결과가 아닙니다" 띠가 붙습니다)</label>
     <p class="res-msg" id="res-msg" role="status"></p>
     <div class="ractions">${data.first || data.runoff ? '<button class="tool danger" type="button" value="wipe">결과 삭제</button>' : ""}<button class="tool" type="button" value="cancel">취소</button><button class="tool primary" type="submit">저장</button></div>

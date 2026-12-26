@@ -50,7 +50,7 @@ async function mount() {
   const box = document.createElement("footer");
   box.className = "meiro-fb";
   box.setAttribute("aria-labelledby", "meiro-fb-title");
-  box.innerHTML = `<h2 id="meiro-fb-title">FEEDBACK</h2><p class="fb-desc">이 웹사이트에 필요한 점이 있다면 알려 주십시오.</p><div class="fb-body"><p class="fb-who">불러오는 중…</p></div>`;
+  box.innerHTML = `<h2 id="meiro-fb-title">FEEDBACK</h2><div class="fb-body"><p class="fb-who">불러오는 중…</p></div>`;
   // 알림(토스트) 칸보다 앞, 본문 맨 끝에
   const toasts = document.getElementById("toasts");
   if (toasts) toasts.before(box); else document.body.append(box);

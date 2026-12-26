@@ -180,8 +180,7 @@ export function drawRegions() {
   host.innerHTML = `
     <p class="rg-lead">16개 지역본부 가운데 <b>${done}곳</b>이 당선을 확정했습니다.${
       runoff.length ? ` <b>${esc(runoff.map((r) => r.name).join("·"))}</b>${
-        esc(eun(runoff[runoff.length - 1].name).slice(-1))} 1위가 과반에 못 미쳐 결선 투표가 남았습니다.` : ""}
-      지도에서 지역을 눌러 보십시오.</p>
+        esc(eun(runoff[runoff.length - 1].name).slice(-1))} 1위가 과반에 못 미쳐 결선 투표가 남았습니다.` : ""}</p>
     <p class="rg-hint">아래 숫자는 <b>1위 후보조 득표율</b>입니다.
       단독 후보조만 나온 곳은 득표율이 늘 비슷해서 <b>투표율</b>을 적었습니다.</p>
     ${drawMap()}

@@ -157,7 +157,6 @@ img{display:block;max-width:100%}
 .tile.won{box-shadow:0 0 0 2px #ffd400}
 
 /* 후보조 면은 하나씩 접어 둔다. 띠는 그 후보조 색 그대로 */
-.front-note{margin:6px 0 0;font-size:14px;color:var(--muted)}
 .slate-fold{border-bottom:1px solid rgba(0,0,0,.18)}
 .slate-fold>summary{list-style:none;cursor:pointer;background:var(--c);color:var(--on);
   display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;
@@ -539,7 +538,6 @@ footer.site .link-btn{font:inherit;color:inherit;background:none;border:0;paddin
     </div>
     <div class="front-head">
       <h2>위원장 · 수석부위원장 · 사무총장 후보조 4팀</h2>
-      <p class="front-note">선거가 끝나 띠를 줄였습니다. 기호를 누르면 그 후보조의 표어·공약·사람이 펼쳐집니다.</p>
       <div class="tools" role="group" aria-label="보는 순서">
         <button class="tool" type="button" data-order="num" aria-pressed="true">기호 순</button>
         <button class="tool" type="button" data-order="shuffle" aria-pressed="false">무작위 순서</button>
@@ -940,7 +938,7 @@ function drawSlates() {
         <h3 class="block-title">${esc(s.mainsTitle ?? "대표 공약")}</h3>
         <div class="mains">${s.mains.map(([t, d]) => `<div class="main"><b>${esc(t)}</b>${d ? `<p>${esc(d)}</p>` : ""}</div>`).join("")}</div>
         <details class="bundle-fold">
-          <summary class="block-title">공약 묶음<span class="bf-hint">${s.bundles.length}묶음 · 눌러서 펼쳐 보기</span></summary>
+          <summary class="block-title">공약 묶음<span class="bf-hint">${s.bundles.length}묶음</span></summary>
           <div class="bundles">${s.bundles.map(([t, items]) => `<div class="bundle"><h4>${esc(t)}</h4><ul>${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>
         </details>
         <p class="src">기호 ${n}번 선본 후보 소개 자료 기준</p>
@@ -1801,7 +1799,7 @@ $("#theme").addEventListener("click", () => {
   try { localStorage.setItem("meiro-theme", root.dataset.theme); } catch (e) {}
 });
 </script>
-<script type="module" src="results-ui.js?v=11"></script>
+<script type="module" src="results-ui.js?v=12"></script>
 <script type="module" src="feedback.js?v=3"></script>
 </body>
 </html>
